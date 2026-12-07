@@ -1005,3 +1005,12 @@ test_that("Test that .procGetDependencies includes the bootstrap options", {
   deps <- jaspProcess:::.procGetDependencies()
   expect_true(all(c("errorCalculationMethod", "bootstrapSamples", "bootstrapCiType", "seed", "setSeed") %in% deps))
 })
+
+test_that("Test that .procBootstrappedCiFootnote works", {
+  footnote <- jaspProcess:::.procBootstrappedCiFootnote("percentile")
+  expect_equal(
+    footnote,
+    "Confidence intervals are percentile bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are not bootstrapped."
+  )
+  expect_false(grepl("delta method", footnote))
+})

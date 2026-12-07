@@ -16,7 +16,7 @@
 #
 
 # Main function ----
-ClassicProcess <- function(jaspResults, dataset = NULL, options) {
+ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   # Set title
   jaspResults$title <- gettext("Process Analysis")
   # Check if all models are ready to compute something
@@ -3541,11 +3541,11 @@ ClassicProcess <- function(jaspResults, dataset = NULL, options) {
     # Use the first error message
     for (r in procResults) {
       if (is.character(r)) {
-        jaspResults$setError(r)
+        .quitAnalysis(r)
         return()
       }
     }
-    jaspResults$setError(.procEstimationMsg())
+    .quitAnalysis(.procEstimationMsg())
   }
 }
 
@@ -3590,7 +3590,7 @@ ClassicProcess <- function(jaspResults, dataset = NULL, options) {
 
 .procMeanCenteredModeratorsFootnote <- function() gettext("Moderation effect estimates are based on mean-centered variables.")
 
-.procBootstrappedCiFootnote <- function(txt) gettextf("Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are based on the delta method.", txt)
+.procBootstrappedCiFootnote <- function(txt) gettextf("Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are not bootstrapped.", txt)
 
 .procBootstrapFailedSamplesFootnote <- function(n) gettextf("Not all bootstrap samples were successful: CI based on %.0f samples.", n)
 
