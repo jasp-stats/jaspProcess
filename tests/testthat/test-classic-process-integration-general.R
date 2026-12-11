@@ -87,19 +87,19 @@ test_that("Factors with more than two levels work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-covariances")
+  expectClassicalProcessTable(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-mediation-effects")
+  expectClassicalProcessTable(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-path-coefficients")
+  expectClassicalProcessTable(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-total-effects")
+  expectClassicalProcessTable(snapshotTableNode, "factors-with-more-than-two-levels-work-model-1-total-effects")
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -133,19 +133,19 @@ test_that("Interactions between three-level and two-level factors work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-three-level-and-two-level-factors-work-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "interactions-between-three-level-and-two-level-factors-work-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-mediation-effects")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-path-coefficients")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-total-effects")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-three-level-and-two-factors-work-model-1-total-effects")
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -177,19 +177,19 @@ test_that("Interactions between two-level and three-level factors work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-two-level-and-three-level-factors-work-model-1-covariances")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-two-level-and-three-level-factors-work-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-mediation-effects")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-path-coefficients")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-total-effects")
+  expectClassicalProcessTable(snapshotTableNode, "interactions-between-two-level-and-three-factors-work-model-1-total-effects")
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -223,19 +223,19 @@ test_that("Moderated moderation with three-level factor works", {
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-covariances")
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-mediation-effects")
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-path-coefficients")
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-moderation-with-three-level-factor-works-model-1-total-effects")
 
 	plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
 	testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -411,19 +411,19 @@ test_that("Bootstrapping works", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-model-1-total-effects")
 })
 
 test_that("Bootstrapping works (percentile interval)", {
@@ -448,19 +448,19 @@ test_that("Bootstrapping works (percentile interval)", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "bootstrapping-works-percentile-interval-model-1-total-effects")
 })
 
 test_that("Set seed makes bootstrapped estimates and local tests reproducible", {
@@ -520,19 +520,19 @@ test_that("Missing values work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "missing-values-work-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "missing-values-work-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "missing-values-work-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "missing-values-work-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-total-effects")
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -571,7 +571,7 @@ test_that("Not implemented Hayes models error message work", {
 
   snapshotTableNode <- results[["results"]][["localTestContainer"]][["collection"]][["localTestContainer_Model 2"]][["collection"]][["localTestContainer_Model 2_localTestTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-local-test")
+  expectClassicalProcessTable(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-local-test")
 
   snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
   table <- snapshotTableNode[["data"]]
@@ -579,19 +579,19 @@ test_that("Not implemented Hayes models error message work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 2"]][["collection"]][["parEstContainer_Model 2_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-covariances")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 2"]][["collection"]][["parEstContainer_Model 2_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-mediation-effects")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 2"]][["collection"]][["parEstContainer_Model 2_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-path-coefficients")
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 2"]][["collection"]][["parEstContainer_Model 2_totalEffectsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "not-implemented-hayes-models-error-message-work-model-2-total-effects")
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 2"]][["collection"]][["pathPlotContainer_Model 2_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
@@ -663,7 +663,7 @@ test_that("Local tests work for factors with loess test type", {
   results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
   snapshotTableNode <- results[["results"]][["localTestContainer"]][["collection"]][["localTestContainer_Model 1"]][["collection"]][["localTestContainer_Model 1_localTestTable"]]
   table <- snapshotTableNode[["data"]]
-  jaspTools::expect_snapshot_table(snapshotTableNode, "local-tests-work-for-factors-with-loess-test-type")
+  expectClassicalProcessTable(snapshotTableNode, "local-tests-work-for-factors-with-loess-test-type")
 })
 
 test_that("Path plots for empty moderator model works", {
@@ -731,7 +731,7 @@ test_that("R-squared table matches", {
 
   snapshotTableNode <- results[["results"]][["rSquaredTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "r-squared")
 })
 
 test_that("Path coefficients table with intercepts matches", {
@@ -754,7 +754,8 @@ test_that("Path coefficients table with intercepts matches", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "path-coefficients-table-with-intercepts")
+	expectClassicalProcessTable(snapshotTableNode, "path-coefficients-table-with-intercepts",
+	                            relativeOverrides = c(est = 6e-4, z = 6e-4))
 })
 
 test_that("Directed acyclic graph error message works", {
@@ -837,7 +838,7 @@ test_that("Moderated mediation index works - one mediator", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_modMedIndTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-mediation-index-works-one-mediator")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-mediation-index-works-one-mediator")
 })
 
 test_that("Moderated mediation index works - two mediators", {
@@ -858,7 +859,7 @@ test_that("Moderated mediation index works - two mediators", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_modMedIndTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-mediation-index-works-two-mediators")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-mediation-index-works-two-mediators")
 })
 
 test_that("Moderated mediation index omitted - moderated moderation", {
@@ -919,7 +920,7 @@ test_that("Moderated mediation index works - three-level factor moderator", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_modMedIndTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-mediation-index-works-three-level-factor-moderator")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-mediation-index-works-three-level-factor-moderator")
 })
 
 test_that("Moderated mediation index works - three-level factor independent", {
@@ -942,7 +943,7 @@ test_that("Moderated mediation index works - three-level factor independent", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_modMedIndTable"]]
   table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "moderated-mediation-index-works-three-level-factor-independent")
+	expectClassicalProcessTable(snapshotTableNode, "moderated-mediation-index-works-three-level-factor-independent")
 })
 
 

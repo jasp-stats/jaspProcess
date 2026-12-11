@@ -53,25 +53,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -89,7 +89,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -146,25 +146,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -182,7 +182,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-1-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -241,25 +241,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -277,7 +277,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -336,25 +336,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -372,7 +372,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-2-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -431,25 +431,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -467,7 +467,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -526,25 +526,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -562,7 +562,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-3-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -621,25 +621,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -657,7 +657,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -716,25 +716,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -752,7 +752,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-4-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -817,25 +817,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -853,7 +853,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -918,25 +918,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -954,7 +954,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-10-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1019,25 +1019,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1055,7 +1055,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1120,25 +1120,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1156,7 +1156,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-29-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1223,25 +1223,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1259,7 +1259,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1326,25 +1326,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1362,7 +1362,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-82-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1435,25 +1435,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1471,7 +1471,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1544,25 +1544,25 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-with-bad-variable-names-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-factor-with-bad-variable-names-model-1-covariances")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-works-bad-variable-names-model-1-total-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1580,7 +1580,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
 	table <- snapshotTableNode[["data"]]
-	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-works-with-bad-variable-names-r-squared")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-92-factor-works-with-bad-variable-names-r-squared")
 
 })
 
