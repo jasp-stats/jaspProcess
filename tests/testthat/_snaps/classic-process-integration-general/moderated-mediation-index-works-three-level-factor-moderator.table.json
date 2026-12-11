@@ -1,0 +1,119 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.09445334204411251,
+      "ci.upper": 0.15733795820502502,
+      "est": 0.031442308080456255,
+      "facThree": "B",
+      "facTwo": "E",
+      "lhs_1": "facTwo",
+      "lhs_2": "contcor1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.6244884815159062,
+      "se": 0.064233654861833,
+      "z": 0.489498972899625
+    },
+    {
+      "ci.lower": -0.13669429082557336,
+      "ci.upper": 0.10132636292831332,
+      "est": -0.017683963948630012,
+      "facThree": "C",
+      "facTwo": "E",
+      "lhs_1": "facTwo",
+      "lhs_2": "contcor1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.7708718537360864,
+      "se": 0.06072067028561833,
+      "z": -0.2912346630142265
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_modMedIndTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facTwo",
+        "title": "facTwo",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facThree",
+        "title": "facThree",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Moderated mediation index"
+}
