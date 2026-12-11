@@ -1,0 +1,143 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": 0.03895737623306805,
+      "ci.upper": 1.1896378175370468,
+      "est": 0.6142975968850575,
+      "est.std": 0.5833185715893752,
+      "lhs_1": "s",
+      "lhs_2": "M",
+      "medexperimental": "0",
+      "op_2": "→",
+      "pvalue": 0.03637801037700328,
+      "s": "m",
+      "se": 0.2935463228866448,
+      "z": 2.092676858780729
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.25899382459268994,
+      "ci.upper": 0.891686616773314,
+      "est": 0.316346396090312,
+      "est.std": 0.30039304863075256,
+      "lhs_1": "s",
+      "lhs_2": "M",
+      "medexperimental": "1",
+      "op_2": "→",
+      "pvalue": 0.2811805487969856,
+      "s": "m",
+      "se": 0.2935463229024678,
+      "z": 1.0776711251648676
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    },
+    {
+      "cols": [
+        "est.std"
+      ],
+      "myOrder": 35,
+      "rows": [
+        "s__M.s__m.medexperimental__0",
+        "s__M.s__m.medexperimental__1"
+      ],
+      "symbol": 0,
+      "text": "Partially standardized estimate because effect involves categorical predictor."
+    }
+  ],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "s",
+        "title": "s",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "medexperimental",
+        "title": "medexperimental",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

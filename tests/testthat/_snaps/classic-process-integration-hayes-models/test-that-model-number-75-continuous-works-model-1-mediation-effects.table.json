@@ -1,0 +1,263 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.14673235958062872,
+      "ci.upper": 0.1226609423949083,
+      "contcor1": "",
+      "contcor2": "",
+      "est": -0.012035708592860218,
+      "est.std": -0.017425751729892417,
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.8609767224493396,
+      "se": 0.06872404393664298,
+      "z": -0.17513097168664862
+    },
+    {
+      "ci.lower": -0.01889850848706555,
+      "ci.upper": 0.030755121241328863,
+      "contcor1": "16",
+      "contcor2": "16",
+      "est": 0.005928306377131659,
+      "est.std": 0.008583225018252484,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.639775440538465,
+      "se": 0.012666975036290443,
+      "z": 0.4680127939107219
+    },
+    {
+      "ci.lower": -0.06853907804153195,
+      "ci.upper": 0.035670263484774145,
+      "contcor1": "50",
+      "contcor2": "16",
+      "est": -0.0164344072783789,
+      "est.std": -0.023794353182566595,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.5364468127866622,
+      "se": 0.02658450419198927,
+      "z": -0.618194989069275
+    },
+    {
+      "ci.lower": -0.2817863363373696,
+      "ci.upper": 0.13663521487768615,
+      "contcor1": "84",
+      "contcor2": "16",
+      "est": -0.07257556072984174,
+      "est.std": -0.10507762739338697,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.49655846276829085,
+      "se": 0.10674215304860489,
+      "z": -0.6799147165112415
+    },
+    {
+      "ci.lower": -0.04888113450537851,
+      "ci.upper": 0.07775266966428351,
+      "contcor1": "16",
+      "contcor2": "50",
+      "est": 0.014435767579452505,
+      "est.std": 0.020900647430031283,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.6549784994186028,
+      "se": 0.032305135494461464,
+      "z": 0.44685674145918497
+    },
+    {
+      "ci.lower": -0.025594949104613324,
+      "ci.upper": 0.022580058278554423,
+      "contcor1": "50",
+      "contcor2": "50",
+      "est": -0.0015074454130294499,
+      "est.std": -0.002182536184815837,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.9023774737031915,
+      "se": 0.012289768527168374,
+      "z": -0.12265856836091062
+    },
+    {
+      "ci.lower": -0.15279619181535375,
+      "ci.upper": 0.05149880718920306,
+      "contcor1": "84",
+      "contcor2": "50",
+      "est": -0.050648692313075346,
+      "est.std": -0.07333108232737783,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.3311370362858168,
+      "se": 0.05211702883726684,
+      "z": -0.9718261659010472
+    },
+    {
+      "ci.lower": -0.15982403299948428,
+      "ci.upper": 0.21134749843488881,
+      "contcor1": "16",
+      "contcor2": "84",
+      "est": 0.02576173271770227,
+      "est.std": 0.03729880588308957,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.7855692360611568,
+      "se": 0.0946883550825747,
+      "z": 0.2720686476730564
+    },
+    {
+      "ci.lower": -0.03873725055124545,
+      "ci.upper": 0.0734414810359754,
+      "contcor1": "50",
+      "contcor2": "84",
+      "est": 0.01735211524236498,
+      "est.std": 0.025123045300490837,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.5442855117722876,
+      "se": 0.02861754921826942,
+      "z": 0.6063452572412247
+    },
+    {
+      "ci.lower": -0.08567890619709163,
+      "ci.upper": 0.03853010286134978,
+      "contcor1": "84",
+      "contcor2": "84",
+      "est": -0.023574401667870924,
+      "est.std": -0.034131905693427535,
+      "lhs_1": "contGamma",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.4568840065851898,
+      "se": 0.03168655394644653,
+      "z": -0.7439875509250402
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "contcor1",
+        "title": "contcor1",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "contcor2",
+        "title": "contcor2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

@@ -1,0 +1,179 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Framing": "Climate",
+      "Skepticism": "16",
+      "ci.lower": -0.1672468328481677,
+      "ci.upper": 0.5356362669616359,
+      "est": 0.1841947170567341,
+      "lhs_1": "Framing",
+      "lhs_2": "DonationAttitude",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.30430720758089813,
+      "se": 0.17931020808393827,
+      "z": 1.0272405515837073
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "50",
+      "ci.lower": -0.07083072156726938,
+      "ci.upper": 0.4750354425666479,
+      "est": 0.20210236049968927,
+      "lhs_1": "Framing",
+      "lhs_2": "DonationAttitude",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.14669066545310616,
+      "se": 0.13925413131048328,
+      "z": 1.4513203924203768
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "84",
+      "ci.lower": -0.12316535992752733,
+      "ci.upper": 0.5990006546987265,
+      "est": 0.2379176473855996,
+      "lhs_1": "Framing",
+      "lhs_2": "DonationAttitude",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.1965578844706657,
+      "se": 0.18422940939798063,
+      "z": 1.291420561804219
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "16",
+      "ci.lower": -0.048077988873749644,
+      "ci.upper": 0.49203554038699343,
+      "est": 0.2219787757566219,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "lhs_3": "DonationAttitude",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.10717249279266339,
+      "se": 0.13778659544794952,
+      "z": 1.611033170788206
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "50",
+      "ci.lower": -0.20959034685509156,
+      "ci.upper": 0.20803575005583438,
+      "est": -0.0007772983996285978,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "lhs_3": "DonationAttitude",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.994178774280762,
+      "se": 0.10653922730343707,
+      "z": -0.00729588921660521
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "84",
+      "ci.lower": -0.72715438670298,
+      "ci.upper": -0.16542450672127995,
+      "est": -0.44628944671213,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "lhs_3": "DonationAttitude",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.0018435174150917,
+      "se": 0.1433010719616671,
+      "z": -3.1143482780890293
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "Framing",
+        "title": "Framing",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "Skepticism",
+        "title": "Skepticism",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

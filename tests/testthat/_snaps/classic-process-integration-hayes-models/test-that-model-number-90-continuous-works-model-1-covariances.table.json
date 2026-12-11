@@ -1,0 +1,240 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.6753814719332056,
+      "ci.upper": 0.22448847962118867,
+      "est": -0.22544649615600848,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 0.3260660521971279,
+      "rhs": "contGamma",
+      "se": 0.22956287938259426,
+      "z": -0.9820686025647669
+    },
+    {
+      "ci.lower": -0.03158675707817682,
+      "ci.upper": 0.589306476413327,
+      "est": 0.2788598596675751,
+      "lhs": "contcor2:contcor1",
+      "op": "↔",
+      "pvalue": 0.07831542129443991,
+      "rhs": "contGamma",
+      "se": 0.15839404152041328,
+      "z": 1.7605451378777819
+    },
+    {
+      "ci.lower": -0.5488828294776265,
+      "ci.upper": 0.068246559746038,
+      "est": -0.24031813486579423,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 0.1268927434736038,
+      "rhs": "contGamma",
+      "se": 0.1574338595228031,
+      "z": -1.5264704530157693
+    },
+    {
+      "ci.lower": 1.6804110037869469,
+      "ci.upper": 2.9691915222444125,
+      "est": 2.32480126301568,
+      "lhs": "contGamma",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contGamma",
+      "se": 0.3287765817696658,
+      "z": 7.071067076925778
+    },
+    {
+      "ci.lower": 0.761704002480969,
+      "ci.upper": 1.3458879526958794,
+      "est": 1.0537959775884242,
+      "lhs": "contNormal",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contNormal",
+      "se": 0.14902925635952474,
+      "z": 7.071067811317533
+    },
+    {
+      "ci.lower": 0.004680479612724468,
+      "ci.upper": 0.008270143143009145,
+      "est": 0.0064753113778668065,
+      "lhs": "debCollin1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1",
+      "se": 0.0009157473194914513,
+      "z": 7.071067793529321
+    },
+    {
+      "ci.lower": -0.0484244934474804,
+      "ci.upper": 0.3547641603113409,
+      "est": 0.15316983343193025,
+      "lhs": "contcor2:contcor1",
+      "op": "↔",
+      "pvalue": 0.1364437403513028,
+      "rhs": "contcor2",
+      "se": 0.10285613841354281,
+      "z": 1.4891657007002974
+    },
+    {
+      "ci.lower": 0.43332518626472394,
+      "ci.upper": 0.9077073331460598,
+      "est": 0.6705162597053919,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 3.013872706958409e-08,
+      "rhs": "contcor2",
+      "se": 0.12101807753183269,
+      "z": 5.540628915783419
+    },
+    {
+      "ci.lower": 0.7167017005517702,
+      "ci.upper": 1.266376589743349,
+      "est": 0.9915391451475596,
+      "lhs": "contcor2",
+      "op": "↔",
+      "pvalue": 1.5378809337107668e-12,
+      "rhs": "contcor2",
+      "se": 0.14022576269955583,
+      "z": 7.071019804484902
+    },
+    {
+      "ci.lower": -0.37452766546504124,
+      "ci.upper": 0.08871516684367445,
+      "est": -0.14290624931068338,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 0.2265619978697062,
+      "rhs": "contcor1",
+      "se": 0.11817636343389883,
+      "z": -1.2092625391254068
+    },
+    {
+      "ci.lower": -0.07645860109357383,
+      "ci.upper": 0.34423600473685895,
+      "est": 0.13388870182164256,
+      "lhs": "contcor2:contcor1",
+      "op": "↔",
+      "pvalue": 0.21219893722144834,
+      "rhs": "contcor1",
+      "se": 0.10732202457514992,
+      "z": 1.2475417077870155
+    },
+    {
+      "ci.lower": 0.7475739065406417,
+      "ci.upper": 1.3350044760505804,
+      "est": 1.041289191295611,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 3.6910474676687954e-12,
+      "rhs": "contcor1",
+      "se": 0.14985749078644203,
+      "z": 6.948529471773452
+    },
+    {
+      "ci.lower": -0.4271432017070233,
+      "ci.upper": 0.17856786536891772,
+      "est": -0.12428766816905278,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 0.4211996254750825,
+      "rhs": "contcor2:contcor1",
+      "se": 0.15452096871516843,
+      "z": -0.804341761525937
+    },
+    {
+      "ci.lower": 0.7546422828586298,
+      "ci.upper": 1.3368082665966368,
+      "est": 1.0457252747276333,
+      "lhs": "contcor2:contcor1",
+      "op": "↔",
+      "pvalue": 1.9053647548616937e-12,
+      "rhs": "contcor2:contcor1",
+      "se": 0.14851445953345527,
+      "z": 7.041235432648677
+    },
+    {
+      "ci.lower": 1.6226999877243988,
+      "ci.upper": 2.86721924456472,
+      "est": 2.2449596161445595,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contGamma:contcor1",
+      "se": 0.3174852361209009,
+      "z": 7.071067756012632
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_covariancesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual covariances"
+}

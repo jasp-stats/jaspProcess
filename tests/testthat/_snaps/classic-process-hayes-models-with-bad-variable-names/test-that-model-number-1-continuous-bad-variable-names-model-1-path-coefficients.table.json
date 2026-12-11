@@ -1,0 +1,117 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.16400084337534954,
+      "ci.upper": 0.10701364773197079,
+      "est": -0.028493597821689375,
+      "est.std": -0.04125410567552739,
+      "lhs": "W",
+      "op": "→",
+      "pvalue": 0.6802450906217135,
+      "rhs": "M",
+      "se": 0.06913762019227092,
+      "z": -0.412128704205453
+    },
+    {
+      "ci.lower": -0.040663536555503504,
+      "ci.upper": 0.36794099327076213,
+      "est": 0.16363872835762933,
+      "est.std": 0.15643788318940052,
+      "lhs": "Y",
+      "op": "→",
+      "pvalue": 0.1164476163014283,
+      "rhs": "M",
+      "se": 0.10423776483886596,
+      "z": 1.5698602959358086
+    },
+    {
+      "ci.lower": -0.18286424952836372,
+      "ci.upper": 0.08963439054491679,
+      "est": -0.04661492949172347,
+      "est.std": -0.06794754430518582,
+      "lhs": "W:Y",
+      "op": "→",
+      "pvalue": 0.502499754238166,
+      "rhs": "M",
+      "se": 0.06951623657952775,
+      "z": -0.6705617534170625
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

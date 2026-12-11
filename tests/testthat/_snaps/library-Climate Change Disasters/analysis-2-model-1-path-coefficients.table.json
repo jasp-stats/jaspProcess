@@ -1,0 +1,144 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.3580283900450372,
+      "ci.upper": 0.6786641083106251,
+      "est": 0.1603178591327939,
+      "lhs": "FramingClimate",
+      "op": "→",
+      "pvalue": 0.5443874175761243,
+      "rhs": "DonationAttitude",
+      "se": 0.26446723167694935,
+      "z": 0.6061917694537845
+    },
+    {
+      "ci.lower": -1.085414511745103,
+      "ci.upper": -0.759960210662076,
+      "est": -0.9226873612035895,
+      "lhs": "Justification",
+      "op": "→",
+      "pvalue": 0,
+      "rhs": "DonationAttitude",
+      "se": 0.08302558201328424,
+      "z": -11.113289890048081
+    },
+    {
+      "ci.lower": -0.1334643407236002,
+      "ci.upper": 0.048322066188915394,
+      "est": -0.04257113726734239,
+      "lhs": "Skepticism",
+      "op": "→",
+      "pvalue": 0.35863075983666803,
+      "rhs": "DonationAttitude",
+      "se": 0.0463749355463732,
+      "z": -0.9179772816023183
+    },
+    {
+      "ci.lower": -0.11855165549181446,
+      "ci.upper": 0.14839772789673972,
+      "est": 0.014923036202462632,
+      "lhs": "FramingClimate:Skepticism",
+      "op": "→",
+      "pvalue": 0.8265470060814057,
+      "rhs": "DonationAttitude",
+      "se": 0.06810058386128952,
+      "z": 0.21913227987675665
+    },
+    {
+      "ci.lower": -0.9855197784926002,
+      "ci.upper": -0.13942653908703145,
+      "est": -0.5624731587898159,
+      "lhs": "FramingClimate",
+      "op": "→",
+      "pvalue": 0.009162692001571493,
+      "rhs": "Justification",
+      "se": 0.2158440782788471,
+      "z": -2.6059235132833325
+    },
+    {
+      "ci.lower": 0.031061263103417502,
+      "ci.upper": 0.17910277615360978,
+      "est": 0.10508201962851364,
+      "lhs": "Skepticism",
+      "op": "→",
+      "pvalue": 0.005395484983863108,
+      "rhs": "Justification",
+      "se": 0.037766386070847445,
+      "z": 2.7824218984412794
+    },
+    {
+      "ci.lower": 0.09389082094740783,
+      "ci.upper": 0.30847745589716147,
+      "est": 0.20118413842228466,
+      "lhs": "FramingClimate:Skepticism",
+      "op": "→",
+      "pvalue": 0.0002377563190694154,
+      "rhs": "Justification",
+      "se": 0.054742494413771305,
+      "z": 3.6750999488922402
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

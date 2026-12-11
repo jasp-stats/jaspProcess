@@ -1,0 +1,201 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.14991011701458587,
+      "ci.upper": 0.12225733418038744,
+      "est": -0.013826391417099218,
+      "est.std": -0.020018567892017836,
+      "lhs": "contGamma",
+      "op": "→",
+      "pvalue": 0.8421560138243736,
+      "rhs": "contNormal",
+      "se": 0.0694317480682797,
+      "z": -0.19913644408754105
+    },
+    {
+      "ci.lower": -2.3123463083462865,
+      "ci.upper": 2.7536614529774224,
+      "est": 0.22065757231556787,
+      "est.std": 0.017111227620823333,
+      "lhs": "debCollin1",
+      "op": "→",
+      "pvalue": 0.8644295092551462,
+      "rhs": "contNormal",
+      "se": 1.2923726663560486,
+      "z": 0.1707383466548624
+    },
+    {
+      "ci.lower": 0.010125069801652509,
+      "ci.upper": 0.5439667340587939,
+      "est": 0.2770459019302232,
+      "est.std": 0.2648572505773289,
+      "lhs": "contcor1",
+      "op": "→",
+      "pvalue": 0.04192024694942642,
+      "rhs": "contNormal",
+      "se": 0.13618660048552333,
+      "z": 2.0343110184299906
+    },
+    {
+      "ci.lower": -0.18343630820414658,
+      "ci.upper": 6.363749925231648,
+      "est": 3.090156808513751,
+      "est.std": 0.24125244555655964,
+      "lhs": "debCollin1:contcor1",
+      "op": "→",
+      "pvalue": 0.06429379297703464,
+      "rhs": "contNormal",
+      "se": 1.670231260645391,
+      "z": 1.8501370925842264
+    },
+    {
+      "ci.lower": -0.42491722416307587,
+      "ci.upper": 0.1138337456407286,
+      "est": -0.15554173926117362,
+      "est.std": -0.14756069684670642,
+      "lhs": "contcor2",
+      "op": "→",
+      "pvalue": 0.25775438222345715,
+      "rhs": "contNormal",
+      "se": 0.1374389973625545,
+      "z": -1.131714740692304
+    },
+    {
+      "ci.lower": -4.810860646243725,
+      "ci.upper": 1.3931640802912049,
+      "est": -1.70884828297626,
+      "est.std": -0.13239095756825586,
+      "lhs": "debCollin1:contcor2",
+      "op": "→",
+      "pvalue": 0.2802702881515493,
+      "rhs": "contNormal",
+      "se": 1.5826884512857091,
+      "z": -1.0797123600592802
+    },
+    {
+      "ci.lower": -0.14838066296295457,
+      "ci.upper": 0.12345711045060168,
+      "est": -0.012461776256176452,
+      "est.std": -0.01802588481694479,
+      "lhs": "contGamma:contcor2",
+      "op": "→",
+      "pvalue": 0.8573880431652363,
+      "rhs": "contNormal",
+      "se": 0.06934764504801567,
+      "z": -0.1797000640403583
+    },
+    {
+      "ci.lower": -0.019996429595897126,
+      "ci.upper": 0.0009878200665653664,
+      "est": -0.00950430476466588,
+      "est.std": -0.17745252325201125,
+      "lhs": "contGamma",
+      "op": "→",
+      "pvalue": 0.07582594161168665,
+      "rhs": "debCollin1",
+      "se": 0.005353223280627498,
+      "z": -1.7754358946805968
+    },
+    {
+      "ci.lower": -0.015698756589228095,
+      "ci.upper": 0.015938885486861763,
+      "est": 0.00012006444881683363,
+      "est.std": 0.0014801721710028066,
+      "lhs": "contcor1",
+      "op": "→",
+      "pvalue": 0.9881310458171788,
+      "rhs": "debCollin1",
+      "se": 0.008070975366293347,
+      "z": 0.014876076727759122
+    },
+    {
+      "ci.lower": -0.014556305146367986,
+      "ci.upper": 0.006542859967002136,
+      "est": -0.004006722589682925,
+      "est.std": -0.07531473864705623,
+      "lhs": "contGamma:contcor1",
+      "op": "→",
+      "pvalue": 0.45663894960320817,
+      "rhs": "debCollin1",
+      "se": 0.005382538985358315,
+      "z": -0.744392674271768
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

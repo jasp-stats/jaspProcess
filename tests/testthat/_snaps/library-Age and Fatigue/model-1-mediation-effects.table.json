@@ -1,0 +1,186 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "MoodDisturb": "16",
+      "ci.lower": -0.2059743648185675,
+      "ci.upper": 0.01667804229862984,
+      "est": -0.09687092405557225,
+      "label": "(c1 ＋ c3 ✻ −0.867)",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.14778685831969907,
+      "se": 0.0669278610828552,
+      "z": -1.4473930959133479
+    },
+    {
+      "MoodDisturb": "50",
+      "ci.lower": -0.18742025961087716,
+      "ci.upper": 0.009666205633183973,
+      "est": -0.09350215004228078,
+      "label": "(c1 ＋ c3 ✻ −0.27)",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.08036974556913101,
+      "se": 0.05347426801072538,
+      "z": -1.7485447397527158
+    },
+    {
+      "MoodDisturb": "84",
+      "ci.lower": -0.21775511525681127,
+      "ci.upper": 0.07352117939539708,
+      "est": -0.08643167460064893,
+      "label": "(c1 ＋ c3 ✻ 0.983)",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.20334429984197588,
+      "se": 0.06794509680953716,
+      "z": -1.2720811163597738
+    },
+    {
+      "MoodDisturb": "",
+      "ci.lower": -0.037120009007709766,
+      "ci.upper": 0.023006601928958384,
+      "est": -0.006490792403083535,
+      "label": "a1 ✻ b1",
+      "lhs_1": "Age",
+      "lhs_2": "AudAttention",
+      "lhs_3": "Fatigue",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.6482284556377151,
+      "se": 0.014227185411253594,
+      "z": -0.45622463020334075
+    },
+    {
+      "MoodDisturb": "",
+      "ci.lower": 0.026551829443477334,
+      "ci.upper": 0.10404905626178315,
+      "est": 0.055502223886471865,
+      "label": "a2 ✻ b2",
+      "lhs_1": "Age",
+      "lhs_2": "HearImpair",
+      "lhs_3": "Fatigue",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.0016094076861996598,
+      "se": 0.01759631230469757,
+      "z": 3.154196340994403
+    },
+    {
+      "MoodDisturb": "",
+      "ci.lower": -0.06301659639298718,
+      "ci.upper": 0.010360918443513287,
+      "est": -0.026184999019978124,
+      "label": "a3 ✻ b3",
+      "lhs_1": "Age",
+      "lhs_2": "Memory",
+      "lhs_3": "Fatigue",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.15382739769930254,
+      "se": 0.018360725355854198,
+      "z": -1.4261418605463323
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are bias-corrected percentile bootstrapped. Standard errors, <em>z<\/em>-values and <em>p<\/em>-values are not bootstrapped."
+    }
+  ],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "MoodDisturb",
+        "title": "MoodDisturb",
+        "type": "string"
+      },
+      {
+        "name": "label",
+        "title": "Label",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

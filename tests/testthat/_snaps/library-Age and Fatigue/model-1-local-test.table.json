@@ -1,0 +1,150 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.4080002969159924,
+      "ci.upper": -0.1942495200416788,
+      "cond": "",
+      "estimate": -0.3045189994096746,
+      "lhs": "Age",
+      "op1": "⫫",
+      "op2": "",
+      "p.value": 1.1598660049433377e-06,
+      "rhs": "MoodDisturb"
+    },
+    {
+      "ci.lower": -0.49368611610293467,
+      "ci.upper": -0.2938465226880589,
+      "cond": "",
+      "estimate": -0.39724167029294416,
+      "lhs": "Memory",
+      "op1": "⫫",
+      "op2": "",
+      "p.value": 1.839111277989945e-11,
+      "rhs": "MoodDisturb"
+    },
+    {
+      "ci.lower": 0.0119693063992989,
+      "ci.upper": 0.2430217692682957,
+      "cond": "Age",
+      "estimate": 0.1292193343912611,
+      "lhs": "Memory",
+      "op1": "⫫",
+      "op2": "∣",
+      "p.value": 0.21604756334765474,
+      "rhs": "AudAttention"
+    },
+    {
+      "ci.lower": -0.38618864965918076,
+      "ci.upper": -0.16902628904757389,
+      "cond": "Age",
+      "estimate": -0.28087388929735274,
+      "lhs": "Memory",
+      "op1": "⫫",
+      "op2": "∣",
+      "p.value": 1.1382074968710758e-05,
+      "rhs": "HearImpair"
+    },
+    {
+      "ci.lower": -0.04827051765724773,
+      "ci.upper": 0.1850751286935107,
+      "cond": "",
+      "estimate": 0.06934331174451061,
+      "lhs": "MoodDisturb",
+      "op1": "⫫",
+      "op2": "",
+      "p.value": 1,
+      "rhs": "AudAttention"
+    },
+    {
+      "ci.lower": 0.11077994059044027,
+      "ci.upper": 0.3337863801749456,
+      "cond": "",
+      "estimate": 0.225077489466971,
+      "lhs": "MoodDisturb",
+      "op1": "⫫",
+      "op2": "",
+      "p.value": 0.0009677077001658505,
+      "rhs": "HearImpair"
+    },
+    {
+      "ci.lower": -0.209824875433915,
+      "ci.upper": 0.022988515054450594,
+      "cond": "Age",
+      "estimate": -0.09469878779809396,
+      "lhs": "AudAttention",
+      "op1": "⫫",
+      "op2": "∣",
+      "p.value": 0.8019869322570488,
+      "rhs": "HearImpair"
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "<em>p<\/em>-values adjusted for multiple comparisons with the Bonferroni method."
+    }
+  ],
+  "name": "localTestContainer_Model 1_localTestTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "cond",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "estimate",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "p.value",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Conditional independence tests"
+}

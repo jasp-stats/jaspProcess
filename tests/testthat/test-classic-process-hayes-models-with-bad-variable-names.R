@@ -45,70 +45,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1333.40664843794, 1369.87903104177, 0, "Model 1", 100, -652.70332421897,
-			 1))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.675381669663569, 0.224488212795565, -0.225446728434002, "W:Y",
-			 "<unicode>", 0.326065516606005, "W", 0.229562861755928, -0.982069689798942,
-			 -0.544848226766824, 0.0642086461795166, -0.240319790293654,
-			 "Y", "<unicode>", 0.121932433511127, "W", 0.155374506304836,
-			 -1.54671313852583, 1.68041090948102, 2.96919119331072, 2.32480105139587,
-			 "W", "<unicode>", 1.53743684450092e-12, "W", 0.328776521914545,
-			 7.07106772058416, 0.776405337505128, 1.37186438136359, 1.07413485943436,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.151905608612038,
-			 7.07106781144378, -0.25336171388213, 0.338176436911704, 0.042407361514787,
-			 "W:Y", "<unicode>", 0.778695382314384, "Y", 0.15090536240967,
-			 0.281019579673132, 0.732634584978516, 1.2945239244533, 1.01357925471591,
-			 "Y", "<unicode>", 1.53743684450092e-12, "Y", 0.14334175115127,
-			 7.07106789595635, 1.62269998112389, 2.86721922158439, 2.24495960135414,
-			 "W:Y", "<unicode>", 1.53743684450092e-12, "W:Y", 0.317485231942298,
-			 7.0710678024928))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, -0.165552017297987, 0.203659277784157, 0.0190536302430848,
-			 0.027586564383791, "W", "M", "<unicode>", 0.839687677154447,
-			 0.0941882855997446, 0.202292993462623, 50, -0.161248077731736,
-			 0.108819822174246, -0.026214127778745, -0.0379538027403325,
-			 "W", "M", "<unicode>", 0.703583484064061, 0.0688961384077062,
-			 -0.380487620708404, 84, -0.277715192290397, 0.126565839071872,
-			 -0.0755746766092626, -0.109419866737588, "W", "M", "<unicode>",
-			 0.463695285529652, 0.103134811290204, -0.732775632823026))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.164000843384163, 0.107013647723146, -0.0284935978305084, -0.0412541054407441,
-			 "W", "<unicode>", 0.680245090528211, "M", 0.0691376201922682,
-			 -0.412128704333027, -0.0406635365529525, 0.367940993271365,
-			 0.163638728359206, 0.156437886467127, "Y", "<unicode>", 0.116447616296166,
-			 "M", 0.104237764838369, 1.56986029595842, -0.182864249520655,
-			 0.089634390552825, -0.046614929483915, -0.0679475453511379,
-			 "W:Y", "<unicode>", 0.502499754310057, "M", 0.0695162365795786,
-			 -0.670561753304245))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, -0.165552017297987, 0.203659277784157, 0.0190536302430848,
-			 0.027586564383791, "Total", "W", "M", "<unicode>", 0.839687677154447,
-			 0.0941882855997446, 0.202292993462623, 50, -0.161248077731736,
-			 0.108819822174246, -0.026214127778745, -0.0379538027403325,
-			 "Total", "W", "M", "<unicode>", 0.703583484064061, 0.0688961384077062,
-			 -0.380487620708404, 84, -0.277715192290397, 0.126565839071872,
-			 -0.0755746766092626, -0.109419866737588, "Total", "W", "M",
-			 "<unicode>", 0.463695285529652, 0.103134811290204, -0.732775632823026
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -124,9 +87,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0314706501333301))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -175,66 +138,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(608.281967358096, 644.754349961929, 0, "Model 1", 100, -290.140983679048,
-			 1))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(0.0922263543047233, 0.197773644298568, 0.144999999301646, "sm:medexperimental",
-			 "<unicode>", 7.23782940248441e-08, "sm", 0.0269258238483943,
-			 5.38516481865392, -0.00962232346357093, 0.0896223247572324,
-			 0.0400000006468307, "medexperimental", "<unicode>", 0.114128611669934,
-			 "sm", 0.0253179775250037, 1.57990505392176, 0.180704808271948,
-			 0.319295189439374, 0.249999998855661, "sm", "<unicode>", 1.53743684450092e-12,
-			 "sm", 0.0353553387359689, 7.07106784417038, 0.758630464113866,
-			 1.34045718397482, 1.04954382404434, "M", "<unicode>", 1.53743684450092e-12,
-			 "M", 0.148427911035695, 7.07106781144378, 0.0922263543419002,
-			 0.197773644079461, 0.144999999210681, "sm:medexperimental",
-			 "<unicode>", 7.23782902500858e-08, "medexperimental", 0.0269258237830145,
-			 5.38516482835153, 0.180704807948752, 0.319295188308847, 0.249999998128799,
-			 "medexperimental", "<unicode>", 1.53743684450092e-12, "medexperimental",
-			 0.0353553385300134, 7.07106786480273, 0.148828480395511, 0.26297151907582,
-			 0.205899999735665, "sm:medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "sm:medexperimental", 0.0291186571744824, 7.07106782094684
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0389573762606175, 1.1896378175095, 0.614297596885058, 0.583318571629005,
-			 "s", "M", 0, "<unicode>", 0.0363780103680522, "m", 0.293546322872589,
-			 2.09267685888093, 1, -0.25899382458023, 0.891686616760853, 0.316346396090312,
-			 0.30039304865116, "s", "M", 1, "<unicode>", 0.281180548786566,
-			 "m", 0.29354632289611, 1.07767112518821))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0389573762606175, 1.1896378175095, 0.614297596885058, 0.583318571629005,
-			 "sm", "<unicode>", 0.0363780103680522, "M", 0.293546322872589,
-			 2.09267685888093, 1, -0.427566567054434, 0.723113874253121,
-			 0.147773653599343, 0.140321428862918, "medexperimental", "<unicode>",
-			 0.614677241564469, "M", 0.293546322887557, 0.503408293947351,
-			 1, -1.1116051438321, 0.515702742242607, -0.297951200794746,
-			 -0.282925522977845, "sm:medexperimental", "<unicode>", 0.472931529514601,
-			 "M", 0.415137191017463, -0.717717437130831))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0389573762606175, 1.1896378175095, 0.614297596885058, 0.583318571629005,
-			 "Total", "s", "M", 0, "<unicode>", 0.0363780103680522, "m",
-			 0.293546322872589, 2.09267685888093, 1, -0.25899382458023, 0.891686616760853,
-			 0.316346396090312, 0.30039304865116, "Total", "s", "M", 1, "<unicode>",
-			 0.281180548786566, "m", 0.29354632289611, 1.07767112518821
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -250,9 +180,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0536439737537356))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-1-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -303,125 +233,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1837.46300634853, 1907.80260137021, 0, "Model 1", 100, -891.731503174267,
-			 2))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.7756247024917, 0.164689365956105, -0.305467668267798, "W:Z",
-			 "<unicode>", 0.202870358345984, "W", 0.23988044572882, -1.27341629426986,
-			 -0.403934273729581, 0.194627939288785, -0.104653167220398, "Z",
-			 "<unicode>", 0.493114376693848, "W", 0.152697247944286, -0.685363807333204,
-			 -0.675381696635558, 0.224488144659242, -0.225446775988158, "W:Y",
-			 "<unicode>", 0.326065392429175, "W", 0.22956285125463, -0.982069941874408,
-			 -0.54484820072587, 0.0642086762006898, -0.24031976226259, "Y",
-			 "<unicode>", 0.12193247947208, "W", 0.155374507320217, -1.5467129480083,
-			 1.68041088834493, 2.96919111958924, 2.32480100396708, "W", "<unicode>",
-			 1.53743684450092e-12, "W", 0.328776508499659, 7.07106786484259,
-			 0.770361875904321, 1.36118592606663, 1.06577390098547, "M",
-			 "<unicode>", 1.53743684450092e-12, "M", 0.150723190533767, 7.07106781120523,
-			 -0.0338674680081915, 0.59158588815975, 0.278859210075779, "W:Z",
-			 "<unicode>", 0.0805151061915179, "Y", 0.159557359497786, 1.7477050946036,
-			 0.424979199384395, 0.896763157696622, 0.660871178540508, "Z",
-			 "<unicode>", 3.99656190364084e-08, "Y", 0.120355262146039, 5.49100360679376,
-			 -0.253361657489298, 0.338176496303967, 0.0424074194073344, "W:Y",
-			 "<unicode>", 0.778695089162037, "Y", 0.150905363174845, 0.281019961882995,
-			 0.732634599800299, 1.29452397615084, 1.01357928797557, "Y",
-			 "<unicode>", 1.53743684450092e-12, "Y", 0.143341760558523, 7.07106766392582,
-			 1.30470735181372, 2.48432033752955, 1.89451384467163, "W:Z",
-			 "<unicode>", 3.06235925506826e-10, "W:Y", 0.300927209637641,
-			 6.29558838149897, -0.0195934813278259, 0.577311899479554, 0.278859209075864,
-			 "Z", "<unicode>", 0.067056979965018, "W:Y", 0.15227457889933,
-			 1.83129194046381, 1.62269995121334, 2.8672191172581, 2.24495953423572,
-			 "W:Y", "<unicode>", 1.53743684450092e-12, "W:Y", 0.317485212958343,
-			 7.07106801389922, 0.00878389104457994, 0.632731146342059, 0.320757518693319,
-			 "W:Z", "<unicode>", 0.0438890928888922, "Z", 0.159173143031988,
-			 2.01514848914467, 0.721541842845492, 1.27492372182057, 0.998232782333029,
-			 "Z", "<unicode>", 1.53743684450092e-12, "Z", 0.141171440735667,
-			 7.07106747038268, 1.76008414569, 3.10996923049325, 2.43502668809162,
-			 "W:Z", "<unicode>", 1.53743684450092e-12, "W:Z", 0.344364767784248,
-			 7.07106799501981))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.174969894213867, 0.198761762565295, 0.0118959341757138,
-			 0.0172233819344405, "W", "M", "<unicode>", 0.900704142142239,
-			 0.0953414602837372, 0.124771889798114, 50, 16, -0.250438185884759,
-			 0.256999576707398, 0.00328069541131936, 0.0047499144871764,
-			 "W", "M", "<unicode>", 0.979781227377262, 0.129450787513128,
-			 0.0253431861971998, 84, 16, -0.476751104527485, 0.464524159797416,
-			 -0.0061134723650345, -0.00885131574648433, "W", "M", "<unicode>",
-			 0.979688474594752, 0.240125653264438, -0.0254594720802365, 16,
-			 50, -0.284987912551016, 0.255267263865164, -0.0148603243429258,
-			 -0.0215153377656041, "W", "M", "<unicode>", 0.914136880298027,
-			 0.137822730590369, -0.107822013678521, 50, 50, -0.158318499770107,
-			 0.111367373555467, -0.0234755631073202, -0.0339888052128682,
-			 "W", "M", "<unicode>", 0.732937123040766, 0.0687986808565926,
-			 -0.341221122484221, 84, 50, -0.321750237189884, 0.256010775422536,
-			 -0.0328697308836741, -0.0475900354465289, "W", "M", "<unicode>",
-			 0.823527058148543, 0.147390721760636, -0.223010855032346, 16,
-			 84, -0.537735191799058, 0.445215007818357, -0.0462600919903505,
-			 -0.0669771050262516, "W", "M", "<unicode>", 0.853635658184258,
-			 0.25075720966579, -0.184481602949746, 50, 84, -0.351356180150416,
-			 0.241605518640926, -0.0548753307547449, -0.0794505724735157,
-			 "W", "M", "<unicode>", 0.716778432068147, 0.151268519082123,
-			 -0.362767686810983, 84, 84, -0.277275049419353, 0.148736052357156,
-			 -0.0642694985310987, -0.0930518027071764, "W", "M", "<unicode>",
-			 0.554269989995217, 0.108678298462837, -0.591373801762972))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.160420800387674, 0.110370003953304, -0.0250253982171849, -0.0362327149082581,
-			 "W", "<unicode>", 0.717154761794967, "M", 0.069080556193109,
-			 -0.362263994331899, -0.0307793196015939, 0.533528787771037,
-			 0.251374734084722, 0.240313116443084, "Y", "<unicode>", 0.0807835823670187,
-			 "M", 0.143958795116599, 1.74615752987597, -0.250026019979163,
-			 0.232282762303549, -0.00887162883780702, -0.0129315953839478,
-			 "W:Y", "<unicode>", 0.94251954957736, "M", 0.123040215556791,
-			 -0.07210348907193, -0.401740418021794, 0.153960925348629, -0.123889746336582,
-			 -0.117537991576533, "Z", "<unicode>", 0.382161465636282, "M",
-			 0.141763151709349, -0.873920654575939, -0.259036957313412, 0.202955929187989,
-			 -0.0280405140627118, -0.0405622245743369, "W:Z", "<unicode>",
-			 0.811944070191329, "M", 0.11785749384824, -0.237918804711887
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.174969894213867, 0.198761762565295, 0.0118959341757138,
-			 0.0172233819344405, "Total", "W", "M", "<unicode>", 0.900704142142239,
-			 0.0953414602837372, 0.124771889798114, 50, 16, -0.250438185884759,
-			 0.256999576707398, 0.00328069541131936, 0.0047499144871764,
-			 "Total", "W", "M", "<unicode>", 0.979781227377262, 0.129450787513128,
-			 0.0253431861971998, 84, 16, -0.476751104527485, 0.464524159797416,
-			 -0.0061134723650345, -0.00885131574648433, "Total", "W", "M",
-			 "<unicode>", 0.979688474594752, 0.240125653264438, -0.0254594720802365,
-			 16, 50, -0.284987912551016, 0.255267263865164, -0.0148603243429258,
-			 -0.0215153377656041, "Total", "W", "M", "<unicode>", 0.914136880298027,
-			 0.137822730590369, -0.107822013678521, 50, 50, -0.158318499770107,
-			 0.111367373555467, -0.0234755631073202, -0.0339888052128682,
-			 "Total", "W", "M", "<unicode>", 0.732937123040766, 0.0687986808565926,
-			 -0.341221122484221, 84, 50, -0.321750237189884, 0.256010775422536,
-			 -0.0328697308836741, -0.0475900354465289, "Total", "W", "M",
-			 "<unicode>", 0.823527058148543, 0.147390721760636, -0.223010855032346,
-			 16, 84, -0.537735191799058, 0.445215007818357, -0.0462600919903505,
-			 -0.0669771050262516, "Total", "W", "M", "<unicode>", 0.853635658184258,
-			 0.25075720966579, -0.184481602949746, 50, 84, -0.351356180150416,
-			 0.241605518640926, -0.0548753307547449, -0.0794505724735157,
-			 "Total", "W", "M", "<unicode>", 0.716778432068147, 0.151268519082123,
-			 -0.362767686810983, 84, 84, -0.277275049419353, 0.148736052357156,
-			 -0.0642694985310987, -0.0930518027071764, "Total", "W", "M",
-			 "<unicode>", 0.554269989995217, 0.108678298462837, -0.591373801762972
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -437,9 +275,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0390095845674817))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -490,113 +328,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1050.43314292912, 1120.7727379508, 0, "Model 1", 100, -498.21657146456,
-			 2))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0981744991413526, 0.0336487149153187, -0.0322628921130169,
-			 "sm:Z", "<unicode>", 0.337368653068428, "sm", 0.0336289888733865,
-			 -0.959377406037603, -0.163250739174581, 0.0341991730101251,
-			 -0.0645257830822279, "Z", "<unicode>", 0.200188179431626, "sm",
-			 0.0503708011326141, -1.28101562078291, 0.0922263543227193, 0.197773644838652,
-			 0.144999999580685, "sm:medexperimental", "<unicode>", 7.23783006861822e-08,
-			 "sm", 0.0269258239815823, 5.38516480237959, -0.00962232422271028,
-			 0.0896223247520133, 0.0400000002646515, "medexperimental", "<unicode>",
-			 0.114128617876351, "sm", 0.0253179777173338, 1.57990502682471,
-			 0.180704808648628, 0.319295190749975, 0.249999999699302, "sm",
-			 "<unicode>", 1.53743684450092e-12, "sm", 0.0353553389742185,
-			 7.07106782038222, 0.756348936486646, 1.33642585351419, 1.04638739500042,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.14798152455941,
-			 7.07106781144378, -0.136062947076753, -0.00208333370350038,
-			 -0.0690731403901267, "sm:Z", "<unicode>", 0.043288314045008,
-			 "medexperimental", 0.0341791008482979, -2.0209174225122, -0.170527221528211,
-			 0.0272978559062021, -0.0716146828110045, "Z", "<unicode>", 0.155883375510317,
-			 "medexperimental", 0.0504665083120996, -1.41905364976151, 0.0922263550607142,
-			 0.197773645840852, 0.145000000450783, "sm:medexperimental",
-			 "<unicode>", 7.23782931366657e-08, "medexperimental", 0.026925824048983,
-			 5.38516482121409, 0.180704808494571, 0.319295190215869, 0.24999999935522,
-			 "medexperimental", "<unicode>", 1.53743684450092e-12, "medexperimental",
-			 0.0353553388772655, 7.07106783004072, -0.144326952733984, -0.0209201566367897,
-			 -0.0826235546853871, "sm:Z", "<unicode>", 0.00867819782481982,
-			 "sm:medexperimental", 0.0314819040223728, -2.6244776880925,
-			 -0.192385822151482, -0.0102862393485233, -0.101336030750003,
-			 "Z", "<unicode>", 0.0291546912933847, "sm:medexperimental",
-			 0.0464548288232174, -2.18138852982613, 0.148828480580883, 0.262971519722387,
-			 0.205900000151635, "sm:medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "sm:medexperimental", 0.0291186572921364, 7.0710678066615, 0.294098354697061,
-			 0.61062875972527, 0.452363557211165, "sm:Z", "<unicode>", 2.11779667136369e-08,
-			 "Z", 0.0807490360856016, 5.60209234858998, 0.721541822269099,
-			 1.27492365005128, 0.998232736160188, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.141171427676014, 7.071067797452, 0.323967566964574, 0.572432394133148,
-			 0.448199980548861, "sm:Z", "<unicode>", 1.53743684450092e-12,
-			 "sm:Z", 0.0633850491969325, 7.07106780269804))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.161184089888861, 1.33108020237688, 0.584948056244009,
-			 0.555449128192045, "s", "M", 0, "<unicode>", 0.124400991543797,
-			 "m", 0.380686661601063, 1.53656041896472, 1, 16, -0.358973682121172,
-			 1.00797183873091, 0.324499078304867, 0.308134591130897, "s",
-			 "M", 1, "<unicode>", 0.352085685110474, "m", 0.348716999810805,
-			 0.930551359643844, 1, 50, 0.0267415331716658, 1.18684672881786,
-			 0.606794130994764, 0.576193505483665, "s", "M", 0, "<unicode>",
-			 0.0403330123442005, "m", 0.295950641133449, 2.05032206948709,
-			 1, 50, -0.238349546615941, 0.931039852727186, 0.346345153055622,
-			 0.328878968422517, "s", "M", 1, "<unicode>", 0.245646434382757,
-			 "m", 0.298319103964951, 1.16098884869376, 1, 84, -0.0597319732395573,
-			 1.32459509271367, 0.632431559737057, 0.600538038800743, "s",
-			 "M", 0, "<unicode>", 0.0733215396230265, "m", 0.35315114891718,
-			 1.79082401876986, 1, 84, -0.400006269336274, 1.1439714329321,
-			 0.371982581797915, 0.353223501739594, "s", "M", 1, "<unicode>",
-			 0.344961184165626, "m", 0.393879100444467, 0.944408021086057
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.029685684133617, 1.18572499197262, 0.607705338053117, 0.577058760373841,
-			 "sm", "<unicode>", 0.0393390236481157, "M", 0.29491340579666,
-			 2.06062296968665, 1, -0.427734844448149, 0.721274257595184,
-			 0.146769706573518, 0.139368110879328, "medexperimental", "<unicode>",
-			 0.616571355517839, "M", 0.293119952995711, 0.500715509379416,
-			 1, -1.08932599516211, 0.568428039283827, -0.260448977939142,
-			 -0.247314537061148, "sm:medexperimental", "<unicode>", 0.537988184202285,
-			 "M", 0.422904208322727, -0.615858089878329, -0.226807989822147,
-			 0.32013354118535, 0.0466627756816014, 0.0442704014312394, "Z",
-			 "<unicode>", 0.738053637804759, "M", 0.139528464635499, 0.33443194407322,
-			 1, -0.392685638204959, 0.438474937619663, 0.0228946497073521,
-			 0.0217208539005046, "sm:Z", "<unicode>", 0.914014745959064,
-			 "M", 0.212034655325483, 0.107975980021793))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.161184089888861, 1.33108020237688, 0.584948056244009,
-			 0.555449128192045, "Total", "s", "M", 0, "<unicode>", 0.124400991543797,
-			 "m", 0.380686661601063, 1.53656041896472, 1, 16, -0.358973682121172,
-			 1.00797183873091, 0.324499078304867, 0.308134591130897, "Total",
-			 "s", "M", 1, "<unicode>", 0.352085685110474, "m", 0.348716999810805,
-			 0.930551359643844, 1, 50, 0.0267415331716658, 1.18684672881786,
-			 0.606794130994764, 0.576193505483665, "Total", "s", "M", 0,
-			 "<unicode>", 0.0403330123442005, "m", 0.295950641133449, 2.05032206948709,
-			 1, 50, -0.238349546615941, 0.931039852727186, 0.346345153055622,
-			 0.328878968422517, "Total", "s", "M", 1, "<unicode>", 0.245646434382757,
-			 "m", 0.298319103964951, 1.16098884869376, 1, 84, -0.0597319732395573,
-			 1.32459509271367, 0.632431559737057, 0.600538038800743, "Total",
-			 "s", "M", 0, "<unicode>", 0.0733215396230265, "m", 0.35315114891718,
-			 1.79082401876986, 1, 84, -0.400006269336274, 1.1439714329321,
-			 0.371982581797915, 0.353223501739594, "Total", "s", "M", 1,
-			 "<unicode>", 0.344961184165626, "m", 0.393879100444467, 0.944408021086057
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -612,9 +370,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0564900728003538))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-2-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -665,154 +423,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(2490.08046840291, 2604.70795658639, 0, "Model 1", 100, -1201.04023420145,
-			 3))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0310541969157009, 0.588772518368473, 0.278859160726386, "Y:Z",
-			 "<unicode>", 0.0778043959475179, "W", 0.158121965549696, 1.76357003757801,
-			 1.22954160577724, 2.60978670604476, 1.919664155911, "W:Y:Z",
-			 "<unicode>", 4.98371282020571e-08, "W", 0.352109812005402, 5.45189054794517,
-			 -0.775624687919475, 0.164689433680356, -0.305467627119559, "W:Z",
-			 "<unicode>", 0.202870444712702, "W", 0.23988045928826, -1.27341605075253,
-			 -0.403934279816372, 0.194627923816977, -0.104653177999698, "Z",
-			 "<unicode>", 0.493114325379628, "W", 0.152697245550105, -0.685363888671835,
-			 -0.675381622138651, 0.22448824802077, -0.225446687058941, "W:Y",
-			 "<unicode>", 0.32606559878001, "W", 0.229562858618189, -0.982069522988061,
-			 -0.544848259613168, 0.0642086372880384, -0.240319811162565,
-			 "Y", "<unicode>", 0.12193241578469, "W", 0.155374512415884,
-			 -1.54671321200553, 1.68041091894616, 2.96919122632459, 2.32480107263537,
-			 "W", "<unicode>", 1.53743684450092e-12, "W", 0.328776527921984,
-			 7.07106765598251, 0.760953920006059, 1.34456259931034, 1.0527582596582,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.148882500879535,
-			 7.07106781145501, -0.0802370608303138, 0.325472007516241, 0.122617473342964,
-			 "Y:Z", "<unicode>", 0.236128156721802, "Y", 0.103499113133388,
-			 1.18472003895276, -0.625684298275037, 0.144132371986403, -0.240775963144317,
-			 "W:Y:Z", "<unicode>", 0.220184404029429, "Y", 0.196385412266158,
-			 -1.22603792392684, -0.033867524119034, 0.59158584101228, 0.278859158446623,
-			 "W:Z", "<unicode>", 0.0805151665901043, "Y", 0.159557361784403,
-			 1.74770474597984, 0.424979182102677, 0.896763109025649, 0.660871145564163,
-			 "Z", "<unicode>", 3.99655983862601e-08, "Y", 0.120355254138429,
-			 5.4910036981356, -0.253361720125749, 0.33817643503491, 0.0424073574545803,
-			 "W:Y", "<unicode>", 0.778695404541984, "Y", 0.150905363523676,
-			 0.281019550692954, 0.732634597130008, 1.29452396683701, 1.01357928198351,
-			 "Y", "<unicode>", 1.53743684450092e-12, "Y", 0.143341758863712,
-			 7.07106770572844, -0.382157324569607, 0.218246306936021, -0.081955508816793,
-			 "Y:Z", "<unicode>", 0.592599472750356, "W:Y", 0.153167006190301,
-			 -0.535072864941735, -0.11298661085345, 1.03842478931555, 0.462719089231048,
-			 "W:Y:Z", "<unicode>", 0.115185787126826, "W:Y", 0.29373279541134,
-			 1.57530618459904, 1.30470737458427, 2.48432041577377, 1.89451389517902,
-			 "W:Z", "<unicode>", 3.06236369596036e-10, "W:Y", 0.300927223789348,
-			 6.29558825327548, -0.0195935377253455, 0.57731181215358, 0.278859137214118,
-			 "Z", "<unicode>", 0.0670570362107576, "W:Y", 0.152274571009274,
-			 1.83129156342943, 1.6226999617524, 2.86721915401774, 2.24495955788507,
-			 "W:Y", "<unicode>", 1.53743684450092e-12, "W:Y", 0.317485219647389,
-			 7.07106793940961, -0.0710699394131756, 0.331977648917438, 0.130453854752131,
-			 "Y:Z", "<unicode>", 0.204527511365711, "Z", 0.102820151673654,
-			 1.26875765721671, -0.431825811091107, 0.326657292513191, -0.0525842592889578,
-			 "W:Y:Z", "<unicode>", 0.785805407161543, "Z", 0.193494143154445,
-			 -0.271761503638824, 0.00878383357175999, 0.632731069975222,
-			 0.320757451773491, "W:Z", "<unicode>", 0.0438891305351425, "Z",
-			 0.159173138211997, 2.01514812974464, 0.721541822265471, 1.27492365003862,
-			 0.998232736152047, "Z", "<unicode>", 1.53743684450092e-12, "Z",
-			 0.141171427673712, 7.07106779750966, -0.295642787646179, 0.328798848804013,
-			 0.0165780305789171, "Y:Z", "<unicode>", 0.917115012220037, "W:Z",
-			 0.15929926299047, 0.104068470046273, 0.0961578252610454, 1.31208897311263,
-			 0.704123399186837, "W:Y:Z", "<unicode>", 0.0232101130233253,
-			 "W:Z", 0.310192217163859, 2.26995830399859, 1.7600841808063,
-			 3.10996935297688, 2.43502676689159, "W:Z", "<unicode>", 1.53743684450092e-12,
-			 "W:Z", 0.344364790072242, 7.07106776619282, -0.0762745106759337,
-			 0.708219178985617, 0.315972334154842, "Y:Z", "<unicode>", 0.114373119951173,
-			 "W:Y:Z", 0.200129618668898, 1.57883843609175, 2.7090229411233,
-			 4.78669050480086, 3.74785672296208, "W:Y:Z", "<unicode>", 1.53743684450092e-12,
-			 "W:Y:Z", 0.530026975002076, 7.0710678884738, 0.75319328953452,
-			 1.33085001937203, 1.04202165445327, "Y:Z", "<unicode>", 1.53743684450092e-12,
-			 "Y:Z", 0.147364118523093, 7.07106767167328))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.219815937024451, 0.190898828372216, -0.0144585543261175,
-			 -0.0209336402793407, "W", "M", "<unicode>", 0.890244547265863,
-			 0.104776100131516, -0.137994774647739, 50, 16, -0.253513292752167,
-			 0.257974547393674, 0.00223062732075351, 0.00322958636643049,
-			 "W", "M", "<unicode>", 0.986360806235199, 0.130483989547867,
-			 0.0170950269721422, 84, 16, -0.47947725473707, 0.520334708422695,
-			 0.0204287268428127, 0.0295774812229923, "W", "M", "<unicode>",
-			 0.93616233694411, 0.255058758999184, 0.0800941983838245, 16,
-			 50, -0.337592112424688, 0.281994014793272, -0.027799048815708,
-			 -0.0402485113580598, "W", "M", "<unicode>", 0.860391437677477,
-			 0.158060589915217, -0.17587590196025, 50, 50, -0.212792237140746,
-			 0.161539854541924, -0.0256261912994108, -0.0371025662933957,
-			 "W", "M", "<unicode>", 0.788428262892569, 0.0954946352676259,
-			 -0.268352156407455, 84, 50, -0.329882686606689, 0.283368927885958,
-			 -0.0232568793603653, -0.0336721871059043, "W", "M", "<unicode>",
-			 0.881822817711099, 0.156444613097459, -0.148658869742463, 16,
-			 84, -0.687352976544243, 0.60044344372221, -0.0434547664110166,
-			 -0.0629154497713375, "W", "M", "<unicode>", 0.89476906376169,
-			 0.328525531699671, -0.132272113482924, 50, 84, -0.434564902827767,
-			 0.317929863572353, -0.0583175196277068, -0.0844343044494146,
-			 "W", "M", "<unicode>", 0.761287793429494, 0.191966478041358,
-			 -0.303790121185339, 84, 84, -0.289312541973945, 0.140264426040222,
-			 -0.0745240579668615, -0.10789874191066, "W", "M", "<unicode>",
-			 0.496479991848181, 0.10958797493286, -0.680038644865182))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.215831968121992, 0.162413602501666, -0.0267091828101629, -0.0386705622493061,
-			 "W", "<unicode>", 0.78193429269225, "M", 0.0964929900771674,
-			 -0.276799203639591, -0.0417390631667264, 0.52344246489922, 0.240851700866247,
-			 0.230253143064558, "Y", "<unicode>", 0.0948255246791019, "M",
-			 0.144181610612243, 1.67047447898183, -0.240509129862208, 0.243737173933983,
-			 0.00161402203588764, 0.00235265479623833, "W:Y", "<unicode>",
-			 0.989575651124181, "M", 0.123534490331421, 0.0130653555258739,
-			 -0.412302843001728, 0.141791394132661, -0.135255724434534, -0.128321239542463,
-			 "Z", "<unicode>", 0.338636023122542, "M", 0.141353168095183,
-			 -0.956863763700409, -0.274754108465567, 0.214834192303648, -0.0299599580809592,
-			 -0.0433388109037175, "W:Z", "<unicode>", 0.8104257624303, "M",
-			 0.124897269702664, -0.239876805572156, -0.16839069892354, 0.13705904750163,
-			 -0.0156658257109546, -0.0228148670774107, "W:Y:Z", "<unicode>",
-			 0.840663991338624, "M", 0.0779222855201725, -0.201044227673468,
-			 -0.0892862781126114, 0.319128826830259, 0.114921274358824, 0.109767099093279,
-			 "Y:Z", "<unicode>", 0.27002582874926, "M", 0.104189441276574,
-			 1.1030030773825))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.219815937024451, 0.190898828372216, -0.0144585543261175,
-			 -0.0209336402793407, "Total", "W", "M", "<unicode>", 0.890244547265863,
-			 0.104776100131516, -0.137994774647739, 50, 16, -0.253513292752167,
-			 0.257974547393674, 0.00223062732075351, 0.00322958636643049,
-			 "Total", "W", "M", "<unicode>", 0.986360806235199, 0.130483989547867,
-			 0.0170950269721422, 84, 16, -0.47947725473707, 0.520334708422695,
-			 0.0204287268428127, 0.0295774812229923, "Total", "W", "M", "<unicode>",
-			 0.93616233694411, 0.255058758999184, 0.0800941983838245, 16,
-			 50, -0.337592112424688, 0.281994014793272, -0.027799048815708,
-			 -0.0402485113580598, "Total", "W", "M", "<unicode>", 0.860391437677477,
-			 0.158060589915217, -0.17587590196025, 50, 50, -0.212792237140746,
-			 0.161539854541924, -0.0256261912994108, -0.0371025662933957,
-			 "Total", "W", "M", "<unicode>", 0.788428262892569, 0.0954946352676259,
-			 -0.268352156407455, 84, 50, -0.329882686606689, 0.283368927885958,
-			 -0.0232568793603653, -0.0336721871059043, "Total", "W", "M",
-			 "<unicode>", 0.881822817711099, 0.156444613097459, -0.148658869742463,
-			 16, 84, -0.687352976544243, 0.60044344372221, -0.0434547664110166,
-			 -0.0629154497713375, "Total", "W", "M", "<unicode>", 0.89476906376169,
-			 0.328525531699671, -0.132272113482924, 50, 84, -0.434564902827767,
-			 0.317929863572353, -0.0583175196277068, -0.0844343044494146,
-			 "Total", "W", "M", "<unicode>", 0.761287793429494, 0.191966478041358,
-			 -0.303790121185339, 84, 84, -0.289312541973945, 0.140264426040222,
-			 -0.0745240579668615, -0.10789874191066, "Total", "W", "M", "<unicode>",
-			 0.496479991848181, 0.10958797493286, -0.680038644865182))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -828,9 +465,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0507455714085702))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -881,149 +518,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1189.15287476073, 1303.7803629442, 0, "Model 1", 100, -550.576437380363,
-			 3))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.132162254953493, 0.00110487215382099, -0.0655286913998359,
-			 "medexperimental:Z", "<unicode>", 0.0539216805672085, "sm",
-			 0.0339973408079199, -1.9274652029423, -0.104014147145496, 0.00267811451786115,
-			 -0.0506680163138175, "sm:medexperimental:Z", "<unicode>", 0.0626639093530967,
-			 "sm", 0.0272179138251857, -1.86156869476649, -0.0981744947608563,
-			 0.0336487203632795, -0.0322628871987884, "sm:Z", "<unicode>",
-			 0.337368730570589, "sm", 0.0336289891457038, -0.959377252138133,
-			 -0.163250738590775, 0.0341991716028526, -0.0645257834939614,
-			 "Z", "<unicode>", 0.200188172023401, "sm", 0.0503708006246768,
-			 -1.28101564187467, 0.092226353086491, 0.197773642584127, 0.144999997835309,
-			 "sm:medexperimental", "<unicode>", 7.23783057932081e-08, "sm",
-			 0.026925823721808, 5.3851647895128, -0.00962232653937236, 0.0896223211945109,
-			 0.0399999973275693, "medexperimental", "<unicode>", 0.114128639922858,
-			 "sm", 0.0253179774007871, 1.57990493057024, 0.180704807986706,
-			 0.319295188444467, 0.249999998215586, "sm", "<unicode>", 1.53743684450092e-12,
-			 "sm", 0.0353553385549285, 7.07106786227441, 0.719380656934463,
-			 1.27110499138534, 0.995242824159901, "M", "<unicode>", 1.53743684450092e-12,
-			 "M", 0.140748589974818, 7.07106781203256, -0.101567002396761,
-			 0.0299523203086753, -0.035807341044043, "medexperimental:Z",
-			 "<unicode>", 0.285865136628919, "medexperimental", 0.033551464144965,
-			 -1.06723631759649, -0.104014147642291, 0.0026781142259004, -0.0506680167081952,
-			 "sm:medexperimental:Z", "<unicode>", 0.0626639078132374, "medexperimental",
-			 0.0272179138774401, -1.86156870568218, -0.136062949257204, -0.00208333391952664,
-			 -0.0690731415883654, "sm:Z", "<unicode>", 0.043288313483153,
-			 "medexperimental", 0.0341791013494359, -2.02091742793891, -0.170527220659473,
-			 0.0272978552770117, -0.0716146826912308, "Z", "<unicode>", 0.155883373069796,
-			 "medexperimental", 0.0504665079299681, -1.41905365813323, 0.0922263550512961,
-			 0.197773645736244, 0.14500000039377, "sm:medexperimental", "<unicode>",
-			 7.23782920264426e-08, "medexperimental", 0.0269258240246994,
-			 5.38516482395339, 0.180704808146016, 0.319295189000128, 0.249999998573072,
-			 "medexperimental", "<unicode>", 1.53743684450092e-12, "medexperimental",
-			 0.0353553386560405, 7.07106785216322, -0.141970629380789, -0.019164916888249,
-			 -0.0805677731345191, "medexperimental:Z", "<unicode>", 0.0101199552072568,
-			 "sm:medexperimental", 0.0313285635504571, -2.57170339153145,
-			 -0.121561510545294, -0.0223356558773795, -0.0719485832113368,
-			 "sm:medexperimental:Z", "<unicode>", 0.00447842020940636, "sm:medexperimental",
-			 0.0253131831632101, -2.84233645162044, -0.144326954827473, -0.0209201563479214,
-			 -0.0826235555876972, "sm:Z", "<unicode>", 0.0086781983855555,
-			 "sm:medexperimental", 0.0314819046301281, -2.62447766608843,
-			 -0.192385826007435, -0.0102862429725646, -0.10133603449, "Z",
-			 "<unicode>", 0.0291546855489933, "sm:medexperimental", 0.0464548288823798,
-			 -2.18138860755629, 0.148828480780872, 0.262971520419937, 0.205900000600405,
-			 "sm:medexperimental", "<unicode>", 1.53743684450092e-12, "sm:medexperimental",
-			 0.0291186574190677, 7.07106779124974, 0.292613741995883, 0.607946861418746,
-			 0.450280301707314, "medexperimental:Z", "<unicode>", 2.17507754030066e-08,
-			 "Z", 0.080443600471787, 5.59746579052284, 0.176565803793655,
-			 0.416086061779778, 0.296325932786717, "sm:medexperimental:Z",
-			 "<unicode>", 1.23713635558076e-06, "Z", 0.0611032294152926,
-			 4.84959527707964, 0.294098355544883, 0.61062876450332, 0.452363560024101,
-			 "sm:Z", "<unicode>", 2.11779709324844e-08, "Z", 0.0807490370882292,
-			 5.60209231386664, 0.721541820253813, 1.27492364302206, 0.998232731637936,
-			 "Z", "<unicode>", 1.53743684450092e-12, "Z", 0.141171426396927,
-			 7.07106782948584, 0.187143341822296, 0.396266533459582, 0.291704937640939,
-			 "medexperimental:Z", "<unicode>", 4.5542760229722e-08, "sm:Z",
-			 0.0533487332641882, 5.46788873498434, 0.19950376946672, 0.380070524799955,
-			 0.289787147133337, "sm:medexperimental:Z", "<unicode>", 3.15435455533475e-10,
-			 "sm:Z", 0.0460637942221191, 6.29099604205391, 0.323967570347634,
-			 0.572432405933058, 0.448199988140346, "sm:Z", "<unicode>", 1.53743684450092e-12,
-			 "sm:Z", 0.0633850513441274, 7.07106768293044, 0.199059802790248,
-			 0.379077765218177, 0.289068784004212, "medexperimental:Z", "<unicode>",
-			 3.08328917952849e-10, "sm:medexperimental:Z", 0.0459237934594431,
-			 6.29453192405586, 0.206767460049976, 0.365346425965744, 0.28605694300786,
-			 "sm:medexperimental:Z", "<unicode>", 1.53743684450092e-12, "sm:medexperimental:Z",
-			 0.0404545611977102, 7.07106774956321, 0.321764168678678, 0.568539113322525,
-			 0.445151641000601, "medexperimental:Z", "<unicode>", 1.53743684450092e-12,
-			 "medexperimental:Z", 0.0629539487945636, 7.07106781265233))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.879499919323798, 0.893298526181662, 0.00689930342893175,
-			 0.00655137157268046, "s", "M", 0, "<unicode>", 0.98782841359936,
-			 "m", 0.452252811655997, 0.0152554130148331, 1, 16, -0.226283140548378,
-			 1.45177494307225, 0.612745901261938, 0.58184512685297, "s",
-			 "M", 1, "<unicode>", 0.1523245776692, "m", 0.428083907882221,
-			 1.43136868725867, 1, 50, -0.0706125269885225, 1.07521945147404,
-			 0.502303462242758, 0.476972299782691, "s", "M", 0, "<unicode>",
-			 0.0857243613881491, "m", 0.2923094473931, 1.71839626369399,
-			 1, 50, -0.295305856051609, 0.864579215316547, 0.284636679632469,
-			 0.270282452525072, "s", "M", 1, "<unicode>", 0.33607305880152,
-			 "m", 0.295894485949023, 0.96195330818536, 1, 84, 0.300129780508315,
-			 1.86723878103384, 1.08368428077108, 1.02903408495306, "s", "M",
-			 0, "<unicode>", 0.00671410906957792, "m", 0.399780050267934,
-			 2.71070124696014, 1, 84, -1.01591963295738, 0.815088807815111,
-			 -0.100415412571135, -0.0953514635432364, "s", "M", 1, "<unicode>",
-			 0.82978674836684, "m", 0.467102573112377, -0.214975079032537
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.0455078394747761, 1.09144170908876, 0.52296693480699, 0.496593713472439,
-			 "sm", "<unicode>", 0.071378176007804, "M", 0.290043479760763,
-			 1.80306392420319, 1, -0.439133034012467, 0.692988161063697,
-			 0.126927563525615, 0.120526606785297, "medexperimental", "<unicode>",
-			 0.660312309478151, "M", 0.28881173429874, 0.439482017009475,
-			 1, -1.06445647733317, 0.560424877022163, -0.252015800155503,
-			 -0.239306643926041, "sm:medexperimental", "<unicode>", 0.543205466323327,
-			 "M", 0.414518166449024, -0.607972872007999, -0.308134865837216,
-			 0.319885281030181, 0.00587520759648237, 0.00557398898557968,
-			 "Z", "<unicode>", 0.970746996836028, "M", 0.160212165075772,
-			 0.0366714200117307, 1, -0.0759541811987579, 1.11431963668781,
-			 0.519182727744526, 0.49256451936845, "sm:Z", "<unicode>", 0.087298399449024,
-			 "M", 0.303646859655406, 1.70982413035235, 1, -1.73253791647849,
-			 0.00645663279940256, -0.863040641839546, -0.81879303032653,
-			 "sm:medexperimental:Z", "<unicode>", 0.0517256684496272, "M",
-			 0.443629210280103, -1.94540986445557, 1, -0.448506068227004,
-			 0.741301251535381, 0.146397591654189, 0.138891868924667, "medexperimental:Z",
-			 "<unicode>", 0.629578553625015, "M", 0.303527852845112, 0.48232012410701
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.879499919323798, 0.893298526181662, 0.00689930342893175,
-			 0.00655137157268046, "Total", "s", "M", 0, "<unicode>", 0.98782841359936,
-			 "m", 0.452252811655997, 0.0152554130148331, 1, 16, -0.226283140548378,
-			 1.45177494307225, 0.612745901261938, 0.58184512685297, "Total",
-			 "s", "M", 1, "<unicode>", 0.1523245776692, "m", 0.428083907882221,
-			 1.43136868725867, 1, 50, -0.0706125269885225, 1.07521945147404,
-			 0.502303462242758, 0.476972299782691, "Total", "s", "M", 0,
-			 "<unicode>", 0.0857243613881491, "m", 0.2923094473931, 1.71839626369399,
-			 1, 50, -0.295305856051609, 0.864579215316547, 0.284636679632469,
-			 0.270282452525072, "Total", "s", "M", 1, "<unicode>", 0.33607305880152,
-			 "m", 0.295894485949023, 0.96195330818536, 1, 84, 0.300129780508315,
-			 1.86723878103384, 1.08368428077108, 1.02903408495306, "Total",
-			 "s", "M", 0, "<unicode>", 0.00671410906957792, "m", 0.399780050267934,
-			 2.71070124696014, 1, 84, -1.01591963295738, 0.815088807815111,
-			 -0.100415412571135, -0.0953514635432364, "Total", "s", "M",
-			 1, "<unicode>", 0.82978674836684, "m", 0.467102573112377, -0.214975079032537
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1039,9 +560,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.102606276269811))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-3-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1092,68 +613,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(752.562510140221, 789.034892744054, 0, "Model 1", 100, -362.28125507011,
-			 4))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.68041089638044, 2.96919114761667, 2.32480102199856, "W", "<unicode>",
-			 1.53743684450092e-12, "W", 0.328776513599729, 7.07106780999843,
-			 0.797840916249275, 1.40973983836071, 1.10379037730499, "M",
-			 "<unicode>", 1.53743684450092e-12, "M", 0.156099532169473, 7.07106781144378,
-			 -0.0121424136522566, 0.0193301853316798, 0.00359388583971162,
-			 "Z", "<unicode>", 0.654427263313656, "jasp", 0.00802887176299879,
-			 0.447620281628373, 0.00468047960684663, 0.00827014312250761,
-			 0.00647531136467712, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000915747315760847, 7.0710678079325, 0.71813657339283,
-			 1.26890676607699, 0.993521669734912, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.140505181990223, 7.07106781160605))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.179344122982528, 0.0952661457424963, -0.0420389886200159, -0.0608656326301109,
-			  "W", "M", "", "<unicode>", "", 0.548448850599117, 0.0700549272566015,
-			  -0.600086107662819, -0.0210322557379918, 0.0260802310078551,
-			  0.00252398763493169, 0.00365432445436021, "W", "jasp", "M",
-			  "<unicode>", "<unicode>", 0.833663904065157, 0.0120187123634577,
-			  0.210004829020265, -0.011470803408624, 0.0087231504317725, -0.00137382648842574,
-			  -0.00198907778438379, "W", "Z", "M", "<unicode>", "<unicode>",
-			  0.78971642094283, 0.00515161349894279, -0.26667887424157))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.179344122982528, 0.0952661457424963, -0.0420389886200159, -0.0608656326301109,
-			  "W", "<unicode>", 0.548448850599117, "M", 0.0700549272566015,
-			  -0.600086107662819, -2.83802376962187, 2.28501281086359, -0.27650547937914,
-			  -0.0214418273068079, "jasp", "<unicode>", 0.832442407449962,
-			  "M", 1.30692110184047, -0.211570139153581, -0.176275917663307,
-			  0.237313209387015, 0.0305186458618544, 0.0289539720326133, "Z",
-			  "<unicode>", 0.772389630562611, "M", 0.105509369129397, 0.289250576642403,
-			  -0.0194720938507664, 0.00121576388147244, -0.00912816498464696,
-			  -0.17042971207962, "W", "<unicode>", 0.0837015025042691, "jasp",
-			  0.0052776117049655, -1.72960147410213, -0.173143918862319, 0.0831119761185618,
-			  -0.0450159713718787, -0.0686979244900604, "W", "<unicode>",
-			  0.491071199020862, "Z", 0.0653726030177582, -0.688606071868522
-			 ))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.176023203401415, 0.0942455484543949, -0.04088882747351, -0.0592003859601345,
-			 "Total", "W", "M", "<unicode>", 0.553151714197891, 0.0689473770915321,
-			 -0.593043988014619, -0.0240755713830474, 0.0263758936760593,
-			 0.00115016114650594, 0.00166524666997642, "Total indirect",
-			 "W", "M", "<unicode>", 0.928792567851924, 0.0128705081973601,
-			 0.0893640817339175))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1169,10 +655,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.00473076846047205, "jasp", 0.0290462867595422, "Z", 0.00471940482924205
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1223,69 +708,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(526.059996537569, 562.532379141402, 0, "Model 1", 100, -249.029998268785,
-			 4))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(0.180704808792601, 0.319295191255381, 0.250000000023991, "sm",
-			 "<unicode>", 1.53743684450092e-12, "sm", 0.0353553390664225,
-			 7.07106781112503, 0.759557816133643, 1.34209576261855, 1.0508267893761,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.148609349732928,
-			 7.07106781144378, -0.0118702791480636, 0.0198380496375273, 0.00398388524473186,
-			 "Z", "<unicode>", 0.622361658675306, "jasp", 0.00808900802149993,
-			 0.49250603215413, 0.00480662801652399, 0.00849304024081898,
-			 0.00664983412867149, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000940428562303423, 7.07106780379343, 0.70950376814694,
-			 1.25365308662132, 0.98157842738413, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.138816152431004, 7.07106781303425))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0761248335407898, 0.887469273767342, 0.481797053654066, 0.457500030230142,
-			 "s", "M", "", "<unicode>", "", 0.0199252039998306, "m", 0.206979425802294,
-			 2.32775335899461, 1, -0.0215431635928343, 0.021681990610801,
-			 6.94135089833376e-05, 6.5912986012278e-05, "s", "jasp", "M",
-			 "<unicode>", "<unicode>", 0.99497746781897, "m", 0.011027027676169,
-			 0.00629485215978466, 1, -0.0748789044303343, 0.0414053401046659,
-			 -0.0167367821628342, -0.0158927463075559, "s", "Z", "M", "<unicode>",
-			 "<unicode>", 0.572621481938373, "m", 0.0296648931950371, -0.564194924040187
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0761248335407898, 0.887469273767342, 0.481797053654066, 0.457500030230142,
-			  "sm", "<unicode>", 0.0199252039998306, "M", 0.206979425802294,
-			  2.32775335899461, -2.47474004314175, 2.45889351392222, -0.00792326460976686,
-			  -0.000614415569319347, "jasp", "<unicode>", 0.99497712291839,
-			  "M", 1.25860311617454, -0.00629528443712201, -0.138193827042478,
-			  0.267884482770667, 0.0648453278640943, 0.0615207443269757, "Z",
-			  "<unicode>", 0.531340797642823, "M", 0.103593309115943, 0.625960580055598,
-			  1, -0.0407263673300892, 0.0232049257521384, -0.0087607207889754,
-			  -0.107277532184441, "sm", "<unicode>", 0.591156438991387, "jasp",
-			  0.0163093030245733, -0.537160955055871, 1, -0.64646858318393,
-			  0.130262320863476, -0.258103131160227, -0.258331502348017, "sm",
-			  "<unicode>", 0.192721909237096, "Z", 0.19814927982712, -1.30256911044752
-			 ))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0625107998555045, 0.867748570144925, 0.465129685000215, 0.441673196908598,
-			 "Total", "s", "M", "<unicode>", 0.0235575795475436, "m", 0.205421573212833,
-			 2.26426892621596, 1, -0.0777843851627293, 0.0444496478550274,
-			 -0.0166673686538509, -0.0158268333215436, "Total indirect",
-			 "s", "M", "<unicode>", 0.592991157035792, "m", 0.031182724269916,
-			 -0.534506494993159))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1301,10 +750,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0524871455266089, "jasp", 0.00287711722817208, "Z", 0.0166837912779469
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-4-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1361,196 +809,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1632.07305708222, 1723.2540135918, 0, "Model 1", 100, -781.036528541108,
-			 10))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.775624647636772, 0.164689430232677, -0.305467608702048, "W:Z",
-			 "<unicode>", 0.202870450939249, "W", 0.239880448132345, -1.27341603319633,
-			 -0.403934268966653, 0.194627913220301, -0.104653177873176, "Z",
-			 "<unicode>", 0.493114310410369, "W", 0.152697240078985, -0.685363912399741,
-			 -0.675381632732128, 0.224488222714744, -0.225446705008692, "W:Y",
-			 "<unicode>", 0.326065552352018, "W", 0.229562854864919, -0.982069617235555,
-			 -0.544848222193963, 0.0642086428787285, -0.240319789657617,
-			 "Y", "<unicode>", 0.121932429674951, "W", 0.155374504296215,
-			 -1.54671315442756, 1.68041088949124, 2.96919112358751, 2.32480100653937,
-			 "W", "<unicode>", 1.53743684450092e-12, "W", 0.328776509227212,
-			 7.07106785701878, 0.770087765805581, 1.3607015889729, 1.06539467738924,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.150669560212842,
-			 7.07106781146915, 0.00462621247915403, 0.00817425616835696,
-			 0.0064002343237555, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000905129817993964, 7.07106781427255, -0.0338675307343898,
-			 0.591585808963625, 0.278859139114618, "W:Z", "<unicode>", 0.0805151752684667,
-			 "Y", 0.159557355296197, 1.7477046958879, 0.424979177939771,
-			 0.896763090704205, 0.660871134321988, "Z", "<unicode>", 3.99655823990486e-08,
-			 "Y", 0.120355250526491, 5.49100376951588, -0.253361723555906,
-			 0.338176425342004, 0.0424073508930492, "W:Y", "<unicode>", 0.77869543560972,
-			 "Y", 0.150905361926007, 0.281019510187072, 0.73263458776998,
-			 1.29452393418976, 1.01357926097987, "Y", "<unicode>", 1.53743684450092e-12,
-			 "Y", 0.143341752922986, 7.07106785225685, 1.30470737488936,
-			 2.4843204101498, 1.89451389251958, "W:Z", "<unicode>", 3.06236147551431e-10,
-			 "W:Y", 0.300927222276806, 6.29558827608131, -0.019593539300475,
-			 0.577311812084042, 0.278859136391783, "Z", "<unicode>", 0.0670570377054538,
-			 "W:Y", 0.15227457139336, 1.83129155340997, 1.6226999721282,
-			 2.86721919020791, 2.24495958116805, "W:Y", "<unicode>", 1.53743684450092e-12,
-			 "W:Y", 0.317485226232808, 7.07106786607402, 0.00878383229420765,
-			 0.632731052612589, 0.320757442453398, "W:Z", "<unicode>", 0.043889131226849,
-			 "Z", 0.159173134108585, 2.01514812314108, 0.721541818903859,
-			 1.27492363831351, 0.998232728608685, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.141171425540127, 7.07106785094372, 1.76008416251705,
-			 3.109969289185, 2.43502672585102, "W:Z", "<unicode>", 1.53743684450092e-12,
-			 "W:Z", 0.344364778464216, 7.07106788537044))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.176444770852939, 0.197964918108211, 0.0107600736276356,
-			  0.0155788402113343, "W", "M", "", "<unicode>", "", 0.910304946941534,
-			  0.0955144308554765, 0.112653905082853, 50, 16, -0.253713094439822,
-			  0.255779160654582, 0.00103303310738025, 0.00149566427422591,
-			  "W", "M", "", "<unicode>", "", 0.99365852580501, 0.129974902374027,
-			  0.00794794293753348, 84, 16, -0.481498197098939, 0.462351281732197,
-			  -0.00957345768337086, -0.0138608129163868, "W", "M", "", "<unicode>",
-			  "", 0.968284627491674, 0.240782352705483, -0.0397597979079504,
-			  16, 50, -0.286449365067631, 0.254299082229862, -0.0160751414188848,
-			  -0.0232741957170452, "W", "M", "", "<unicode>", "", 0.907232540959648,
-			  0.137948567311147, -0.116529962813074, 50, 50, -0.162770604502558,
-			  0.111166240624278, -0.0258021819391402, -0.0373573716541535,
-			  "W", "M", "", "<unicode>", "", 0.711964476874762, 0.0698831323655984,
-			  -0.369219024186756, 84, 50, -0.327568221561612, 0.254750876101829,
-			  -0.0364086727298913, -0.0527138488447663, "W", "M", "", "<unicode>",
-			  "", 0.806388358667322, 0.148553519926055, -0.245087916785912,
-			  16, 84, -0.53914291257157, 0.444007775805707, -0.0475675683829317,
-			  -0.0688701186185326, "W", "M", "", "<unicode>", "", 0.849577892975773,
-			  0.250808355697412, -0.189657032161718, 50, 84, -0.354786248143845,
-			  0.24019703033747, -0.0572946089031871, -0.082953294555641, "W",
-			  "M", "", "<unicode>", "", 0.705821355470089, 0.151784237663158,
-			  -0.377474036733223, 84, 84, -0.284184601940924, 0.148382402553047,
-			  -0.0679010996939382, -0.0983097717462537, "W", "M", "", "<unicode>",
-			  "", 0.538342968416112, 0.110350753357206, -0.615320671841198,
-			  16, 16, -0.0111793920727019, 0.013451126399371, 0.00113586716333452,
-			  0.0016445512968835, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.856546242903825, 0.00628341098774142, 0.180772380726096, 50,
-			  16, -0.0215877976960596, 0.0260831299569311, 0.00224766613043573,
-			  0.0032542557519823, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.853367777277042, 0.0121611743963187, 0.184823114708076, 84,
-			  16, -0.0335644230028843, 0.0404843952107508, 0.00345998610393328,
-			  0.00500949830939567, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.854671262801171, 0.018890351760982, 0.183161549753661, 16,
-			  50, -0.0123952664046456, 0.014824908018758, 0.00121482080705622,
-			  0.00175886335851139, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.861123524799391, 0.00694404964532839, 0.174944141978232, 50,
-			  50, -0.0219770969254837, 0.0266303364737986, 0.00232661977415743,
-			  0.00336856781361019, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.85116720409492, 0.0124000833134414, 0.187629366299131, 84,
-			  50, -0.0336272221674576, 0.0407051016627675, 0.00353893974765497,
-			  0.00512381037102356, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.851953409042798, 0.018962675951331, 0.186626600419577, 16,
-			  84, -0.015137591473509, 0.0177525449514646, 0.00130747673897778,
-			  0.00189301410951842, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.876168348744235, 0.00839049510205464, 0.155828318004453, 50,
-			  84, -0.0233282498061843, 0.0281668012183422, 0.00241927570607899,
-			  0.00350271856461722, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.853887055936485, 0.0131367339988676, 0.184161124544924, 84,
-			  84, -0.0343088389363229, 0.0415720302954759, 0.00363159567957653,
-			  0.00525796112203059, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.851186688630283, 0.0193577203026019, 0.187604512453277))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.165033027140121, 0.110210436286898, -0.0274112954266112, -0.0396871068186816,
-			  "W", "<unicode>", 0.696253532277203, "M", 0.070216459485507,
-			  -0.39038276249558, -2.7721635340408, 2.28533086764121, -0.243416333199793,
-			  -0.0188759043138773, "jasp", "<unicode>", 0.850355026635895,
-			  "M", 1.29020085102963, -0.188665457014338, -0.0323661796263408,
-			  0.532496986405532, 0.250065403389596, 0.239061398809007, "Y",
-			  "<unicode>", 0.0826778673229251, "M", 0.144100394315263, 1.73535544144662,
-			  -0.251421174599156, 0.231388138824765, -0.0100165178871953,
-			  -0.0146004253656279, "W:Y", "<unicode>", 0.935184215464927,
-			  "M", 0.123167904418719, -0.0813240911621211, -0.400451576319203,
-			  0.156816914170204, -0.121817331074499, -0.11557182463053, "Z",
-			  "<unicode>", 0.39150829195194, "M", 0.142162941483892, -0.856885274059288,
-			  -0.259080203021117, 0.202833682278043, -0.0281232603715368,
-			  -0.0406819207892173, "W:Z", "<unicode>", 0.811367914551826,
-			  "M", 0.117837340109991, -0.238661703881691, -0.0202939830168777,
-			  0.000690550004209228, -0.00980171650633422, -0.183005425771481,
-			  "W", "<unicode>", 0.0671052183463137, "jasp", 0.00535329556731915,
-			  -1.83096867771917, -0.0272440858154831, 0.0164861366410571,
-			  -0.00537897458721299, -0.0663127878616184, "Y", "<unicode>",
-			  0.629688572025293, "jasp", 0.0111558739858177, -0.482165233674312,
-			  -0.023391310375865, 0.0139844956187374, -0.0047034073785638,
-			  -0.0884103851771005, "W:Y", "<unicode>", 0.621809454964315,
-			  "jasp", 0.00953481959092566, -0.493287506251304, -0.0130177535774709,
-			  0.0300455004285068, 0.00851387342551794, 0.104162651818335,
-			  "Z", "<unicode>", 0.438343107713032, "jasp", 0.0109857258464072,
-			  0.774994164659803, -0.0182406527994527, 0.0175608028884514,
-			  -0.000339924955500676, -0.00634104419935592, "W:Z", "<unicode>",
-			  0.970310679684336, "jasp", 0.00913319223473019, -0.0372186358027225
-			 ))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.174969887594895, 0.198761769176835, 0.0118959407909701,
-			 0.0172233915082178, "Total", "W", "M", "<unicode>", 0.900704087208404,
-			 0.0953414602818413, 0.124771959185482, 50, 16, -0.250438182054786,
-			 0.256999580530418, 0.00328069923781598, 0.00474992002620822,
-			 "Total", "W", "M", "<unicode>", 0.979781203799514, 0.129450787511354,
-			 0.0253432157570167, 84, 16, -0.476751103736588, 0.464524160577713,
-			 -0.00611347157943758, -0.00885131460699116, "Total", "W", "M",
-			 "<unicode>", 0.979688477204042, 0.240125653261734, -0.0254594688089156,
-			 16, 50, -0.284987908815621, 0.255267267591964, -0.0148603206118286,
-			 -0.0215153323585338, "Total", "W", "M", "<unicode>", 0.914136901771574,
-			 0.137822730588176, -0.107821986608524, 50, 50, -0.158318498825105,
-			 0.111367374495139, -0.0234755621649827, -0.0339888038405434,
-			 "Total", "W", "M", "<unicode>", 0.732937133346281, 0.0687986808552331,
-			 -0.341221108793936, 84, 50, -0.321750239285356, 0.256010773320884,
-			 -0.0328697329822363, -0.0475900384737427, "Total", "W", "M",
-			 "<unicode>", 0.823527047065348, 0.147390721759059, -0.223010869272821,
-			 16, 84, -0.537735191445333, 0.445215008157425, -0.0462600916439539,
-			 -0.0669771045090142, "Total", "W", "M", "<unicode>", 0.853635659265702,
-			 0.250757209662051, -0.184481601571095, 50, 84, -0.35135618258725,
-			 0.241605516193034, -0.0548753331971081, -0.0794505759910238,
-			 "Total", "W", "M", "<unicode>", 0.716778420000932, 0.151268519079302,
-			 -0.362767702963628, 84, 84, -0.27727505489836, 0.148736046869637,
-			 -0.0642695040143617, -0.0930518106242231, "Total", "W", "M",
-			 "<unicode>", 0.554269956188997, 0.108678298460665, -0.591373852228863,
-			 16, 16, -0.0111793920727019, 0.013451126399371, 0.00113586716333452,
-			 0.0016445512968835, "Total indirect", "W", "M", "<unicode>",
-			 0.856546242903825, 0.00628341098774142, 0.180772380726096, 50,
-			 16, -0.0215877976960596, 0.0260831299569311, 0.00224766613043573,
-			 0.0032542557519823, "Total indirect", "W", "M", "<unicode>",
-			 0.853367777277042, 0.0121611743963187, 0.184823114708076, 84,
-			 16, -0.0335644230028843, 0.0404843952107508, 0.00345998610393328,
-			 0.00500949830939567, "Total indirect", "W", "M", "<unicode>",
-			 0.854671262801171, 0.018890351760982, 0.183161549753661, 16,
-			 50, -0.0123952664046456, 0.014824908018758, 0.00121482080705622,
-			 0.00175886335851139, "Total indirect", "W", "M", "<unicode>",
-			 0.861123524799391, 0.00694404964532839, 0.174944141978232, 50,
-			 50, -0.0219770969254837, 0.0266303364737986, 0.00232661977415743,
-			 0.00336856781361019, "Total indirect", "W", "M", "<unicode>",
-			 0.85116720409492, 0.0124000833134414, 0.187629366299131, 84,
-			 50, -0.0336272221674576, 0.0407051016627675, 0.00353893974765497,
-			 0.00512381037102356, "Total indirect", "W", "M", "<unicode>",
-			 0.851953409042798, 0.018962675951331, 0.186626600419577, 16,
-			 84, -0.015137591473509, 0.0177525449514646, 0.00130747673897778,
-			 0.00189301410951842, "Total indirect", "W", "M", "<unicode>",
-			 0.876168348744235, 0.00839049510205464, 0.155828318004453, 50,
-			 84, -0.0233282498061843, 0.0281668012183422, 0.00241927570607899,
-			 0.00350271856461722, "Total indirect", "W", "M", "<unicode>",
-			 0.853887055936485, 0.0131367339988676, 0.184161124544924, 84,
-			 84, -0.0343088389363229, 0.0415720302954759, 0.00363159567957653,
-			 0.00525796112203059, "Total indirect", "W", "M", "<unicode>",
-			 0.851186688630283, 0.0193577203026019, 0.187604512453277))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1566,9 +851,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0393515256246956, "jasp", 0.0403038626626356))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1625,168 +910,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(847.472979995417, 938.653936505, 0, "Model 1", 100, -388.736489997709,
-			 10))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0981744917278724, 0.0336487199732665, -0.0322628858773029,
-			 "sm:Z", "<unicode>", 0.337368737814365, "sm", 0.0336289882724743,
-			 -0.959377237753847, -0.163250721980516, 0.0341991850211078,
-			 -0.064525768479704, "Z", "<unicode>", 0.200188269444671, "sm",
-			 0.0503707998103749, -1.28101536450913, 0.0922263507083144, 0.197773635318798,
-			 0.144999993013556, "sm:medexperimental", "<unicode>", 7.23782775935433e-08,
-			 "sm", 0.0269258224750626, 5.38516485978649, -0.00962233087571786,
-			 0.0896223081307017, 0.0399999886274919, "medexperimental", "<unicode>",
-			 0.114128686807563, "sm", 0.0253179751743524, 1.5799047258729,
-			 0.180704805378233, 0.319295179346262, 0.249999992362248, "sm",
-			 "<unicode>", 1.53743684450092e-12, "sm", 0.0353553368993543,
-			 7.07106802783184, 0.75633749987223, 1.33640564566244, 1.04637157276733,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.147979286957748,
-			 7.07106781144378, 0.0047383813963256, 0.00837245234666303, 0.00655541687149431,
-			 "jasp", "<unicode>", 1.53743684450092e-12, "jasp", 0.000927075951140562,
-			 7.07106776249489, -0.136062937774257, -0.00208333098989223,
-			 -0.0690731343820746, "sm:Z", "<unicode>", 0.043288321954694,
-			 "medexperimental", 0.0341790991674283, -2.020917346116, -0.170527207100196,
-			 0.027297859897122, -0.071614673601537, "Z", "<unicode>", 0.155883406883244,
-			 "medexperimental", 0.0504665056495265, -1.41905354214294, 0.0922263515318825,
-			 0.197773633657645, 0.144999992594764, "sm:medexperimental",
-			 "<unicode>", 7.23782327405331e-08, "medexperimental", 0.0269258218411935,
-			 5.38516497100675, 0.18070480194783, 0.319295167377977, 0.249999984662903,
-			 "medexperimental", "<unicode>", 1.53743684450092e-12, "medexperimental",
-			 0.0353553347212831, 7.07106824567578, -0.14432694596724, -0.020920150877563,
-			 -0.0826235484224017, "sm:Z", "<unicode>", 0.00867820234841998,
-			 "sm:medexperimental", 0.0314819037653484, -2.62447751058003,
-			 -0.19238581414852, -0.0102862329652973, -0.101336023556908,
-			 "Z", "<unicode>", 0.0291547013024589, "sm:medexperimental",
-			 0.0464548284100118, -2.18138839438849, 0.148828479437799, 0.262971515735376,
-			 0.205899997586587, "sm:medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "sm:medexperimental", 0.0291186565666314, 7.07106789475098,
-			 0.294098359661778, 0.610628774473943, 0.452363567067861, "sm:Z",
-			 "<unicode>", 2.11779729308859e-08, "Z", 0.0807490385815547,
-			 5.60209229749508, 0.721541826811652, 1.27492366589545, 0.99823274635355,
-			 "Z", "<unicode>", 1.53743684450092e-12, "Z", 0.141171430559133,
-			 7.07106772524642, 0.323967569941483, 0.572432404516437, 0.44819998722896,
-			 "sm:Z", "<unicode>", 1.53743684450092e-12, "sm:Z", 0.0633850510863499,
-			 7.07106769730885))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.161085559019858, 1.33192544097319, 0.585419940976666,
-			 0.555897216186753, "s", "M", "", 0, "<unicode>", "", 0.124285749357073,
-			 "m", 0.380877151766494, 1.5370308727145, 1, 16, -0.360376490476767,
-			 1.00809041603238, 0.323856962777809, 0.307524857712451, "s",
-			 "M", "", 1, "<unicode>", "", 0.353574880214104, "m", 0.349105115528511,
-			 0.927677505634718, 1, 50, 0.0268546266707944, 1.18729031425226,
-			 0.607072470461529, 0.576457808714496, "s", "M", "", 0, "<unicode>",
-			 "", 0.0402982794197413, "m", 0.296034951849839, 2.05067836303823,
-			 1, 50, -0.240695938745551, 0.931714923270894, 0.345509492262671,
-			 0.328085450240194, "s", "M", "", 1, "<unicode>", "", 0.248007384283326,
-			 "m", 0.299089899422712, 1.15520281002319, 1, 84, -0.0596803471506256,
-			 1.32464587603669, 0.63248276444303, 0.600586661693501, "s",
-			 "M", "", 0, "<unicode>", "", 0.0732980928056881, "m", 0.353150933921924,
-			 1.79097010283671, 1, 84, -0.402919554149085, 1.14475912663743,
-			 0.370919786244173, 0.352214303219199, "s", "M", "", 1, "<unicode>",
-			 "", 0.347495737141648, "m", 0.394823244966338, 0.939457823147664,
-			 1, 16, -0.0244326430693981, 0.0234888736304965, -0.000471884719450804,
-			 -0.000448087575332908, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.969209575724456, "m", 0.0122251013482629, -0.0385996570505206,
-			 1, 16, -0.0318314326482572, 0.0331156637466043, 0.000642115549173544,
-			 0.000609733665136679, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.96908545283394, "m", 0.0165684412844205, 0.0387553384262726,
-			 1, 50, -0.0144876723899645, 0.013930993480737, -0.000278339454613771,
-			 -0.000264302797264813, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.969374544780551, "m", 0.00724979287753866, -0.0383927457398298,
-			 1, 50, -0.0413455467580486, 0.0430168683860697, 0.000835660814010577,
-			 0.000793518443204775, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.969026515881963, "m", 0.0215214197325967, 0.0388292605410632,
-			 1, 84, -0.00378016610700144, 0.00367775671687788, -5.12046950617806e-05,
-			 -4.86224425376552e-05, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.978528735557626, "m", 0.00190256629272437, -0.0269134879859867,
-			 1, 84, -0.0525894326870332, 0.0547150238341584, 0.00106279557356257,
-			 0.00100919879793193, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.96903001252837, "m", 0.0273740888525492, 0.0388248748401207
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0297998228757093, 1.18615138648897, 0.607975604682339, 0.577315397880922,
-			  "sm", "<unicode>", 0.0393046897838265, "M", 0.294993064345675,
-			  2.06098270829143, -2.5253580735377, 2.42710102175169, -0.0491285258930039,
-			  -0.0038097088499847, "jasp", "<unicode>", 0.968981446201288,
-			  "M", 1.26340563764277, -0.0388857896697901, 1, -0.427962420426529,
-			  0.721164092525352, 0.146600836049412, 0.139207756597015, "medexperimental",
-			  "<unicode>", 0.617012908270558, "M", 0.293149905308476, 0.500088294059472,
-			  1, -1.09233336620348, 0.569207409805768, -0.261562978198857,
-			  -0.248372358474302, "sm:medexperimental", "<unicode>", 0.537180192582514,
-			  "M", 0.423870231574476, -0.61708267935513, -0.226798874972865,
-			  0.320540575339917, 0.0468708501835256, 0.0444678083301506, "Z",
-			  "<unicode>", 0.737112947250517, "M", 0.139629976527662, 0.335678994934444,
-			  1, -0.393011065505116, 0.438394694691581, 0.0226918145932324,
-			  0.0215284181542293, "sm:Z", "<unicode>", 0.914798653139066,
-			  "M", 0.212097203508514, 0.106987806618212, 1, -0.0402493547314355,
-			  0.0512517860970523, 0.00550121568280842, 0.0673639595644876,
-			  "sm", "<unicode>", 0.813686245789188, "jasp", 0.0233425566873262,
-			  0.235673227937165, 1, -0.0489096693902837, 0.0420350268190587,
-			  -0.0034373212856125, -0.0420909823291901, "medexperimental",
-			  "<unicode>", 0.882219226459833, "jasp", 0.0232006039209655,
-			  -0.148156543567658, 1, -0.0882812901043865, 0.0429308445790919,
-			  -0.0226752227626473, -0.277664588587612, "sm:medexperimental",
-			  "<unicode>", 0.498141853827561, "jasp", 0.0334730984136604,
-			  -0.677416308536096, -0.0174100515363971, 0.0258806685229152,
-			  0.00423530849325909, 0.0518167165198146, "Z", "<unicode>", 0.701347133893456,
-			  "jasp", 0.0110437539671096, 0.38350261205317, 1, -0.0370220688385053,
-			  0.0287647434119382, -0.00412866271328353, -0.0505119628854988,
-			  "sm:Z", "<unicode>", 0.805676294587284, "jasp", 0.016782658449176,
-			  -0.246007670702864))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.161184089859918, 1.33108020237435, 0.584948056257215,
-			 0.55544912861142, "Total", "s", "M", 0, "<unicode>", 0.124400991527354,
-			 "m", 0.380686661593034, 1.53656041903182, 1, 16, -0.358973682081893,
-			 1.00797183873586, 0.324499078326982, 0.308134591377588, "Total",
-			 "s", "M", 1, "<unicode>", 0.352085685065562, "m", 0.348716999802048,
-			 0.930551359730632, 1, 50, 0.026741533198573, 1.18684672881526,
-			 0.606794131006915, 0.576193505917231, "Total", "s", "M", 0,
-			 "<unicode>", 0.0403330123351102, "m", 0.29595064112592, 2.05032206958031,
-			 1, 50, -0.238349546581756, 0.93103985273512, 0.346345153076682,
-			 0.328878968683399, "Total", "s", "M", 1, "<unicode>", 0.245646434343449,
-			 "m", 0.298319103958254, 1.16098884879042, 1, 84, -0.0597319732200196,
-			 1.32459509271596, 0.632431559747968, 0.600538039250963, "Total",
-			 "s", "M", 0, "<unicode>", 0.073321539614484, "m", 0.353151148912779,
-			 1.79082401882307, 1, 84, -0.400006269311197, 1.14397143294667,
-			 0.371982581817735, 0.353223502017131, "Total", "s", "M", 1,
-			 "<unicode>", 0.344961184136636, "m", 0.393879100441785, 0.944408021142809,
-			 1, 16, -0.0244326430693981, 0.0234888736304965, -0.000471884719450804,
-			 -0.000448087575332908, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.969209575724456, "m", 0.0122251013482629, -0.0385996570505206,
-			 1, 16, -0.0318314326482572, 0.0331156637466043, 0.000642115549173544,
-			 0.000609733665136679, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.96908545283394, "m", 0.0165684412844205, 0.0387553384262726,
-			 1, 50, -0.0144876723899645, 0.013930993480737, -0.000278339454613771,
-			 -0.000264302797264813, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.969374544780551, "m", 0.00724979287753866, -0.0383927457398298,
-			 1, 50, -0.0413455467580486, 0.0430168683860697, 0.000835660814010577,
-			 0.000793518443204775, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.969026515881963, "m", 0.0215214197325967, 0.0388292605410632,
-			 1, 84, -0.00378016610700144, 0.00367775671687788, -5.12046950617806e-05,
-			 -4.86224425376552e-05, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.978528735557626, "m", 0.00190256629272437, -0.0269134879859867,
-			 1, 84, -0.0525894326870332, 0.0547150238341584, 0.00106279557356257,
-			 0.00100919879793193, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.96903001252837, "m", 0.0273740888525492, 0.0388248748401207
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -1802,9 +952,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0565043380598863, "jasp", 0.0170347095321872))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-10-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -1861,210 +1011,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1434.02636149221, 1546.0486794897, 1, "Model 1", 100, -674.013180746104,
-			 29))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.775624657414648, 0.164689429564474, -0.305467613925087, "W:Z",
-			 "<unicode>", 0.202870447592368, "W", 0.239880450456284, -1.2734160426331,
-			 -0.0310152146442108, 0.0199884583881044, -0.00551337812805316,
-			 "jasp:Z", "<unicode>", 0.671759033432981, "W", 0.0130113801668361,
-			 -0.423735073248098, -0.403918218255305, 0.194611853316602, -0.104653182469352,
-			 "Z", "<unicode>", 0.493091095091246, "W", 0.152689048445032,
-			 -0.685400711675971, -0.675381640158841, 0.224488234309415, -0.225446702924713,
-			 "W:Y", "<unicode>", 0.326065567050229, "W", 0.229562859717402,
-			 -0.982069587398606, -0.544848236837321, 0.064208635742079, -0.240319800547621,
-			 "Y", "<unicode>", 0.121932417365477, "W", 0.155374506211227,
-			 -1.54671320545285, 1.68041089789992, 2.96919115291578, 2.32480102540785,
-			 "W", "<unicode>", 1.53743684450092e-12, "W", 0.328776514563941,
-			 7.07106779963057, 0.769964630560608, 1.36048401595242, 1.06522432325651,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.150645468500889,
-			 7.07106781144384, -0.00112714878332184, 0.00148526163186499,
-			 0.000179056424271573, "jasp:Z", "<unicode>", 0.78818011068992,
-			 "jasp", 0.000666443474419223, 0.268674585534225, -0.00697298824513925,
-			 0.0160044842032238, 0.00451574797904229, "Z", "<unicode>", 0.441073956712999,
-			 "jasp", 0.00586170782463517, 0.770380939163128, 0.00465468574424754,
-			 0.00822456682916077, 0.00643962628670415, "jasp", "<unicode>",
-			 1.53743684450092e-12, "jasp", 0.000910700684571756, 7.07106780064879,
-			 -0.0338675218442465, 0.591585821412683, 0.278859149784218, "W:Z",
-			 "<unicode>", 0.0805151654062295, "Y", 0.1595573562041, 1.74770475281322,
-			 -0.0163184014903206, 0.0173292458270057, 0.000505422168342545,
-			 "jasp:Z", "<unicode>", 0.953046622394017, "Y", 0.00858374122757732,
-			 0.0588813379786841, 0.4249880570995, 0.896754204748711, 0.660871130924105,
-			 "Z", "<unicode>", 3.99188202493406e-08, "Y", 0.120350718526066,
-			 5.49121051388633, -0.253361722541842, 0.338176435761269, 0.0424073566097135,
-			 "W:Y", "<unicode>", 0.778695409981135, "Y", 0.150905364325337,
-			 0.281019543601429, 0.732634588804277, 1.2945239377974, 1.01357926330084,
-			 "Y", "<unicode>", 1.53743684450092e-12, "Y", 0.143341753579463,
-			 7.0710678360646, 1.30470737772587, 2.4843204286259, 1.89451390317588,
-			 "W:Z", "<unicode>", 3.06236369596036e-10, "W:Y", 0.300927226266571,
-			 6.29558822802448, -0.0534891324541101, -0.00223666222202286,
-			 -0.0278628973380665, "jasp:Z", "<unicode>", 0.03308667247093,
-			 "W:Y", 0.0130748500065206, -2.13102997924802, -0.01957797523024,
-			 0.57729628795303, 0.278859156361395, "Z", "<unicode>", 0.0670427902333262,
-			 "W:Y", 0.152266640584046, 1.83138706739559, 1.62269998554185,
-			 2.86721923699518, 2.24495961126851, "W:Y", "<unicode>", 1.53743684450092e-12,
-			 "W:Y", 0.317485234746642, 7.07106777126194, 0.00952643058052,
-			 0.633193681832393, 0.321360056206456, "W:Z", "<unicode>", 0.043399951341065,
-			 "Z", 0.159101712115957, 2.01984033944425, -0.0200843707835207,
-			 0.0133295121869286, -0.00337742929829602, "jasp:Z", "<unicode>",
-			 0.69194205700316, "Z", 0.00852410636981438, -0.396220923551141,
-			 0.721485026942715, 1.2747651834144, 0.998125105178555, "Z",
-			 "<unicode>", 1.53144164016794e-12, "Z", 0.141145490640615, 7.07160463043049,
-			 -0.0508532956603665, 0.00216019632368678, -0.0243465496683399,
-			 "W:Z", "<unicode>", 0.0718236072200582, "jasp:Z", 0.0135240985044156,
-			 -1.80023457093208, 0.00525426401334892, 0.00928392971010545,
-			 0.00726909686172719, "jasp:Z", "<unicode>", 1.53654866608122e-12,
-			 "jasp:Z", 0.00102799483269642, 7.07114144013779, 1.7600841637836,
-			 3.10996929360496, 2.43502672869428, "W:Z", "<unicode>", 1.53743684450092e-12,
-			 "W:Z", 0.344364779268672, 7.07106787710854))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.179446533555853, 0.197912954884107, 0.00923321066412705,
-			  0.0133681317680472, "W", "M", "", "<unicode>", "", 0.923590006190042,
-			  0.0962669445501353, 0.0959125762978635, 50, 16, -0.253541291073568,
-			  0.255935634181587, 0.0011971715540091, 0.00173330249521221,
-			  "W", "M", "", "<unicode>", "", 0.992650735517335, 0.129970991628888,
-			  0.00921106732360274, 84, 16, -0.480477581094733, 0.465346722238578,
-			  -0.00756542942807709, -0.010953465826284, "W", "M", "", "<unicode>",
-			  "", 0.97498675089964, 0.241286143723521, -0.0313545954663107,
-			  16, 50, -0.288398998982603, 0.253722217051574, -0.0173383909655144,
-			  -0.0251030658244847, "W", "M", "", "<unicode>", "", 0.900231357388433,
-			  0.138298769852497, -0.125369090296368, 50, 50, -0.162492262619963,
-			  0.111743402468698, -0.0253744300756324, -0.0367378950973197,
-			  "W", "M", "", "<unicode>", "", 0.71682719509513, 0.0699593633484588,
-			  -0.362702415532936, 84, 50, -0.327394389483917, 0.25912032736848,
-			  -0.0341370310577185, -0.0494246634188159, "W", "M", "", "<unicode>",
-			  "", 0.819527814469198, 0.149623850611223, -0.228152336130013,
-			  16, 84, -0.540279773452114, 0.443236863864676, -0.0485214547937187,
-			  -0.0702508829111723, "W", "M", "", "<unicode>", "", 0.846654879933174,
-			  0.250901711734155, -0.193388297187585, 50, 84, -0.354244641222753,
-			  0.24112965341508, -0.0565574939038366, -0.0818857121840073,
-			  "W", "M", "", "<unicode>", "", 0.709615166224307, 0.151883988515623,
-			  -0.372372983199733, 84, 84, -0.285254697057259, 0.154614507285414,
-			  -0.0653200948859228, -0.0945724805055035, "W", "M", "", "<unicode>",
-			  "", 0.560495951825181, 0.112213593671186, -0.582105008394322,
-			  16, 16, -0.0178947720205799, 0.022274819583576, 0.00219002378149807,
-			  0.00317078506612749, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.830771425483452, 0.010247533097804, 0.213712291592147, 50,
-			  16, -0.0295573301227811, 0.0370832229925757, 0.00376294643489731,
-			  0.00544811177906408, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.82482468138441, 0.0170004534881786, 0.221343885768336, 84,
-			  16, -0.043051814739029, 0.054007978019048, 0.00547808164000951,
-			  0.00793133828130747, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.824904146382949, 0.0247606061957445, 0.221241822461964, 16,
-			  50, -0.012823613294747, 0.0155774702495815, 0.00137692847741724,
-			  0.00199356020249869, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.849274515755901, 0.00724530750777888, 0.190044173548039, 50,
-			  50, -0.0213710320301804, 0.0261027688715599, 0.00236586842068972,
-			  0.00342537844571449, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.845118514948992, 0.0121108860357148, 0.195350564253748, 84,
-			  50, -0.0311242765711124, 0.0380127192222566, 0.00344422132557206,
-			  0.00498665157694835, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.845173448004587, 0.01763731281256, 0.195280390055753, 16,
-			  84, -0.0191148414375952, 0.0199602848072071, 0.000422721684805924,
-			  0.000612029703345969, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.966174662790362, 0.00996832762056393, 0.0424064798927636,
-			  50, 84, -0.0327987190126796, 0.0342513781757743, 0.000726329581547351,
-			  0.00105160273130989, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.966129471739488, 0.0171049309368275, 0.0424631694936305, 84,
-			  84, -0.0477490664139899, 0.0498638415318977, 0.0010573875589539,
-			  0.0015309188463454, "W", "jasp", "M", "<unicode>", "<unicode>",
-			  0.966130046573151, 0.0249017096017697, 0.0424624483966655))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.164737467612805, 0.110962672949303, -0.0268873973317511, -0.0389284165070734,
-			  "W", "<unicode>", 0.70224827786985, "M", 0.0703329608954029,
-			  -0.382287294455544, -2.7774073240243, 2.28159666777364, -0.247905328125327,
-			  -0.0192239223967693, "jasp", "<unicode>", 0.847673728056398,
-			  "M", 1.29058595762543, -0.192087420958348, -0.0325611892671254,
-			  0.532291005027344, 0.24986490788011, 0.23886867664423, "Y",
-			  "<unicode>", 0.0829184802225016, "M", 0.144097595351229, 1.73399776221858,
-			  -0.251164565357469, 0.234614181030175, -0.00827519216364736,
-			  -0.0120621553968333, "W:Y", "<unicode>", 0.946760364885062,
-			  "M", 0.123925426747482, -0.0667755793208554, -0.400276384426273,
-			  0.156970907143308, -0.121652738641483, -0.1154089417522, "Z",
-			  "<unicode>", 0.392130514398982, "M", 0.142157533496808, -0.855760054701667,
-			  -2.28051657796097, 2.59510110432887, 0.157292263183952, 0.0121858546754455,
-			  "jasp:Z", "<unicode>", 0.899367204676986, "M", 1.24380287616204,
-			  0.126460764964062, -0.258825160782551, 0.203131172877203, -0.0278469939526739,
-			  -0.040279937065295, "W:Z", "<unicode>", 0.813203365782916, "M",
-			  0.117848168972391, -0.236295516472537, -0.0199964287349198,
-			  0.000987820692987343, -0.00950430402096621, -0.177452511152953,
-			  "W", "<unicode>", 0.0758259612586079, "jasp", 0.00535322322079084,
-			  -1.77543577560028, -0.015698757041012, 0.0159388846814368, 0.000120063820212408,
-			  0.0014801643889516, "Y", "<unicode>", 0.988131107820538, "jasp",
-			  0.00807097527607715, 0.0148759990094734, -0.0145563049087834,
-			  0.00654285996873355, -0.00400672247002495, -0.0753147345122562,
-			  "W:Y", "<unicode>", 0.456638958015851, "jasp", 0.00538253892519059,
-			  -0.744392660362056))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, 16, -0.17576931327456, 0.19861578216581, 0.0114232344456251,
-			 0.0165389168341747, "Total", "W", "M", "<unicode>", 0.904796213496684,
-			 0.0955081568828488, 0.119604804641314, 50, 16, -0.250031853484935,
-			 0.259952089462747, 0.0049601179889064, 0.00718141427427629,
-			 "Total", "W", "M", "<unicode>", 0.969587756952349, 0.130100335253701,
-			 0.0381253282647886, 84, 16, -0.477103735824941, 0.472929040248805,
-			 -0.00208734778806758, -0.00302212754497652, "Total", "W", "M",
-			 "<unicode>", 0.993128223808055, 0.242359753436156, -0.00861260072463906,
-			 16, 50, -0.286690930069898, 0.254768005093703, -0.0159614624880972,
-			 -0.023109505621986, "Total", "W", "M", "<unicode>", 0.908005966470979,
-			 0.138129817546281, -0.115554069147664, 50, 50, -0.158092312867508,
-			 0.112075189557622, -0.0230085616549426, -0.0333125166516052,
-			 "Total", "W", "M", "<unicode>", 0.738502573169808, 0.0689215476805127,
-			 -0.3338369846481, 84, 50, -0.321956587070321, 0.260570967606028,
-			 -0.0306928097321465, -0.0444380118418676, "Total", "W", "M",
-			 "<unicode>", 0.836371318733423, 0.148606698712643, -0.206537188417707,
-			 16, 84, -0.540284121387466, 0.444086655169641, -0.0480987331089127,
-			 -0.0696388532078263, "Total", "W", "M", "<unicode>", 0.848104780885802,
-			 0.251119608401404, -0.191537146044083, 50, 84, -0.352501716783982,
-			 0.240839388139403, -0.0558311643222893, -0.0808341094526974,
-			 "Total", "W", "M", "<unicode>", 0.712239186901359, 0.151365308139227,
-			 -0.368850465199961, 84, 84, -0.277310047464525, 0.148784632810587,
-			 -0.0642627073269689, -0.0930415616591581, "Total", "W", "M",
-			 "<unicode>", 0.554389553467345, 0.108699619900185, -0.591195326956792,
-			 16, 16, -0.0178947720205799, 0.022274819583576, 0.00219002378149807,
-			 0.00317078506612749, "Total indirect", "W", "M", "<unicode>",
-			 0.830771425483452, 0.010247533097804, 0.213712291592147, 50,
-			 16, -0.0295573301227811, 0.0370832229925757, 0.00376294643489731,
-			 0.00544811177906408, "Total indirect", "W", "M", "<unicode>",
-			 0.82482468138441, 0.0170004534881786, 0.221343885768336, 84,
-			 16, -0.043051814739029, 0.054007978019048, 0.00547808164000951,
-			 0.00793133828130747, "Total indirect", "W", "M", "<unicode>",
-			 0.824904146382949, 0.0247606061957445, 0.221241822461964, 16,
-			 50, -0.012823613294747, 0.0155774702495815, 0.00137692847741724,
-			 0.00199356020249869, "Total indirect", "W", "M", "<unicode>",
-			 0.849274515755901, 0.00724530750777888, 0.190044173548039, 50,
-			 50, -0.0213710320301804, 0.0261027688715599, 0.00236586842068972,
-			 0.00342537844571449, "Total indirect", "W", "M", "<unicode>",
-			 0.845118514948992, 0.0121108860357148, 0.195350564253748, 84,
-			 50, -0.0311242765711124, 0.0380127192222566, 0.00344422132557206,
-			 0.00498665157694835, "Total indirect", "W", "M", "<unicode>",
-			 0.845173448004587, 0.01763731281256, 0.195280390055753, 16,
-			 84, -0.0191148414375952, 0.0199602848072071, 0.000422721684805924,
-			 0.000612029703345969, "Total indirect", "W", "M", "<unicode>",
-			 0.966174662790362, 0.00996832762056393, 0.0424064798927636,
-			 50, 84, -0.0327987190126796, 0.0342513781757743, 0.000726329581547351,
-			 0.00105160273130989, "Total indirect", "W", "M", "<unicode>",
-			 0.966129471739488, 0.0171049309368275, 0.0424631694936305, 84,
-			 84, -0.0477490664139899, 0.0498638415318977, 0.0010573875589539,
-			 0.0015309188463454, "Total indirect", "W", "M", "<unicode>",
-			 0.966130046573151, 0.0249017096017697, 0.0424624483966655))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -2080,9 +1053,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0395135722237753, "jasp", 0.0343971585517283))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -2139,183 +1112,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(652.227166421851, 764.249484419339, 1, "Model 1", 100, -283.113583210926,
-			 29))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0981744985384094, 0.033648715463613, -0.0322628915373982, "sm:Z",
-			 "<unicode>", 0.337368661487951, "sm", 0.0336289888594452, -0.959377389318582,
-			 -0.00863119901289312, 0.00807978561667476, -0.000275706698109183,
-			 "jasp:Z", "<unicode>", 0.948434318361978, "sm", 0.00426308461823329,
-			 -0.0646730531526352, -0.163249262207792, 0.0341976967049322,
-			 -0.0645257827514299, "Z", "<unicode>", 0.200181451920431, "sm",
-			 0.0503700477330606, -1.2810347747413, 0.0922263546938024, 0.197773645499529,
-			 0.145000000096665, "sm:medexperimental", "<unicode>", 7.23782989098254e-08,
-			 "sm", 0.0269258240555107, 5.38516480675694, -0.00962232460538765,
-			 0.0896223246480376, 0.040000000021325, "medexperimental", "<unicode>",
-			 0.114128621093859, "sm", 0.0253179777884324, 1.57990501277715,
-			 0.180704808811141, 0.319295191320051, 0.250000000065596, "sm",
-			 "<unicode>", 1.53743684450092e-12, "sm", 0.0353553390781904,
-			 7.0710678099482, 0.755519567299729, 1.33496040309013, 1.04523998519493,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.147819255955965,
-			 7.07106782830988, -0.000982477535819484, 0.00170236373734526,
-			 0.000359943100762887, "jasp:Z", "<unicode>", 0.599218325960952,
-			 "jasp", 0.000684921073637686, 0.525524932166552, -0.00937475713961497,
-			 0.0139275962513421, 0.00227641955586354, "Z", "<unicode>", 0.701764332330845,
-			 "jasp", 0.00594458713904006, 0.38293989180738, 0.00474535369058726,
-			 0.0083847719587237, 0.00656506282465548, "jasp", "<unicode>",
-			 1.53743684450092e-12, "jasp", 0.000928440087890314, 7.07106781609701,
-			 -0.136062946466744, -0.00208333316228969, -0.0690731398145167,
-			 "sm:Z", "<unicode>", 0.0432883156811985, "medexperimental",
-			 0.0341791008307469, -2.02091740670895, -0.00585181189069716,
-			 0.0108879498631079, 0.00251806898620537, "jasp:Z", "<unicode>",
-			 0.555423378989255, "medexperimental", 0.004270425856252, 0.589652899023843,
-			 -0.170525746982907, 0.0272963827853126, -0.071614682098797,
-			 "Z", "<unicode>", 0.155877215611834, "medexperimental", 0.0504657563426203,
-			 -1.41907478038362, 0.0922263546203537, 0.197773645280849, 0.144999999950601,
-			 "sm:medexperimental", "<unicode>", 7.2378298021647e-08, "medexperimental",
-			 0.0269258240184613, 5.38516480874213, 0.180704808687629, 0.31929519088601,
-			 0.24999999978682, "medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "medexperimental", 0.0353553389989724, 7.07106781790682, -0.144326952259152,
-			 -0.0209201564648714, -0.0826235543620118, "sm:Z", "<unicode>",
-			 0.0086781979224142, "sm:medexperimental", 0.0314819039450974,
-			 -2.62447768426276, -0.00736991916999897, 0.00779561454049087,
-			 0.000212847685245949, "jasp:Z", "<unicode>", 0.95612568584568,
-			 "sm:medexperimental", 0.0038688296902682, 0.0550160390314814,
-			 -0.192384503932256, -0.0102875586948232, -0.101336031313539,
-			 "Z", "<unicode>", 0.0291523554708206, "sm:medexperimental",
-			 0.0464541559625049, -2.18142013806756, 0.148828480534544, 0.262971519560757,
-			 0.20590000004765, "sm:medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "sm:medexperimental", 0.0291186572627249, 7.07106781023262,
-			 0.294125803391239, 0.610570949285403, 0.452348376338321, "sm:Z",
-			 "<unicode>", 2.10170834069601e-08, "Z", 0.0807272859068442,
-			 5.6034136569426, -0.0200774132973014, 0.0133245066113055, -0.00337645334299791,
-			 "jasp:Z", "<unicode>", 0.691921864773557, "Z", 0.00852105451224538,
-			 -0.396248297454934, 0.721614343345701, 1.27479040809476, 0.998202375720233,
-			 "Z", "<unicode>", 1.51101353651484e-12, "Z", 0.141118936141798,
-			 7.07348285787264, -0.0178968966451993, 0.0046014809088451, -0.00664770786817712,
-			 "sm:Z", "<unicode>", 0.246765833644217, "jasp:Z", 0.00573948749352253,
-			 -1.15824067491733, 0.00525441183477592, 0.00928409241160408,
-			 0.00726925212319, "jasp:Z", "<unicode>", 1.53521639845167e-12,
-			 "jasp:Z", 0.00102799862870281, 7.07126636186543, 0.323967566654563,
-			 0.572432393051849, 0.448199979853206, "sm:Z", "<unicode>", 1.53743684450092e-12,
-			 "sm:Z", 0.0633850490001718, 7.07106781367309))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.175606169110313, 1.32307655149661, 0.57373519119315,
-			 0.544801679264091, "s", "M", "", 0, "<unicode>", "", 0.133445697638349,
-			 "m", 0.382324045857052, 1.50065160015508, 1, 16, -0.363174317188531,
-			 1.00500182506967, 0.320913753940571, 0.304730047466983, "s",
-			 "M", "", 1, "<unicode>", "", 0.357864356540752, "m", 0.349030939611698,
-			 0.919442139707135, 1, 50, 0.0233139321770276, 1.18386420714602,
-			 0.603589069661522, 0.573150024235387, "s", "M", "", 0, "<unicode>",
-			 "", 0.0414789597773262, "m", 0.296064183863393, 2.03871019380049,
-			 1, 50, -0.23595737233661, 0.937492637154498, 0.350767632408944,
-			 0.333078392438278, "s", "M", "", 1, "<unicode>", "", 0.241299562713065,
-			 "m", 0.299354992935363, 1.17174472010454, 1, 84, -0.0541312754310024,
-			 1.33137936467835, 0.638624044623672, 0.606418182586735, "s",
-			 "M", "", 0, "<unicode>", "", 0.0707912589108362, "m", 0.353453086648041,
-			 1.80681416784343, 1, 84, -0.392682615184301, 1.16428782992649,
-			 0.385802607371094, 0.366346550789626, "s", "M", "", 1, "<unicode>",
-			 "", 0.33138834536828, "m", 0.397193636564747, 0.971321219312143,
-			 1, 16, -0.0299477929886746, 0.0252630791694902, -0.00234235690959219,
-			 -0.00222423166187144, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.867916556992563, "m", 0.0140846649718212, -0.166305475797861,
-			 1, 16, -0.0577395049765057, 0.0743884568190932, 0.00832447592129372,
-			 0.00790467192971527, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.804933179615291, "m", 0.0337067320720706, 0.246967754200989,
-			 1, 50, -0.0134864404913422, 0.0126229897939495, -0.000431725348696387,
-			 -0.000409953404568982, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.948319787398304, "m", 0.00666069134209597, -0.0648168976045861,
-			 1, 50, -0.0428930866127521, 0.0459616943514941, 0.00153430386937101,
-			 0.00145692880158943, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.946034376176657, "m", 0.0226674524800255, 0.0676875299826055,
-			 1, 84, -0.0221511695849734, 0.0257721565775641, 0.00181049349629535,
-			 0.00171919016336992, "s", "jasp", "M", 0, "<unicode>", "<unicode>",
-			 0.882271103604356, "m", 0.012225562954358, 0.148090808010601,
-			 1, 84, -0.0705354934705573, 0.0576669084536023, -0.0064342925084775,
-			 -0.00610981061873682, "s", "jasp", "M", 1, "<unicode>", "<unicode>",
-			 0.844034530901603, "m", 0.0327052953358847, -0.196735496267411
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0266683315358365, 1.18300023822745, 0.604834284881645, 0.574332443151607,
-			  "sm", "<unicode>", 0.0403284582841099, "M", 0.294988049732703,
-			  2.05036877063224, -2.54832760588117, 2.40784085034763, -0.0702433777667706,
-			  -0.00544707556556266, "jasp", "<unicode>", 0.955694860400837,
-			  "M", 1.26435192057671, -0.0555568245071596, 1, -0.436456166576654,
-			  0.715250740780347, 0.139397287101846, 0.132367470679305, "medexperimental",
-			  "<unicode>", 0.635179056028172, "M", 0.293808181283309, 0.474449984656589,
-			  1, -1.08477365809407, 0.579130783588914, -0.252821437252578,
-			  -0.240071631797109, "sm:medexperimental", "<unicode>", 0.551434309357688,
-			  "M", 0.424473218591681, -0.595612222819122, -0.229268636932585,
-			  0.31844910306397, 0.0445902330656922, 0.0423034698064085, "Z",
-			  "<unicode>", 0.749631618823237, "M", 0.139726480771301, 0.319125142346324,
-			  -1.98043774110999, 2.77951807508286, 0.399540166986438, 0.0309547826790417,
-			  "jasp:Z", "<unicode>", 0.742132947031504, "M", 1.21429675589418,
-			  0.329030086794742, 1, -0.38733389991844, 0.449907529070343,
-			  0.0312868145759512, 0.02968230315824, "sm:Z", "<unicode>", 0.883539710118391,
-			  "M", 0.213585921882452, 0.146483505561617, 1, -0.0404917964506663,
-			  0.0505150123249536, 0.00501160793714363, 0.0613685728792904,
-			  "sm", "<unicode>", 0.829093345179011, "jasp", 0.023216449254545,
-			  0.215864531315551, 1, -0.0488496029207232, 0.0421572058548779,
-			  -0.00334619853292269, -0.0409751582948607, "medexperimental",
-			  "<unicode>", 0.885397417464715, "jasp", 0.0232164492545402,
-			  -0.144130504033398, 1, -0.0871738367346604, 0.0415292265042244,
-			  -0.022822305115218, -0.279465654995933, "sm:medexperimental",
-			  "<unicode>", 0.486991208749631, "jasp", 0.0328330174059519,
-			  -0.695102275646491))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 16, -0.179222267460592, 1.32200793602771, 0.571392834283557,
-			 0.54257744760222, "Total", "s", "M", 0, "<unicode>", 0.135702063567281,
-			 "m", 0.382973925880734, 1.49198886835315, 1, 16, -0.354818259309233,
-			 1.01329471903296, 0.329238229861865, 0.312634719396698, "Total",
-			 "s", "M", 1, "<unicode>", 0.345509097008716, "m", 0.349014826071728,
-			 0.943335942394038, 1, 50, 0.0229955599106577, 1.18331912871499,
-			 0.603157344312826, 0.572740070830818, "Total", "s", "M", 0,
-			 "<unicode>", 0.0415849458199409, "m", 0.296006349595406, 2.03765002047168,
-			 1, 50, -0.233150709046936, 0.937754581603567, 0.352301936278315,
-			 0.334535321239867, "Total", "s", "M", 1, "<unicode>", 0.238227883405515,
-			 "m", 0.29870581803708, 1.17942776807441, 1, 84, -0.053335218325961,
-			 1.3342042945659, 0.640434538119968, 0.608137372750105, "Total",
-			 "s", "M", 0, "<unicode>", 0.0704064213387243, "m", 0.353970665746053,
-			 1.80928704012844, 1, 84, -0.393747624433564, 1.1524842541588,
-			 0.379368314862617, 0.360236740170889, "Total", "s", "M", 1,
-			 "<unicode>", 0.336172613436492, "m", 0.394454155991855, 0.961755147207652,
-			 1, 16, -0.0299477929886746, 0.0252630791694902, -0.00234235690959219,
-			 -0.00222423166187144, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.867916556992563, "m", 0.0140846649718212, -0.166305475797861,
-			 1, 16, -0.0577395049765057, 0.0743884568190932, 0.00832447592129372,
-			 0.00790467192971527, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.804933179615291, "m", 0.0337067320720706, 0.246967754200989,
-			 1, 50, -0.0134864404913422, 0.0126229897939495, -0.000431725348696387,
-			 -0.000409953404568982, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.948319787398304, "m", 0.00666069134209597, -0.0648168976045861,
-			 1, 50, -0.0428930866127521, 0.0459616943514941, 0.00153430386937101,
-			 0.00145692880158943, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.946034376176657, "m", 0.0226674524800255, 0.0676875299826055,
-			 1, 84, -0.0221511695849734, 0.0257721565775641, 0.00181049349629535,
-			 0.00171919016336992, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.882271103604356, "m", 0.012225562954358, 0.148090808010601,
-			 1, 84, -0.0705354934705573, 0.0576669084536023, -0.0064342925084775,
-			 -0.00610981061873682, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.844034530901603, "m", 0.0327052953358847, -0.196735496267411
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -2331,9 +1154,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0575248411398956, "jasp", 0.0155883209471189))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-29-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -2392,107 +1215,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1919.79936103679, 1990.13895605847, 0, "Model 1", 100, -932.899680518397,
-			 82))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.68041087884987, 2.9691910864759, 2.32480098266288, "W", "<unicode>",
-			 1.53743684450092e-12, "W", 0.328776502474476, 7.07106792962909,
-			 0.719243092834467, 1.27101850366788, 0.995130798251176, "M",
-			 "<unicode>", 1.55364610066044e-12, "M", 0.14076161990367, 7.06961740659275,
-			 -0.0170638299887141, 0.0136234311120336, -0.00172019943834025,
-			 "Y", "<unicode>", 0.826077733215044, "jasp", 0.00782852678488097,
-			 -0.219734757970353, -0.762343297240913, 0.0887543418865426,
-			 -0.336794477677185, "mod", "<unicode>", 0.120857299055803, "jasp",
-			 0.217120734319815, -1.5511852367867, 0.00468047959932893, 0.00827014309638149,
-			 0.00647531134785521, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000915747311013714, 7.07106782621854, 0.413197538278287,
-			 0.87220947746148, 0.642703507869883, "Y", "<unicode>", 4.0503934206626e-08,
-			 "Z", 0.117097034130173, 5.48864036261934, -6.53655195168483,
-			 3.73651351338714, -1.40001921914884, "mod", "<unicode>", 0.593196238332335,
-			 "Z", 2.62072812207382, -0.53421001871838, 0.716694800200793,
-			 1.2663592379711, 0.991527019085947, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.140223096471668, 7.07106777724228, 507.563087277788,
-			 899.790698476131, 703.67689287696, "mod", "<unicode>", 2.02793337678031e-12,
-			 "mod", 100.059902705403, 7.03255623732446, 0.700714209203478,
-			 1.23822336594454, 0.96946878757401, "Y", "<unicode>", 1.54809498553732e-12,
-			 "Y", 0.137122202494757, 7.07010804914017))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.147948996487805, 0.116135688677425, -0.0159066539051898, -0.0230302532218343,
-			  "W", "M", "", "", "<unicode>", "", "", 0.813347600819541, 0.0673697800695054,
-			  -0.236109630887601, -0.0261961165740313, 0.0194967930539201,
-			  -0.00334966176005558, -0.00484976658204689, "W", "jasp", "M",
-			  "", "<unicode>", "<unicode>", "", 0.773834703170752, 0.0116565686891115,
-			  -0.287362589231301, -0.0163077605692285, 0.0285137535110178,
-			  0.00610299647089464, 0.00883614838006924, "W", "Z", "M", "",
-			  "<unicode>", "<unicode>", "", 0.593517237036579, 0.0114342698217398,
-			  0.533746060399163, -0.0332675922289182, 0.0387041629376307,
-			  0.00271828535435624, 0.0039356360183082, "W", "mod", "M", "",
-			  "<unicode>", "<unicode>", "", 0.882302602140597, 0.0183604790022299,
-			  0.148050895296691, -0.0775466819485945, 0.0159133084649442,
-			  -0.0308166867418252, -0.0446175608869331, "W", "Y", "M", "",
-			  "<unicode>", "<unicode>", "", 0.196176067256258, 0.0238422723965183,
-			  -1.2925230544017, -0.00296122904406736, 0.00450914193068012,
-			  0.000773956443306384, 0.0011205633176064, "W", "jasp", "Z",
-			  "M", "<unicode>", "<unicode>", "<unicode>", 0.68465576398144,
-			  0.00190574189976776, 0.40611818599397, -0.00589119861210643,
-			  0.00506907908368886, -0.000411059764208785, -0.000595147824015152,
-			  "W", "mod", "Y", "M", "<unicode>", "<unicode>", "<unicode>",
-			  0.883120220919621, 0.00279604058601295, -0.147014949019371
-			 ))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.147948996487805, 0.116135688677425, -0.0159066539051898, -0.0230302532218343,
-			  "W", "<unicode>", 0.813347600819541, "M", 0.0673697800695054,
-			  -0.236109630887601, -2.10110819875315, 2.83502607944335, 0.366958940345102,
-			  0.0284561096233524, "jasp", "<unicode>", 0.770735641268619,
-			  "M", 1.25924106696146, 0.29141278026341, -0.413433882460483,
-			  0.1078999700572, -0.152766956201641, -0.14493468032103, "Z",
-			  "<unicode>", 0.250696109768424, "M", 0.132995773552447, -1.14866023273587,
-			  0.00289056489138884, 0.0180163398820279, 0.0104534523867084,
-			  0.263343062775985, "mod", "<unicode>", 0.00674721412065282,
-			  "M", 0.00385868697331923, 2.70906981027185, 0.0387464897843217,
-			  0.565434272557437, 0.302090381170879, 0.288797044225449, "Y",
-			  "<unicode>", 0.0245545996206096, "M", 0.134361597184326, 2.24833871806727,
-			  -0.0194720938743183, 0.00121576385055363, -0.00912816501188234,
-			  -0.170429712502476, "W", "<unicode>", 0.0837015014715059, "jasp",
-			  0.00527761170308617, -1.72960147987858, -0.169849434033389,
-			  0.0899500026034774, -0.0399497157149556, -0.0609664185307283,
-			  "W", "<unicode>", 0.546659910095508, "Z", 0.0662765843367865,
-			  -0.602772700414823, -1.87031194801932, 2.98033911490905, 0.555013583444866,
-			  0.0453647762438321, "jasp", "<unicode>", 0.653778066372678,
-			  "Z", 1.23743372357596, 0.448519846251624, -3.17623798628039,
-			  3.69631216920058, 0.260037091460095, 0.0149449010610775, "W",
-			  "<unicode>", 0.882091377180212, "mod", 1.75323378635801, 0.148318549119607,
-			  -0.228615253221375, 0.0245922941163413, -0.102011479552517,
-			  -0.154494520560614, "W", "<unicode>", 0.114279058030005, "Y",
-			  0.0645949490232946, -1.57924854953796, -0.0125302126395003,
-			  0.00206464551567914, -0.00523278356191059, -0.137891997177153,
-			  "mod", "<unicode>", 0.15989175811046, "Y", 0.00372324651633955,
-			  -1.4054356967626))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.176023199481491, 0.0942455510674642, -0.0408888242070132, -0.0592003810334755,
-			 "Total", "W", "M", "<unicode>", 0.553151743984262, 0.0689473767581446,
-			 -0.593043943505553, -0.0779893374890208, 0.0280249961914144,
-			 -0.0249821706488032, -0.0361701283941246, "Total indirect",
-			 "W", "M", "<unicode>", 0.355628436258906, 0.0270449698353293,
-			 -0.923727066471657))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -2508,10 +1257,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.102707275423778, "jasp", 0.0290462864540807, "Z", 0.00671759002216155,
-			 "mod", 0.000223349945609908, "Y", 0.0435195172520966))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -2570,106 +1318,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1694.56540701386, 1764.90500203554, 0, "Model 1", 100, -820.282703506932,
-			 82))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(0.180704808636146, 0.319295190706542, 0.249999999671344, "sm",
-			 "<unicode>", 1.53743684450092e-12, "sm", 0.0353553389663229,
-			 7.07106782117058, 0.679351243115519, 1.20070869755428, 0.9400299703349,
-			 "M", "<unicode>", 1.57407420431355e-12, "M", 0.133001794561319,
-			 7.06779914839049, -0.0155310362302896, 0.0159013211515292, 0.00018514246061978,
-			 "Y", "<unicode>", 0.981579193538551, "jasp", 0.00801860585953447,
-			 0.0230891084888076, -0.781706197707031, 0.0840275723654797,
-			 -0.348839312670776, "mod", "<unicode>", 0.114221816628086, "jasp",
-			 0.220854509802555, -1.57949825422465, 0.00480662800829978, 0.00849304021203239,
-			 0.00664983411016609, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000940428557057825, 7.07106782355738, 0.415818963481424,
-			 0.877332211433967, 0.646575587457696, "Y", "<unicode>", 3.97900397075546e-08,
-			 "Z", 0.117735134827196, 5.49178109327089, -6.63530162158488,
-			 3.59524110018423, -1.52003026070032, "mod", "<unicode>", 0.560287996939229,
-			 "Z", 2.60988028414459, -0.582413787304627, 0.707778597543075,
-			 1.25060481030174, 0.979191703922407, "Z", "<unicode>", 1.53743684450092e-12,
-			 "Z", 0.138478619260458, 7.07106778758886, 507.892715157413,
-			 901.011120926868, 704.45191804214, "mod", "<unicode>", 2.15072404330385e-12,
-			 "mod", 100.287150394171, 7.0243487353399, 0.716666294424239,
-			 1.26647572636302, 0.991571010393628, "Y", "<unicode>", 1.55475632368507e-12,
-			 "Y", 0.140260085459632, 7.06951665646182))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0910081151591596, 0.860751925681795, 0.475880020420478, 0.451881390127785,
-			 "s", "M", "", "", "<unicode>", "", "", 0.0153749821937657, "m",
-			 0.196366825256555, 2.42342371120344, 1, -0.03270658743966, 0.0226541865742595,
-			 -0.00502620043270026, -0.00477272913576544, "s", "jasp", "M",
-			 "", "<unicode>", "<unicode>", "", 0.721922974897842, "m", 0.0141229059438332,
-			 -0.355889960089619, 1, -0.0495297473635335, 0.106054839391619,
-			 0.0282625460140428, 0.0268372657673077, "s", "Z", "M", "", "<unicode>",
-			 "<unicode>", "", 0.476421319277345, "m", 0.0396906749262701,
-			 0.712070179369429, 1, -0.126072864011851, 0.100247149342161,
-			 -0.0129128573348449, -0.0122616619160345, "s", "mod", "M", "",
-			 "<unicode>", "<unicode>", "", 0.823026217432581, "m", 0.0577357581922923,
-			 -0.223654416935825, 1, -0.138320657665931, 0.0912558712760281,
-			 -0.0235323931949514, -0.0223456545634599, "s", "Y", "M", "",
-			 "<unicode>", "<unicode>", "", 0.687826615428019, "m", 0.0585665172301199,
-			 -0.401806259069286, 1, -0.00284859623689668, 0.00402188843811842,
-			 0.000586646100610873, 0.000557061536693332, "s", "jasp", "Z",
-			 "M", "<unicode>", "<unicode>", "<unicode>", 0.737844896866185,
-			 "m", 0.00175270686839366, 0.334708621954868, 1, -0.0147815480029481,
-			 0.0185253894752994, 0.00187192073617564, 0.00177751977005605,
-			 "s", "mod", "Y", "M", "<unicode>", "<unicode>", "<unicode>",
-			 0.825631064077139, "m", 0.008496823855175, 0.220308290260194
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0910081151617829, 0.860751925679514, 0.475880020420649, 0.451881390128011,
-			  "sm", "<unicode>", 0.0153749821930751, "M", 0.196366825255304,
-			  2.42342371121975, -1.792908866003, 2.94034877698856, 0.573719955492783,
-			  0.0444895491651702, "jasp", "<unicode>", 0.63469007105048, "M",
-			  1.20748587227288, 0.475135957005323, -0.36705110099445, 0.143503313662188,
-			  -0.111773893666131, -0.106043308449072, "Z", "<unicode>", 0.390795214256786,
-			  "M", 0.130245866425053, -0.858176130529627, 0.00343201045806895,
-			  0.0181440174939624, 0.0107880139760157, 0.271959694054869, "mod",
-			  "<unicode>", 0.0040479204109185, "M", 0.00375313198404151, 2.87440303775268,
-			  0.0358514470314131, 0.542472336397436, 0.289161891714425, 0.276437464979296,
-			  "Y", "<unicode>", 0.0252627595551365, "M", 0.129242397656841,
-			  2.23736093539673, 1, -0.0407263674442882, 0.0232049255471369,
-			  -0.00876072094857568, -0.107277534282226, "sm", "<unicode>",
-			  0.591156431705436, "jasp", 0.016309303001409, -0.537160965604652,
-			  1, -0.641306845504498, 0.135597594677204, -0.252854625413647,
-			  -0.253078352229412, "sm", "<unicode>", 0.202027486690598, "Z",
-			  0.19819355006261, -1.27579643905551, -1.77925891327442, 2.97744964766873,
-			  0.599095367197151, 0.0489678595773947, "jasp", "<unicode>",
-			  0.621514550484352, "Z", 1.21346835923095, 0.493704976021653,
-			  1, -11.6494090038892, 9.25548230640252, -1.19696334874334, -0.0450863204520673,
-			  "sm", "<unicode>", 0.822410620399294, "mod", 5.33297843102905,
-			  -0.22444556343581, 1, -0.471868159751742, 0.309105403875288,
-			  -0.081381377938227, -0.0808343925637211, "sm", "<unicode>",
-			  0.68292407574738, "Y", 0.199231610832456, -0.408476233255297,
-			  -0.0127958409094768, 0.0019791220697135, -0.00540835941988165,
-			  -0.142617475488892, "mod", "<unicode>", 0.151319743426844, "Y",
-			  0.00376919246877323, -1.43488544686653))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0625107943168258, 0.867748570300795, 0.46512968230881, 0.441673191586582,
-			 "Total", "s", "M", "<unicode>", 0.0235575813371369, "m", 0.205421574665551,
-			 2.26426889710145, 1, -0.156837430716453, 0.135336754493118,
-			 -0.0107503381116672, -0.0102081985412028, "Total indirect",
-			 "s", "M", "<unicode>", 0.885318126906147, "m", 0.0745356005299597,
-			 -0.144230918315954))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -2685,10 +1360,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.15239078568407, "jasp", 0.00287711733664131, "Z", 0.0190747437706668,
-			 "mod", 0.000508194072294632, "Y", 0.021713407567578))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-82-factor-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -2753,163 +1427,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1430.85517689711, 1542.8774948946, 1, "Model 1", 100, -672.427588448554,
-			 92))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0310541926923948, 0.588772499372189, 0.278859153339897, "Z:Y",
-			 "<unicode>", 0.0778043926869112, "W", 0.158121959626222, 1.76357005692998,
-			 -0.0314754298939083, 0.0177811827121855, -0.00684712359086141,
-			 "jasp:Y", "<unicode>", 0.585818064403842, "W", 0.0125656932970768,
-			 -0.544906152727305, -0.675381649774356, 0.224488230301556, -0.2254467097364,
-			 "W:Y", "<unicode>", 0.326065555447833, "W", 0.229562861147953,
-			 -0.982069610951138, -0.54484821808001, 0.0642086541313947, -0.240319781974308,
-			 "Y", "<unicode>", 0.121932445977929, "W", 0.155374506117349,
-			 -1.54671308684838, 1.68041090054524, 2.9691911621447, 2.32480103134497,
-			 "W", "<unicode>", 1.53743684450092e-12, "W", 0.328776516243461,
-			 7.07106778156697, 0.738695301374337, 1.30523287731821, 1.02196408934627,
-			 "M", "<unicode>", 1.53743684450092e-12, "M", 0.144527547550019,
-			 7.0710678114329, -0.0020382831580517, 0.000358957801533497,
-			 -0.000839662678259102, "jasp:Y", "<unicode>", 0.16975164906791,
-			 "jasp", 0.000611552298535669, -1.37300224407566, 0.00465468573331568,
-			 0.00822456679103104, 0.00643962626217336, "jasp", "<unicode>",
-			 1.53743684450092e-12, "jasp", 0.000910700677633398, 7.07106782758498,
-			 -0.0732461984026672, 0.204985658026567, 0.0658697298119499,
-			 "Z:Y", "<unicode>", 0.353397439831003, "Z", 0.0709788186476618,
-			 0.928019528458575, 0.377831607223804, 0.667611303423464, 0.522721455323634,
-			 "Z", "<unicode>", 1.53832502292062e-12, "Z", 0.0739247502723025,
-			 7.07099386062428, -0.0802370547389897, 0.325471998668297, 0.122617471964654,
-			 "Z:Y", "<unicode>", 0.236128144734849, "Y", 0.103499109322281,
-			 1.18472006926013, -0.0184311887642872, 0.0140555537932661, -0.00218781748551055,
-			 "jasp:Y", "<unicode>", 0.791789716744175, "Y", 0.00828758661225525,
-			 -0.26398728458238, -0.253361714174984, 0.338176446563941, 0.0424073661944785,
-			 "W:Y", "<unicode>", 0.778695362153051, "Y", 0.150905364946729,
-			 0.281019605959328, 0.732634589082298, 1.29452393876705, 1.01357926392467,
-			 "Y", "<unicode>", 1.53743684450092e-12, "Y", 0.143341753755901,
-			 7.07106783171298, -0.382157374336327, 0.218246263750897, -0.0819555552927151,
-			 "Z:Y", "<unicode>", 0.592599266992852, "W:Y", 0.153167007869311,
-			 -0.535073162509275, -0.0692279334064391, -0.0179641232020844,
-			 -0.0435960283042618, "jasp:Y", "<unicode>", 0.00085728327403789,
-			 "W:Y", 0.0130777429097466, -3.33360493512764, 1.62269998869272,
-			 2.86721924798555, 2.24495961833913, "W:Y", "<unicode>", 1.53743684450092e-12,
-			 "W:Y", 0.317485236746554, 7.07106774899038, -0.0296956321425228,
-			 0.00339988964252166, -0.0131478712500006, "Z:Y", "<unicode>",
-			 0.119406071978639, "jasp:Y", 0.00844289028933636, -1.55727136080481,
-			 0.00489761035265517, 0.00864572643902434, 0.00677166839583975,
-			 "jasp:Y", "<unicode>", 1.41997524849558e-12, "jasp:Y", 0.000956169632690662,
-			 7.08207849770785, 0.753193280500949, 1.33084998791291, 1.04202163420693,
-			 "Z:Y", "<unicode>", 1.53743684450092e-12, "Z:Y", 0.147364112802184,
-			 7.07106780879343))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, -0.245649211054957, 0.136697684526948, -0.0544757632640047,
-			  -0.0788642084938612, "W", "M", "", "", "<unicode>", "", "",
-			  0.576502420900348, 0.0975392656696267, -0.558500854912302, 50,
-			  -0.167681830719136, 0.106697488085179, -0.0304921713169786,
-			  -0.0441433182775006, "W", "M", "", "", "<unicode>", "", "",
-			  0.663107177787825, 0.0699960103778905, -0.435627275788422, 84,
-			  -0.223273240978564, 0.214592936059993, -0.00434015245928538,
-			  -0.00628321051300245, "W", "M", "", "", "<unicode>", "", "",
-			  0.969006368057518, 0.111702607928613, -0.0388545311498824, 16,
-			  -0.0260448407444773, 0.0521329417293656, 0.0130440504924441,
-			  0.0188837871376884, "W", "jasp", "M", "", "<unicode>", "<unicode>",
-			  "", 0.513083221188208, 0.0199436783253415, 0.654044368328468,
-			  50, -0.022627428898356, 0.0237489433680961, 0.000560757234870067,
-			  0.000811804605121618, "W", "jasp", "M", "", "<unicode>", "<unicode>",
-			  "", 0.962196355084359, 0.0118309246068456, 0.0473975833254489,
-			  84, -0.100298083226087, 0.0325548312688789, -0.0338716259786039,
-			  -0.0490357328314436, "W", "jasp", "M", "", "<unicode>", "<unicode>",
-			  "", 0.317596836469026, 0.0338916723834959, -0.99940851532302,
-			  16, -0.0235198210938091, 0.0862759736804989, 0.0313780762933449,
-			  0.0454258371551767, "W", "Z", "M", "", "<unicode>", "<unicode>",
-			  "", 0.262603130384546, 0.0280096460037948, 1.12025965230313,
-			  50, -0.0276546688262034, 0.0130488553794201, -0.00730290672339165,
-			  -0.0105723706091758, "W", "Z", "M", "", "<unicode>", "<unicode>",
-			  "", 0.481867589987834, 0.0103837428969838, -0.703301959210969,
-			  84, -0.0683308771513427, 0.0606035286209729, -0.00386367426518492,
-			  -0.0055934161275579, "W", "Z", "M", "", "<unicode>", "<unicode>",
-			  "", 0.906491302363858, 0.0328920344428096, -0.117465347785124,
-			  16, -0.00572360218013884, 0.00395727653740386, -0.000883162821367486,
-			  -0.00127854907770285, "W", "jasp", "Z", "M", "<unicode>", "<unicode>",
-			  "<unicode>", 0.720638625885519, 0.00246965729827289, -0.357605414316031,
-			  50, -0.0025179417620835, 0.00511545475767845, 0.00129875649779747,
-			  0.00188020134254338, "W", "jasp", "Z", "M", "<unicode>", "<unicode>",
-			  "<unicode>", 0.504809250569457, 0.00194733081321218, 0.666941892453873,
-			  84, -0.00941609054390481, 0.0106115402190701, 0.000597724837582624,
-			  0.000865322363353153, "W", "jasp", "Z", "M", "<unicode>", "<unicode>",
-			  "<unicode>", 0.906867748982033, 0.00510918336279398, 0.116990288885572
-			 ))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.167314802493571, 0.108745860222521, -0.029284471135525, -0.0423949385724445,
-			  "W", "<unicode>", 0.677537818828554, "M", 0.0704249325226439,
-			  -0.415825334672619, -2.44872019208884, 2.56465807487567, 0.0579689413934161,
-			  0.00449479783404234, "jasp", "<unicode>", 0.963847830770461,
-			  "M", 1.27894652822945, 0.0453255395076347, -0.441990004115088,
-			  0.108510390157651, -0.166739806978719, -0.158160302811808, "Z",
-			  "<unicode>", 0.235110085391477, "M", 0.14043635460014, -1.18729802872961,
-			  -0.0126098990037397, 0.525930639072986, 0.256660370034623, 0.245341717909319,
-			  "Y", "<unicode>", 0.0617371147497432, "M", 0.137385314813095,
-			  1.86817907273274, -0.125417993331222, 0.174812683779222, 0.0246973452239996,
-			  0.0359961252113532, "W:Y", "<unicode>", 0.747105673706842, "M",
-			  0.0765908658216746, 0.322458102007909, -0.267223192964377, 5.10203571167449,
-			  2.41740625935506, 0.18870929493737, "jasp:Y", "<unicode>", 0.0775851644122696,
-			  "M", 1.36973407342964, 1.76487269043558, -0.0582256143733253,
-			  0.349435665645891, 0.145605025636283, 0.139047573631511, "Z:Y",
-			  "<unicode>", 0.161487301355101, "M", 0.103997135466467, 1.4000868868473,
-			  -0.0199964286907605, 0.000987820692005419, -0.00950430399937752,
-			  -0.177452511624391, "W", "<unicode>", 0.0758259612938379, "jasp",
-			  0.00535322320927501, -1.77543577538675, -0.0156987568591193,
-			  0.0159388847952549, 0.000120063968067783, 0.00148016620763124,
-			  "Y", "<unicode>", 0.988131093179857, "jasp", 0.00807097525871084,
-			  0.014876017360876, -0.0145563047743951, 0.00654286005772751,
-			  -0.0040067223583338, -0.0753147324263669, "W:Y", "<unicode>",
-			  0.456638969597296, "jasp", 0.00538253891361019, -0.744392641212956,
-			  -0.0476143617879758, 0.145877660863155, 0.0491316495375896,
-			  0.0749859291164223, "W", "<unicode>", 0.319565458400859, "Z",
-			  0.0493611168820885, 0.995351252990345, -0.908751505778898, 2.64668644800733,
-			  0.868967471114214, 0.0710329938487119, "jasp", "<unicode>",
-			  0.338037182987987, "Z", 0.907016144641194, 0.958050720759737,
-			  0.515985275627011, 0.801184082982405, 0.658584679304708, 0.663691133759441,
-			  "Y", "<unicode>", 0, "Z", 0.072756134705792, 9.05194705529456,
-			  0.043081014360489, 0.248415860162933, 0.145748437261711, 0.223950066061258,
-			  "W:Y", "<unicode>", 0.00539587333688463, "Z", 0.0523823007519779,
-			  2.7823985424353, -0.509167172274229, 3.22696265365577, 1.35889774069077,
-			  0.111833581345059, "jasp:Y", "<unicode>", 0.15394096945843,
-			  "Z", 0.953111857003525, 1.42574843729569))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(16, -0.200809254819233, 0.178935636329806, -0.0109368092447133,
-			 -0.0158331476481566, "Total", "W", "M", "<unicode>", 0.910113372494238,
-			 0.0968754768313137, -0.11289553974281, 50, -0.171680570224686,
-			 0.0998094321939984, -0.0359355690153438, -0.0520236896620917,
-			 "Total", "W", "M", "<unicode>", 0.603859556552413, 0.0692589263272598,
-			 -0.518858303484843, 84, -0.245392549309463, 0.162437093249428,
-			 -0.0414777280300173, -0.060047037240482, "Total", "W", "M",
-			 "<unicode>", 0.690135901175965, 0.104040085883159, -0.398670643895838,
-			 16, -0.0230159644434301, 0.1100938917981, 0.0435389636773352,
-			 0.0630310746879125, "Total indirect", "W", "M", "<unicode>",
-			 0.19978265638429, 0.0339572199518675, 1.28217102987374, 50,
-			 -0.0361476517417547, 0.0252608660850415, -0.00544339282835659,
-			 -0.00788036441249515, "Total indirect", "W", "M", "<unicode>",
-			 0.72823715052299, 0.0156657260825145, -0.347471467309282, 84,
-			 -0.124851460137818, 0.0505763082945006, -0.0371375759216588,
-			 -0.0537638272466426, "Total indirect", "W", "M", "<unicode>",
-			 0.406630401976535, 0.0447528040862156, -0.829837966133113))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-bad-variable-names-model-1-total-effects")
 
 
 
@@ -2925,10 +1469,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0786957078915479, "jasp", 0.0343971590848509, "Z", 0.476253180082036
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-continuous-works-with-bad-variable-names-r-squared")
 
 })
 
@@ -2993,153 +1536,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(504.655507907651, 616.677825905139, 1, "Model 1", 100, -209.327753953825,
-			 92))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-works-with-bad-variable-names-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.132162254918479, 0.001104872863604, -0.0655286910274376, "Z:medexperimental",
-			 "<unicode>", 0.0539216831462341, "sm", 0.0339973409800581, -1.92746518222925,
-			 -0.00809051540103477, 0.00312057875642259, -0.00248496832230609,
-			 "jasp:medexperimental", "<unicode>", 0.384922463292701, "sm",
-			 0.00286002555299205, -0.868862279816489, 0.0922263541808922,
-			 0.197773643759227, 0.144999998970059, "sm:medexperimental",
-			 "<unicode>", 7.23782904721304e-08, "sm", 0.0269258237423947,
-			 5.38516482753902, -0.00962232494995641, 0.0896223234096945,
-			 0.0399999992298691, "medexperimental", "<unicode>", 0.11412862499502,
-			 "sm", 0.0253179775604246, 1.57990499574478, 0.180704808369429,
-			 0.31929518977599, 0.24999999907271, "sm", "<unicode>", 1.53743684450092e-12,
-			 "sm", 0.0353553387969738, 7.07106783810846, 0.748461126015613,
-			 1.32248853790154, 1.03547483195858, "M", "<unicode>", 1.53743684450092e-12,
-			 "M", 0.146438255093915, 7.07106781144377, 0.00209870130042374,
-			 0.00428660396316496, 0.00319265263179435, "jasp:medexperimental",
-			 "<unicode>", 1.06476749639484e-08, "jasp", 0.000558148690485925,
-			 5.72007546773033, 0.00474535369799492, 0.00838477198455388,
-			 0.0065650628412744, "jasp", "<unicode>", 1.53743684450092e-12,
-			 "jasp", 0.000928440092590025, 7.0710677982035, 0.263016405560715,
-			 0.555092898589646, 0.40905465207518, "Z:medexperimental", "<unicode>",
-			 4.02207889216299e-08, "Z", 0.0745106785973603, 5.48987956861357,
-			 0.683668026648553, 1.20866498290685, 0.946166504777701, "Z",
-			 "<unicode>", 1.61048951952125e-12, "Z", 0.133930255963733, 7.06462104450775,
-			 -0.101567002479681, 0.0299523207370953, -0.0358073408712926,
-			 "Z:medexperimental", "<unicode>", 0.285865140826588, "medexperimental",
-			 0.0335514642754111, -1.06723630829832, -0.00757037633241256,
-			 0.0036250568982263, -0.00197265971709313, "jasp:medexperimental",
-			 "<unicode>", 0.48975418670502, "medexperimental", 0.0028560303451867,
-			 -0.690699845125132, 0.092226354192001, 0.197773643643947, 0.144999998917974,
-			 "sm:medexperimental", "<unicode>", 7.23782886957736e-08, "medexperimental",
-			 0.0269258237101523, 5.38516483205311, 0.180704808213354, 0.31929518923504,
-			 0.249999998724197, "medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "medexperimental", 0.0353553386987896, 7.07106784788788, -0.141970629954453,
-			 -0.0191649179966216, -0.0805677739755374, "Z:medexperimental",
-			 "<unicode>", 0.0101199540953405, "sm:medexperimental", 0.0313285634140493,
-			 -2.57170342957401, -0.00842285741394062, 0.0017958864994219,
-			 -0.00331348545725936, "jasp:medexperimental", "<unicode>", 0.20370773297425,
-			 "sm:medexperimental", 0.00260687032873223, -1.27105879442449,
-			 0.148828479978893, 0.262971517621992, 0.205899998800442, "sm:medexperimental",
-			 "<unicode>", 1.53743684450092e-12, "sm:medexperimental", 0.0291186569098832,
-			 7.07106785308346, -0.0026376677203267, 0.00858198866510652,
-			 0.00297216047238991, "Z:medexperimental", "<unicode>", 0.299077076642801,
-			 "jasp:medexperimental", 0.00286220983495932, 1.03841459703186,
-			 0.0023488845388817, 0.00414551192237815, 0.00324719823062993,
-			 "jasp:medexperimental", "<unicode>", 1.39221967287995e-12, "jasp:medexperimental",
-			 0.000458331734069612, 7.08482086064051, 0.321764169412278, 0.56853911586797,
-			 0.445151642640124, "Z:medexperimental", "<unicode>", 1.53743684450092e-12,
-			 "Z:medexperimental", 0.0629539492567775, 7.07106778677907))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-with-bad-variable-names-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0345966305869928, 1.17847272948909, 0.606534680038042, 0.575947195890298,
-			 "s", "M", "", "", 0, "<unicode>", "", "", 0.0376612569154997,
-			 "m", 0.291810489357163, 2.078522541716, 1, -0.307634496982247,
-			 0.879612205967503, 0.285988854492628, 0.271566464741269, "s",
-			 "M", "", "", 1, "<unicode>", "", "", 0.345042766185239, "m",
-			 0.302874622267195, 0.944248324114557, 1, -0.0184745278693301,
-			 0.0173922224930781, -0.000541152688126033, -0.000513862411387817,
-			 "s", "jasp", "M", "", 0, "<unicode>", "<unicode>", "", 0.952837935459368,
-			 "m", 0.00914984934552894, -0.0591433440803554, 1, -0.0660872190792973,
-			 0.0606455653849254, -0.002720826847186, -0.00258361581738662,
-			 "s", "jasp", "M", "", 1, "<unicode>", "<unicode>", "", 0.932931641547945,
-			 "m", 0.0323303860335891, -0.0841569551430422, 1, -0.0747982068649331,
-			 0.0925091258618762, 0.00885545949847157, 0.00840887954856088,
-			 "s", "Z", "M", "", 0, "<unicode>", "<unicode>", "", 0.835635766776841,
-			 "m", 0.0426812262996943, 0.207479031560417, 1, -0.122561094175085,
-			 0.187496893217302, 0.032467899521108, 0.030830546547573, "s",
-			 "Z", "M", "", 1, "<unicode>", "<unicode>", "", 0.681455705568158,
-			 "m", 0.0790978787972853, 0.410477499710426, 1, -0.00610425814823727,
-			 0.0050014735678786, -0.000551392290179332, -0.000523585631318555,
-			 "s", "jasp", "Z", "M", 0, "<unicode>", "<unicode>", "<unicode>",
-			 0.845688995746767, "m", 0.00283314688527862, -0.194621850721695,
-			 1, -0.00422952558137298, 0.00545046590505371, 0.000610470161840366,
-			 0.000579684211733125, "s", "jasp", "Z", "M", 1, "<unicode>",
-			 "<unicode>", "<unicode>", 0.804745037715016, "m", 0.00246943095964549,
-			 0.247210864290778))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0345966304950487, 1.17847272958118, 0.606534680038117, 0.57594719590792,
-			  "sm", "<unicode>", 0.0376612569462436, "M", 0.291810489404113,
-			  2.07852254138185, -3.5494187561641, 3.33345905798709, -0.107979849088505,
-			  -0.0083733802104615, "jasp", "<unicode>", 0.95096376296238,
-			  "M", 1.75586844157404, -0.0614965486774778, -0.121894548040098,
-			  0.422376825380479, 0.150241138670191, 0.142596573538253, "Z",
-			  "<unicode>", 0.279225738085668, "M", 0.138847289469021, 1.0820602926045,
-			  1, -0.400140359883712, 0.748826264991442, 0.174342952553865,
-			  0.165550854640984, "medexperimental", "<unicode>", 0.551973404517442,
-			  "M", 0.293109116784302, 0.594805628929526, 1, -1.14486482694065,
-			  0.503773175849931, -0.320545825545359, -0.304380731158253, "sm:medexperimental",
-			  "<unicode>", 0.445967916387853, "M", 0.42057864731057, -0.762154302400086,
-			  1, -4.67371878751792, 5.19520576536961, 0.260743488925845, 0.0202195538205357,
-			  "jasp:medexperimental", "<unicode>", 0.917512913785036, "M",
-			  2.51762905612867, 0.103567079626411, 1, -0.631934803236056,
-			  0.196704100544477, -0.21761535134579, -0.206542653536142, "Z:medexperimental",
-			  "<unicode>", 0.30327156122788, "M", 0.211391359820061, -1.02944297974632,
-			  1, -0.040491796261652, 0.0505150126580157, 0.00501160819818182,
-			  0.0613685759929809, "sm", "<unicode>", 0.829093336680797, "jasp",
-			  0.0232164492912926, 0.215864542217549, 1, -0.0488496033590696,
-			  0.0421572055600838, -0.00334619889949291, -0.0409751627283353,
-			  "medexperimental", "<unicode>", 0.885397405176418, "jasp", 0.0232164492911614,
-			  -0.144130519595295, 1, -0.0871738363064875, 0.0415292271360582,
-			  -0.0228223045852147, -0.279465648128843, "sm:medexperimental",
-			  "<unicode>", 0.48699121955445, "jasp", 0.0328330174579072, -0.695102258404166,
-			  1, -0.487522960052201, 0.605406236197172, 0.0589416380724856,
-			  0.0589697122101403, "sm", "<unicode>", 0.832573912013818, "Z",
-			  0.278813591696138, 0.211401595287803, -3.63372118945017, 2.16910199014751,
-			  -0.732309599651331, -0.059831873115973, "jasp", "<unicode>",
-			  0.620818683690707, "Z", 1.48033923719252, -0.494690393426417,
-			  1, -0.530602629257406, 0.562676408255779, 0.0160368894991867,
-			  0.0160445279337141, "medexperimental", "<unicode>", 0.954146973849996,
-			  "Z", 0.27890283855643, 0.0574999149603203, 1, -1.31510021829935,
-			  0.233409022852073, -0.540845597723638, -0.541103204642227, "sm:medexperimental",
-			  "<unicode>", 0.170965640030741, "Z", 0.39503512650382, -1.36910760951889,
-			  1, -3.46987567204928, 5.95196069628258, 1.24104251211665, 0.101396865686106,
-			  "jasp:medexperimental", "<unicode>", 0.605622428672743, "Z",
-			  2.40357385203251, 0.516332173886481))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-bad-variable-names-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0368779710018534, 1.19171721811456, 0.614297594558208, 0.583318627396153,
-			 "Total", "s", "M", 0, "<unicode>", 0.0370565302969523, "m",
-			 0.29460726223082, 2.08514070531267, 1, -0.256333956090564, 0.889026750747345,
-			 0.316346397328391, 0.300393079683189, "Total", "s", "M", 1,
-			 "<unicode>", 0.278952050201606, "m", 0.292189222830718, 1.08267647336079,
-			 1, -0.0780757360475609, 0.0936015650878933, 0.0077629145201662,
-			 0.00737143150585451, "Total indirect", "s", "M", 0, "<unicode>",
-			 0.859310814654149, "m", 0.0437960346439075, 0.1772515384848,
-			 1, -0.134546040654617, 0.195261126326142, 0.0303575428357624,
-			 0.0288266149419195, "Total indirect", "s", "M", 1, "<unicode>",
-			 0.718237729976222, "m", 0.0841360273918897, 0.360815025106459
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-works-bad-variable-names-model-1-total-effects")
 
 
 
@@ -3155,10 +1578,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", testthat::test_path("data", 
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("M", 0.0663295618601134, "jasp", 0.015588320606548, "Z", 0.0529319542694938
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-92-factor-works-with-bad-variable-names-r-squared")
 
 })
 
