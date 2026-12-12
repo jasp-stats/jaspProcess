@@ -75,8 +75,8 @@ test_that("ClassicProcess results match", {
   jaspTools::expect_equal_tables(table,
     list("Front", ci[1, "direct"], ci[2, "direct"], 0.254354190854381,
      "Condition", "Intention", "", "<unicode>", "", 0.314121438529206,
-     0.252683538228636, 1.00661164014663, "Front", 0.00162376506658038,
-     0.541710877338703, 0.241335464318033, "Condition", "MediaInfluence",
+     0.252683538228636, 1.00661164014663, "Front", ci[1, "indirect"],
+     ci[2, "indirect"], 0.241335464318033, "Condition", "MediaInfluence",
      "Intention", "<unicode>", "<unicode>", 0.0571954301900535, 0.126897488658069,
      1.90181434534392))
 
