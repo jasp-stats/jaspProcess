@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.97.1\n"
-"POT-Creation-Date: 2026-11-14 03:46\n"
+"POT-Creation-Date: 2026-12-12 03:47\n"
 "PO-Revision-Date: 2026-11-01 08:51+0000\n"
 "Last-Translator: Shun Wang <shuonwang@gmail.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://hosted.weblate.org/"
@@ -324,9 +324,10 @@ msgstr "因效应涉及分类预测变量，故为部分标准化估计值。"
 msgid "Moderation effect estimates are based on mean-centered variables."
 msgstr "调节效应估计值基于均值中心化后的变量。"
 
+#, fuzzy
 msgid ""
 "Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values "
-"and <em>p</em>-values are based on the delta method."
+"and <em>p</em>-values are not bootstrapped."
 msgstr ""
 "置信区间为 %s 自助法；标准误、<em>z</em> 值和 <em>p</em> 值基于delta法。"
 
