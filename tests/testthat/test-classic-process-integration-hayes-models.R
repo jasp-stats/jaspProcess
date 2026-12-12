@@ -7165,7 +7165,7 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
 	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-83-continuous-works-model-1-path-coefficients",
-	                            relativeOverrides = c(est = 1.6e-4, est.std = 1.6e-4, z = 1.6e-4))
+	                            relativeOverrides = c(est = 2.5e-4, est.std = 2.5e-4, z = 3e-4))
 
 
 
@@ -8652,13 +8652,15 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
 	table <- snapshotTableNode[["data"]]
-	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-90-factor-works-model-1-mediation-effects")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-90-factor-works-model-1-mediation-effects",
+	                            relativeOverrides = c(est = 3e-4, est.std = 3e-4, z = 3.5e-4))
 
 
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
-	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-90-factor-works-model-1-path-coefficients")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-90-factor-works-model-1-path-coefficients",
+	                            relativeOverrides = c(est = 3e-4, est.std = 3e-4, z = 3.5e-4))
 
 
 

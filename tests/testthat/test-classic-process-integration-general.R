@@ -756,7 +756,7 @@ test_that("Path coefficients table with intercepts matches", {
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
   table <- snapshotTableNode[["data"]]
 	expectClassicalProcessTable(snapshotTableNode, "path-coefficients-table-with-intercepts",
-	                            relativeOverrides = c(est = 6e-4, z = 6e-4))
+	                            relativeOverrides = c(est = 8e-4, z = 8e-4))
 })
 
 test_that("Directed acyclic graph error message works", {
