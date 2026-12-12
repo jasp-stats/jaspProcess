@@ -14,6 +14,7 @@ test_that("BayesianProcess results match", {
           covariates = ~ Imagery,
           dependent = ~ WordsRecall,
           factors = ~ Treatment,
+          hayesNumber = TRUE,
           moderationProbes = list(list(value = "16"), list(value = "50"), list(value = "84")),
           moderationProbesMeanSD = list(list(value = "-1"), list(value = "0"), list(value = "1")),
           pathPlotsLegendLabels = FALSE,
@@ -22,8 +23,8 @@ test_that("BayesianProcess results match", {
           statisticalPathPlotsParameterEstimates = TRUE))
 
   table <- results[["results"]][["modelSummaryTable"]][["data"]]
-  jaspTools::expect_equal_tables(table,
-    list("Model 1", 4))
+  jaspTools::expect_equal_tables(lapply(table, `[`, c("Model", "modelNumber")), list("Model 1", 4))
+  testthat::expect_equal(vapply(table, `[[`, numeric(1L), "N"), 368L)
 
   plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_conceptPathPlot"]][["data"]]
   testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]

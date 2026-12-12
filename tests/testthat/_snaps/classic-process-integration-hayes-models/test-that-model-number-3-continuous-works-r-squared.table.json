@@ -1,0 +1,30 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "__var__": "contNormal",
+      "rsq_1": 0.050745571271684886
+    }
+  ],
+  "footnotes": [],
+  "name": "rSquaredTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "__var__",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq_1",
+        "overTitle": "R²",
+        "title": "Model 1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "R-squared"
+}

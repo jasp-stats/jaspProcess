@@ -1,0 +1,131 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.7917950966859851,
+      "ci.upper": 0.581685251036487,
+      "est": -0.105054922824749,
+      "facThree": "B",
+      "facTwoE": "0",
+      "lhs_1": "facThree",
+      "lhs_2": "contNormal",
+      "op_2": "→",
+      "pvalue": 0.7643084316293007,
+      "se": 0.35038407811477923,
+      "z": -0.2998279013989186
+    },
+    {
+      "ci.lower": -0.835536962109935,
+      "ci.upper": 0.9569978665250892,
+      "est": 0.06073045220757715,
+      "facThree": "C",
+      "facTwoE": "0",
+      "lhs_1": "facThree",
+      "lhs_2": "contNormal",
+      "op_2": "→",
+      "pvalue": 0.8943469777423398,
+      "se": 0.45728769578785905,
+      "z": 0.13280578674426152
+    },
+    {
+      "ci.lower": -0.34697968301417675,
+      "ci.upper": 1.190168354769618,
+      "est": 0.4215943358777206,
+      "facThree": "B",
+      "facTwoE": "1",
+      "lhs_1": "facThree",
+      "lhs_2": "contNormal",
+      "op_2": "→",
+      "pvalue": 0.2823207644464525,
+      "se": 0.3921368070813093,
+      "z": 1.0751205402412105
+    },
+    {
+      "ci.lower": -0.2733168970284354,
+      "ci.upper": 1.3997156096427938,
+      "est": 0.5631993563071792,
+      "facThree": "C",
+      "facTwoE": "1",
+      "lhs_1": "facThree",
+      "lhs_2": "contNormal",
+      "op_2": "→",
+      "pvalue": 0.18697514943583782,
+      "se": 0.4268018493880236,
+      "z": 1.3195804027436415
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facThree",
+        "title": "facThree",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facTwoE",
+        "title": "facTwoE",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

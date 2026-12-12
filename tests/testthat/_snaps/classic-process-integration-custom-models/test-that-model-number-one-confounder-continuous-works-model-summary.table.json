@@ -1,0 +1,74 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "AIC": 960.1940632051364,
+      "BIC": 983.6405948790293,
+      "Df": 0,
+      "Model": "Model 1",
+      "N": 100,
+      "logLik": -471.0970316025682,
+      "modelNumber": 4
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": [
+        "modelNumber"
+      ],
+      "myOrder": 15,
+      "rows": null,
+      "symbol": 0,
+      "text": "Model configuration number defined by Hayes (2022)."
+    }
+  ],
+  "name": "modelSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Model",
+        "title": "",
+        "type": "string"
+      },
+      {
+        ".footnotes": [
+          0
+        ],
+        "name": "modelNumber",
+        "title": "Hayes number",
+        "type": "integer"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "AIC",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BIC",
+        "title": "BIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "logLik",
+        "title": "Log-likelihood",
+        "type": "number"
+      },
+      {
+        "name": "N",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "name": "Df",
+        "title": "df",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model summary"
+}

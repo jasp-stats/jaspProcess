@@ -1,0 +1,177 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.20813232168604676,
+      "ci.upper": 0.17152061284408252,
+      "contcor1": "16",
+      "est": -0.018305854420982114,
+      "est.std": -0.0264942902106299,
+      "lbl": "Total",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.8500861567584852,
+      "se": 0.0968520180791033,
+      "z": -0.18900849754138233
+    },
+    {
+      "ci.lower": -0.1599221684076981,
+      "ci.upper": 0.11569023115648683,
+      "contcor1": "50",
+      "est": -0.022115968625605633,
+      "est.std": -0.03200871576823919,
+      "lbl": "Total",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.7531057619264174,
+      "se": 0.07031057757647091,
+      "z": -0.314546820520027
+    },
+    {
+      "ci.lower": -0.23968321038119947,
+      "ci.upper": 0.18714207751413844,
+      "contcor1": "84",
+      "est": -0.026270566433530502,
+      "est.std": -0.03802171671865879,
+      "lbl": "Total",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.8093484192032132,
+      "se": 0.10888600281997053,
+      "z": -0.2412666986863832
+    },
+    {
+      "ci.lower": -0.024624191911650377,
+      "ci.upper": 0.09696475709124794,
+      "contcor1": "16",
+      "est": 0.03617028258979878,
+      "est.std": 0.05234969873005302,
+      "lbl": "Total indirect",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.24357392044714876,
+      "se": 0.03101815899730211,
+      "z": 1.1661002380233072
+    },
+    {
+      "ci.lower": -0.025066403932555013,
+      "ci.upper": 0.041819186395106754,
+      "contcor1": "50",
+      "est": 0.008376391231275869,
+      "est.std": 0.012123254948691542,
+      "lbl": "Total indirect",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.6234896268176389,
+      "se": 0.017062964129761257,
+      "z": 0.490910674580025
+    },
+    {
+      "ci.lower": -0.06807130645999696,
+      "ci.upper": 0.024210451687372268,
+      "contcor1": "84",
+      "est": -0.021930427386312342,
+      "est.std": -0.03174017963073763,
+      "lbl": "Total indirect",
+      "lhs_1": "contGamma",
+      "lhs_2": "contNormal",
+      "op": "→",
+      "pvalue": 0.3515656379255976,
+      "se": 0.023541697417727055,
+      "z": -0.9315567606352202
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_totalEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "lbl",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "contcor1",
+        "title": "contcor1",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Total effects"
+}

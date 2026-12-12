@@ -1,0 +1,131 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -1.5911638380652224,
+      "ci.upper": 1.5770652780433956,
+      "debMiss30": "16",
+      "est": -0.00704928001091353,
+      "lbl": "Total",
+      "lhs_1": "debMiss1",
+      "lhs_2": "debMiss80",
+      "op": "→",
+      "pvalue": 0.9930410963550078,
+      "se": 0.8082365648295596,
+      "z": -0.008721802894923565
+    },
+    {
+      "ci.lower": -0.6207151772354493,
+      "ci.upper": 0.2595504300999958,
+      "debMiss30": "50",
+      "est": -0.18058237356772674,
+      "lbl": "Total",
+      "lhs_1": "debMiss1",
+      "lhs_2": "debMiss80",
+      "op": "→",
+      "pvalue": 0.421307524580145,
+      "se": 0.22456167926524878,
+      "z": -0.8041548948092148
+    },
+    {
+      "ci.lower": -1.5097801631868402,
+      "ci.upper": 0.8267749460901594,
+      "debMiss30": "84",
+      "est": -0.34150260854834036,
+      "lbl": "Total",
+      "lhs_1": "debMiss1",
+      "lhs_2": "debMiss80",
+      "op": "→",
+      "pvalue": 0.5666969861699231,
+      "se": 0.5960709297995904,
+      "z": -0.572922770555443
+    },
+    {
+      "ci.lower": -0.029087976836808638,
+      "ci.upper": 0.032144217035284715,
+      "debMiss30": "",
+      "est": 0.001528120099238037,
+      "lbl": "Total indirect",
+      "lhs_1": "debMiss1",
+      "lhs_2": "debMiss80",
+      "op": "→",
+      "pvalue": 0.9220702004732404,
+      "se": 0.015620744655280685,
+      "z": 0.09782632857528
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_totalEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "lbl",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "debMiss30",
+        "title": "debMiss30",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Total effects"
+}

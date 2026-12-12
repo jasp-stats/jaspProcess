@@ -44,57 +44,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(960.194063205136, 983.640594879029, 0, "Model 1", 100, -471.097031602568,
-			 4))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.63922475925008, 2.89641756877381, 2.26782116401194, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.320718344683959,
-			 7.07106781262135, 0.779896467881489, 1.37803301156572, 1.0789647397236,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.152588656833048, 7.07106781144378, 0.732634590394826, 1.29452394334508,
-			 1.01357926686995, "contcor1", "<unicode>", 1.53743684450092e-12,
-			 "contcor1", 0.143341754588952, 7.07106781116568))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0420059521846678, 0.367482204550679, 0.162738126183005, 0.155576915751074,
-			 "contcor1", "contNormal", "", "<unicode>", "", 0.119268458405651,
-			 0.104463184008823, 1.55785148353568, -0.0271150029410093, 0.0385272160355927,
-			 0.0057061065472917, 0.00545501216215526, "contcor1", "contGamma",
-			 "contNormal", "<unicode>", "<unicode>", 0.733292476300373, 0.0167457717321286,
-			 0.340749094073933))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.159257084876254, 0.111124625427022, -0.0240662297246162, -0.0348439947064296,
-			 "contGamma", "<unicode>", 0.727159641793788, "contNormal", 0.0689761935515173,
-			 -0.348906318042057, -0.0420059521846678, 0.367482204550679,
-			 0.162738126183005, 0.155576915751074, "contcor1", "<unicode>",
-			 0.119268458405651, "contNormal", 0.104463184008823, 1.55785148353568,
-			 -0.530272916908364, 0.0560726277409089, -0.237100144583728,
-			 -0.156555303377677, "contcor1", "<unicode>", 0.112943938947211,
-			 "contGamma", 0.149580693643937, -1.58509857661258))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0338982352421106, 0.370786700702705, 0.168444232730297, 0.161031927913229,
-			 "Total", "contcor1", "contNormal", "<unicode>", 0.102761008341965,
-			 0.103237850066868, 1.63161314015348, -0.0271150029410093, 0.0385272160355927,
-			 0.0057061065472917, 0.00545501216215526, "Total indirect", "contcor1",
-			 "contNormal", "<unicode>", 0.733292476300373, 0.0167457717321286,
-			 0.340749094073933))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-model-1-total-effects")
 
 
 
@@ -110,10 +86,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0245095630156765, "contNormal", 0.0271156286168639
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-continuous-works-r-squared")
 
 })
 test_that("Test that model number one_confounder - factor works", {
@@ -159,61 +134,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(824.37336567829, 847.819897352183, 0, "Model 1", 100, -403.186682839145,
-			 4))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.67091881606353, 2.95241917713298, 2.31166899659826, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.326919364635719,
-			 7.07106781262135, 0.797583248451353, 1.40928455391441, 1.10343390118288,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.156049118832815, 7.07106781144378, 0.180704818055353, 0.319295223563333,
-			 0.250000020809343, "facExperimexperimental", "<unicode>", 1.53743684450092e-12,
-			 "facExperimexperimental", 0.0353553449454082, 7.07106722322652
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.329844405685423, 0.496024877188491, 0.0830902357515342,
-			 0.0788999955022789, "experimental", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.693299245993697, 0.210684810891492, 0.394381708866178,
-			 1, -0.0500653809891656, 0.0303840547661065, -0.00984066311152955,
-			 -0.0093443985110463, "experimental", "facExperim", "contGamma",
-			 "contNormal", "<unicode>", "<unicode>", 0.631590163559076, 0.0205231923621676,
-			 -0.479489883341433))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.178349084221028, 0.092475711277026, -0.0429366864720011, -0.0621653534241846,
-			 "contGamma", "<unicode>", 0.534292291302118, "contNormal", 0.0690892275659873,
-			 -0.621467166223448, 1, -0.329844405685423, 0.496024877188491,
-			 0.0830902357515342, 0.0788999955022789, "facExperimexperimental",
-			 "<unicode>", 0.693299245993697, "contNormal", 0.210684810891492,
-			 0.394381708866178, 1, -0.366802567861926, 0.825182751341926,
-			 0.22919009174, 0.150315215732546, "facExperimexperimental",
-			 "<unicode>", 0.451024688010575, "contGamma", 0.304083475157217,
-			 0.753707815334274))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.339311551617819, 0.485810696897829, 0.0732495726400047,
-			 0.0695555969912326, "experimental", "Total", "facExperim", "contNormal",
-			 "<unicode>", 0.72784882467393, 0.210494237400306, 0.347988493864099,
-			 1, -0.0500653809891656, 0.0303840547661065, -0.00984066311152955,
-			 -0.0093443985110463, "experimental", "Total indirect", "facExperim",
-			 "contNormal", "<unicode>", 0.631590163559076, 0.0205231923621676,
-			 -0.479489883341433))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-model-1-total-effects")
 
 
 
@@ -229,10 +176,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.00564866649036067, "contNormal", 0.00505219708753024
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-confounder-factor-works-r-squared")
 
 })
 test_that("Test that model number one_direct - continuous works", {
@@ -278,44 +224,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(671.93697925528, 684.96283018522, 0, "Model 1", 100, -330.96848962764
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.6804108956973, 2.96919114523389, 2.32480102046559, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.328776513166141,
-			 7.07106781466107, 0.798823784968435, 1.41147651187677, 1.1051501484226,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.156291832845109, 7.07106781144378))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "contGamma", "contNormal", "<unicode>", 0.553151714322428, 0.0689473770915617,
-			 -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "contGamma", "<unicode>", 0.553151714322428, "contNormal", 0.0689473770915617,
-			 -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "Total", "contGamma", "contNormal", "<unicode>", 0.553151714322428,
-			 0.0689473770915617, -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-model-1-total-effects")
 
 
 
@@ -331,9 +266,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.00350468569333684))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-continuous-works-r-squared")
 
 })
 test_that("Test that model number one_direct - factor works", {
@@ -379,44 +314,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(671.93697925528, 684.96283018522, 0, "Model 1", 100, -330.96848962764
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-one-direct-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.6804108956973, 2.96919114523389, 2.32480102046559, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.328776513166141,
-			 7.07106781466107, 0.798823784968435, 1.41147651187677, 1.1051501484226,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.156291832845109, 7.07106781144378))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "contGamma", "contNormal", "<unicode>", 0.553151714322428, 0.0689473770915617,
-			 -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "contGamma", "<unicode>", 0.553151714322428, "contNormal", 0.0689473770915617,
-			 -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.17602320338866, 0.0942455484672661, -0.0408888274606969, -0.0592003859221955,
-			 "Total", "contGamma", "contNormal", "<unicode>", 0.553151714322428,
-			 0.0689473770915617, -0.593043987828525))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-factor-works-model-1-total-effects")
 
 
 
@@ -432,9 +356,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.00350468569333684))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-one-direct-factor-works-r-squared")
 
 })
 test_that("Test that model number two_confounder - continuous works", {
@@ -482,79 +406,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1196.12854848421, 1232.60093108804, 0, "Model 1", 100, -584.064274242105
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.6357744579421, 2.89032108123016, 2.26304776958613, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.320043284770477,
-			 7.07106781262135, 0.772432177868598, 1.36484403268291, 1.06863810527576,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.151128250183979, 7.07106781144378, 0.424979180919742, 0.896763104121611,
-			 0.660871142520677, "contcor2", "<unicode>", 3.99655943894572e-08,
-			 "contcor1", 0.12035525318915, 5.49100371615729, 0.73263459296323,
-			 1.29452395230352, 1.01357927263338, "contcor1", "<unicode>",
-			 1.53743684450092e-12, "contcor1", 0.143341756219095, 7.0710677709581,
-			 0.72154182311458, 1.27492365300026, 0.998232738057422, "contcor2",
-			 "<unicode>", 1.53743684450092e-12, "contcor2", 0.141171428212633,
-			 7.07106778401278))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0183967830097786, 0.521461905536215, 0.251532561263218, 0.240463996483353,
-			 "contcor1", "contNormal", "", "<unicode>", "", 0.0677923702442045,
-			 0.137721583866931, 1.82638446495252, -0.404335782857858, 0.134221360431366,
-			 -0.135057211213246, -0.128132904111952, "contcor2", "contNormal",
-			 "", "<unicode>", "", 0.325595679376252, 0.137389550914531, -0.983023893114434,
-			 -0.0345845435305706, 0.0470351074592164, 0.00622528196432287,
-			 0.00595134153947693, "contcor1", "contGamma", "contNormal",
-			 "<unicode>", "<unicode>", 0.76495517822222, 0.0208217221422415,
-			 0.298980167048406, -0.0167552189671271, 0.01290874711452, -0.00192323592630353,
-			 -0.00182463270428867, "contcor2", "contGamma", "contNormal",
-			 "<unicode>", "<unicode>", 0.799383600873695, 0.00756747734030643,
-			 -0.25414492040298))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.155651256854101, 0.113717085710392, -0.0209670855718545, -0.0303569369628861,
-			 "contGamma", "<unicode>", 0.760275334675585, "contNormal", 0.0687176766229474,
-			 -0.305119244454386, -0.0183967830097786, 0.521461905536215,
-			 0.251532561263218, 0.240463996483353, "contcor1", "<unicode>",
-			 0.0677923702442045, "contNormal", 0.137721583866931, 1.82638446495252,
-			 -0.404335782857858, 0.134221360431366, -0.135057211213246, -0.128132904111952,
-			 "contcor2", "<unicode>", 0.325595679376252, "contNormal", 0.137389550914531,
-			 -0.983023893114434, -0.685382138355852, 0.091567424051499, -0.296907357152177,
-			 -0.19604552154761, "contcor1", "<unicode>", 0.134138263526363,
-			 "contGamma", 0.198205061045976, -1.49798070536305, -0.299723108409177,
-			 0.483175970249471, 0.0917264309201472, 0.0601059555685555, "contcor2",
-			 "<unicode>", 0.646041258395983, "contGamma", 0.199722822672778,
-			 0.459268648883609))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.00931723439436499, 0.524832920849448, 0.257757843227541, 0.24641533802283,
-			 "Total", "contcor1", "contNormal", "<unicode>", 0.0585458572734283,
-			 0.136265298611893, 1.89158829029304, -0.406100660755486, 0.132139766476387,
-			 -0.136980447139549, -0.129957536816241, "Total", "contcor2",
-			 "contNormal", "<unicode>", 0.318469002764592, 0.137308754517288,
-			 -0.99760898437326, -0.0345845435305706, 0.0470351074592164,
-			 0.00622528196432287, 0.00595134153947693, "Total indirect",
-			 "contcor1", "contNormal", "<unicode>", 0.76495517822222, 0.0208217221422415,
-			 0.298980167048406, -0.0167552189671271, 0.01290874711452, -0.00192323592630353,
-			 -0.00182463270428867, "Total indirect", "contcor2", "contNormal",
-			 "<unicode>", 0.799383600873695, 0.00756747734030643, -0.25414492040298
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-model-1-total-effects")
 
 
 
@@ -570,10 +448,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0265628117028633, "contNormal", 0.0364269814041707
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-continuous-works-r-squared")
 
 })
 test_that("Test that model number two_confounder - factor works", {
@@ -621,82 +498,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(969.933634417418, 1006.40601702125, 0, "Model 1", 100, -470.966817208709
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.6436585661041, 2.90425185507047, 2.27395521058729, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.321585829869775,
-			 7.07106781262135, 0.755960143301373, 1.33573887791417, 1.04584951060777,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.147905456219098, 7.07106781144378, -0.0096223246903854, 0.0896223218018682,
-			 0.0399999985557414, "facGenderm", "<unicode>", 0.114128624284707,
-			 "facExperimexperimental", 0.025317977084039, 1.57990499884599,
-			 0.180704807082293, 0.319295185286688, 0.24999999618449, "facExperimexperimental",
-			 "<unicode>", 1.53743684450092e-12, "facExperimexperimental",
-			 0.0353553379800797, 7.0710679197961, 0.180704807446503, 0.319295186560267,
-			 0.249999997003385, "facGenderm", "<unicode>", 1.53743684450092e-12,
-			 "facGenderm", 0.0353553382120661, 7.07106789656067))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.397396510564326, 0.41602550207446, 0.00931449575506697,
-			 0.00884476577560088, "experimental", "", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.964197301929217, 0.207509428503522, 0.0448870965634647,
-			 1, 0.0807497114853277, 0.89967807767553, 0.490213894580429,
-			 0.465492410058844, "", "m", "facGender", "contNormal", "", "<unicode>",
-			 "", 0.0189514272219928, 0.208914136343781, 2.34648503523836,
-			 1, -0.0543727188257064, 0.0333398341687765, -0.0105164423284649,
-			 -0.00998609818865263, "experimental", "", "facExperim", "contGamma",
-			 "contNormal", "<unicode>", "<unicode>", 0.638364820451098, 0.022376062439501,
-			 -0.469986279172156, 1, -0.0894709001782818, 0.0396871047418999,
-			 -0.024891897718191, -0.0236365994270647, "", "m", "facGender",
-			 "contGamma", "contNormal", "<unicode>", "<unicode>", 0.449969589143511,
-			 0.0329490760899087, -0.755465726877076))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.196182963686263, 0.0696578957542365, -0.0632625339660134, -0.0915938817265045,
-			 "contGamma", "<unicode>", 0.350907268541034, "contNormal", 0.0678177919434792,
-			 -0.932830930543089, 1, -0.397396510564326, 0.41602550207446,
-			 0.00931449575506697, 0.00884476577560088, "facExperimexperimental",
-			 "<unicode>", 0.964197301929217, "contNormal", 0.207509428503522,
-			 0.0448870965634647, 1, 0.0807497114853277, 0.89967807767553,
-			 0.490213894580429, 0.465492410058844, "facGenderm", "<unicode>",
-			 0.0189514272219928, "contNormal", 0.208914136343781, 2.34648503523836,
-			 1, -0.432590739610384, 0.765060581369004, 0.16623492087931,
-			 0.109025821380414, "facExperimexperimental", "<unicode>", 0.586380226079385,
-			 "contGamma", 0.305528910333636, 0.544089005187047, 1, -0.20535584262159,
-			 0.992295478380211, 0.39346981787931, 0.258058715074907, "facGenderm",
-			 "<unicode>", 0.197804552747082, "contGamma", 0.305528910339354,
-			 1.28783170614617))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.409075392270018, 0.406671499123222, -0.00120194657339795,
-			 -0.00114133241305176, "experimental", "", "Total", "facExperim",
-			 "contNormal", "<unicode>", 0.995391649853377, 0.208102520716643,
-			 -0.00577574250066171, 1, 0.0574485511572496, 0.873195442567226,
-			 0.465321996862238, 0.441855810631779, "", "m", "Total", "facGender",
-			 "contNormal", "<unicode>", 0.0253502727272088, 0.208102520720912,
-			 2.23602287588955, 1, -0.0543727188257064, 0.0333398341687765,
-			 -0.0105164423284649, -0.00998609818865263, "experimental", "",
-			 "Total indirect", "facExperim", "contNormal", "<unicode>", 0.638364820451098,
-			 0.022376062439501, -0.469986279172156, 1, -0.0894709001782818,
-			 0.0396871047418999, -0.024891897718191, -0.0236365994270647,
-			 "", "m", "Total indirect", "facGender", "contNormal", "<unicode>",
-			 0.449969589143511, 0.0329490760899087, -0.755465726877076))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-model-1-total-effects")
 
 
 
@@ -712,10 +540,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0218710372823001, "contNormal", 0.0569750735077735
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-two-confounder-factor-works-r-squared")
 
 })
 test_that("Test that model number confounder_X_Y - continuous works", {
@@ -763,69 +590,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(750.763478122523, 784.630690540369, 1, "Model 1", 100, -362.381739061262
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.67248035662971, 2.95517833112022, 2.31382934387497, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.327224883877526,
-			 7.07106781262083, 0.797840916249277, 1.40973983836071, 1.10379037730499,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.156099532169473, 7.0710678114438, 0.004680478640569, 0.00827013975218778,
-			 0.00647530919637839, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.000915746702473506, 7.07107017572442, 0.721541767215298,
-			 1.27492345802691, 0.998232612621104, "contcor2", "<unicode>",
-			 1.53743684450092e-12, "contcor2", 0.141171392733901, 7.07106867255114
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.176275917663402, 0.237313209387079, 0.0305186458618383, 0.0289531785449493,
-			 "contcor2", "contNormal", "", "", "<unicode>", "", "", 0.772389630562813,
-			 0.105509369129438, 0.28925057664214, -0.0146865201087827, 0.0235011252675674,
-			 0.00440730257939236, 0.00418122806170524, "contcor2", "contGamma",
-			 "contNormal", "", "<unicode>", "<unicode>", "", 0.650976737425928,
-			 0.0097419252796402, 0.452405705533715, -0.0028465040446703,
-			 0.00231728202023734, -0.000264611012216477, -0.000251037674356432,
-			 "contcor2", "contGamma", "debCollin1", "contNormal", "<unicode>",
-			 "<unicode>", "<unicode>", 0.840799256835057, 0.00131731656949794,
-			 -0.200871239566452))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.179344122984105, 0.0952661457411998, -0.0420389886214528, -0.060863968276289,
-			 "contGamma", "<unicode>", 0.548448850585857, "contNormal", 0.0700549272566731,
-			 -0.600086107682716, -2.83802376963987, 2.28501281088095, -0.276505479379458,
-			 -0.0214412376281025, "debCollin1", "<unicode>", 0.832442407450911,
-			 "contNormal", 1.30692110184949, -0.211570139152364, -0.176275917663402,
-			 0.237313209387079, 0.0305186458618383, 0.0289531785449493, "contcor2",
-			 "<unicode>", 0.772389630562813, "contNormal", 0.105509369129438,
-			 0.28925057664214, -0.0194720938567962, 0.00121576041170601,
-			 -0.00912816672254511, -0.1704297712127, "contGamma", "<unicode>",
-			 0.0837013918555543, "debCollin1", 0.00527761082134299, -1.7296020929831,
-			 -0.403237788228113, 0.193560880009475, -0.104838454109319, -0.0686979206272709,
-			 "contcor2", "<unicode>", 0.491071197051883, "contGamma", 0.152247355804765,
-			 -0.688606074996528))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.171980601961881, 0.24130327681991, 0.0346613374290142, 0.0328833689322982,
-			 "Total", "contcor2", "contNormal", "<unicode>", 0.742339407439817,
-			 0.105431498242244, 0.328756946518724, -0.0143110560124619, 0.0225964391468136,
-			 0.00414269156717588, 0.0039301903873488, "Total indirect", "contcor2",
-			 "contNormal", "<unicode>", 0.659941921637973, 0.00941535034582194,
-			 0.439993352877644))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-model-1-total-effects")
 
 
 
@@ -841,10 +632,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.00471940429851081, "contNormal", 0.00478519756506657,
-			 "debCollin1", 0.0290463069156132))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-continuous-works-r-squared")
 
 })
 test_that("Test that model number confounder_X_Y - factor works", {
@@ -892,69 +682,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(605.461069409393, 639.328281827238, 1, "Model 1", 100, -289.730534704696
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.64852433532873, 2.91284939447955, 2.28068686490414, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.322537829552905,
-			 7.07106781262086, 0.755846181346444, 1.33553751357618, 1.04569184746131,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.147883159283095, 7.07106781144379, 0.0046804794821323, 0.00827014268751115,
-			 0.00647531108482172, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.000915747236605789, 7.0710681135358, 0.180704808304197,
-			 0.319295189548617, 0.249999998926407, "facGenderm", "<unicode>",
-			 1.53743684450092e-12, "facGenderm", 0.0353553387556104, 7.07106784224307
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0859003151279228, 0.89569980224869, 0.490800058688307, 0.466091240853119,
-			 "m", "facGender", "contNormal", "", "", "<unicode>", "", "",
-			 0.017512166894867, 0.206585297869849, 2.37577438350678, 1, -0.095362709200333,
-			 0.041109552872253, -0.02712657816404, -0.0257609188360062, "m",
-			 "facGender", "contGamma", "contNormal", "", "<unicode>", "<unicode>",
-			 "", 0.435883291214165, 0.0348149923031907, -0.779163698437868,
-			 1, -0.00898688176719057, 0.0102616027220609, 0.000637360477435162,
-			 0.000605273227946272, "m", "facGender", "contGamma", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", "<unicode>", 0.896726558834187,
-			 0.00491041790591079, 0.129797603716774))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.199131680447422, 0.0699782263733881, -0.0645767270370172, -0.093505091387697,
-			 "contGamma", "<unicode>", 0.346888279483693, "contNormal", 0.0686517479258587,
-			 -0.94064213931971, -2.65809965643224, 2.32566023378008, -0.166219711326077,
-			 -0.0128908014359423, "debCollin1", "<unicode>", 0.895982174641953,
-			 "contNormal", 1.27139068103383, -0.130738500608574, 1, 0.0859003151279228,
-			 0.89569980224869, 0.490800058688307, 0.466091240853119, "facGenderm",
-			 "<unicode>", 0.017512166894867, "contNormal", 0.206585297869849,
-			 2.37577438350678, -0.0194720965822817, 0.00121576070290193,
-			 -0.00912816793968989, -0.170429769188409, "contGamma", "<unicode>",
-			 0.0837013957146231, "debCollin1", 0.00527761159091872, -1.72960207139853,
-			 1, -0.17191788766554, 1.01205269810554, 0.42006740522, 0.275502846462066,
-			 "facGenderm", "<unicode>", 0.164294363425838, "contGamma", 0.302038862731685,
-			 1.39077270196572))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0615403733713212, 0.867081308632082, 0.464310841001702, 0.440935595245059,
-			 "m", "Total", "facGender", "contNormal", "<unicode>", 0.0238565191463089,
-			 0.205498912636856, 2.2594321062039, 1, -0.0935866371072593,
-			 0.0406082017340496, -0.0264892176866049, -0.0251556456080599,
-			 "m", "Total indirect", "facGender", "contNormal", "<unicode>",
-			 0.439067323869224, 0.0342340063133355, -0.773769141833868))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-model-1-total-effects")
 
 
 
@@ -970,10 +724,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0189754545206875, "contNormal", 0.0569463658891497,
-			 "debCollin1", 0.0290463062256142))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-y-factor-works-r-squared")
 
 })
 test_that("Test that model number confounder_X_M - continuous works", {
@@ -1021,70 +774,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(750.646141055907, 784.513353473752, 1, "Model 1", 100, -362.323070527954
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.67248035662975, 2.95517833112019, 2.31382934387497, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.32722488387751,
-			 7.07106781262119, 0.798508437001216, 1.41091930982898, 1.1047138734151,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.156230134241849, 7.07106781144391, 0.00467108278615746, 0.00825353946981494,
-			 0.0064623111279862, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.000913908804425857, 7.07106780970997, 0.721541821322808,
-			 1.27492364675069, 0.99823273403675, "contcor2", "<unicode>",
-			 1.53743684450092e-12, "contcor2", 0.141171427075418, 7.0710678124934
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.014784727631288, 0.023854973231815, 0.0045351228002635, 0.00430260960175632,
-			 "contcor2", "contGamma", "contNormal", "", "<unicode>", "<unicode>",
-			 "", 0.645458778029915, 0.00985724767594915, 0.460080029370553,
-			 -0.0110675945025459, 0.00918971912597037, -0.000938937688287781,
-			 -0.000890798880427927, "contcor2", "debCollin1", "contNormal",
-			 "", "<unicode>", "<unicode>", "", 0.855825363613824, 0.00516777700720611,
-			 -0.181690828953822, -0.00276416621196459, 0.00227622599112229,
-			 -0.000243970110421152, -0.000231461899902382, "contcor2", "contGamma",
-			 "debCollin1", "contNormal", "<unicode>", "<unicode>", "<unicode>",
-			 0.849515790918967, 0.00128583796509652, -0.189736278631997
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.180371895864444, 0.0938554961560973, -0.0432581998541733, -0.062630852608641,
-			 "contGamma", "<unicode>", 0.536343400508437, "contNormal", 0.0699572528331164,
-			 -0.618351894940274, -2.81958314195658, 2.3004487096847, -0.259567216135941,
-			 -0.0201283368241698, "debCollin1", "<unicode>", 0.842476879750997,
-			 "contNormal", 1.30615457529512, -0.198726261841783, -0.0193233386560389,
-			 0.00139268298792408, -0.00896532783405742, -0.167389419867663,
-			 "contGamma", "<unicode>", 0.0898030263145528, "debCollin1",
-			 0.00528479650834616, -1.69643766224464, -0.0121898218312524,
-			 0.0194244618775982, 0.00361732002317288, 0.0442559605500176,
-			 "contcor2", "<unicode>", 0.653778060358812, "debCollin1", 0.00806501648964472,
-			 0.448519854586463, -0.403237788228518, 0.19356088000988, -0.104838454109319,
-			 -0.0686979247854388, "contcor2", "<unicode>", 0.491071197052471,
-			 "contGamma", 0.152247355804972, -0.688606074995593))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.017896607911313, 0.0246010379144221, 0.00335221500155457, 0.00318034882142601,
-			 "Total", "contcor2", "contNormal", "<unicode>", 0.757166364529356,
-			 0.0108414353939539, 0.309203982659347, -0.017896607911313, 0.0246010379144221,
-			 0.00335221500155457, 0.00318034882142601, "Total indirect",
-			 "contcor2", "contNormal", "<unicode>", 0.757166364529356, 0.0108414353939539,
-			 0.309203982659347))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-model-1-total-effects")
 
 
 
@@ -1100,10 +816,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0047194048698258, "contNormal", 0.0038980675384721,
-			 "debCollin1", 0.0309956335733833))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-continuous-works-r-squared")
 
 })
 test_that("Test that model number confounder_X_M - factor works", {
@@ -1151,72 +866,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(610.856280580559, 644.723492998404, 1, "Model 1", 100, -292.428140290279
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1.64852433533007, 2.91284939447821, 2.28068686490414, "contGamma",
-			 "<unicode>", 1.53743684450092e-12, "contGamma", 0.32253782955222,
-			 7.07106781263587, 0.798508437001312, 1.41091930982888, 1.1047138734151,
-			 "contNormal", "<unicode>", 1.53743684450092e-12, "contNormal",
-			 0.1562301342418, 7.07106781144613, 0.00467600901609724, 0.00826224317561128,
-			 0.00646912609585426, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.00091487246393347, 7.07106875644768, 0.180704803474458,
-			 0.319295172702757, 0.249999988088607, "facGenderm", "<unicode>",
-			 1.53743684450092e-12, "facGenderm", 0.0353553356902174, 7.07106814878244
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.0812046415360304, 0.044861922001713, -0.0181713597671587,
-			 -0.0172549781611343, "m", "facGender", "contGamma", "contNormal",
-			 "", "<unicode>", "<unicode>", "", 0.572058587157897, 0.0321604285926018,
-			 -0.565022313519131, 1, -0.0139781556523008, 0.0165850219594517,
-			 0.00130343315357548, 0.00123770102444898, "m", "facGender",
-			 "debCollin1", "contNormal", "", "<unicode>", "<unicode>", "",
-			 0.86723325940213, 0.00779687225194723, 0.167173850161512, 1,
-			 -0.00876570102470472, 0.0107068218810443, 0.000970560428169768,
-			 0.000921615069357524, "m", "facGender", "contGamma", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", "<unicode>", 0.845096057785477,
-			 0.00496757161339335, 0.195379252420435))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.180371895864606, 0.0938554961566029, -0.0432581998540017, -0.0626308525506035,
-			 "contGamma", "<unicode>", 0.536343400511047, "contNormal", 0.0699572528332867,
-			 -0.618351894936315, -2.81958314190888, 2.30044870963707, -0.259567216135903,
-			 -0.0201283340729279, "debCollin1", "<unicode>", 0.842476879748125,
-			 "contNormal", 1.3061545752708, -0.198726261845454, -0.0193398058795066,
-			 0.00153719282397907, -0.00890130652776376, -0.166194116446031,
-			 "contGamma", "<unicode>", 0.0946553208352301, "debCollin1",
-			 0.00532586283935847, -1.67133604380168, 1, -0.0368533455520637,
-			 0.0268102193593242, -0.00502156309636974, -0.0614904850031108,
-			 "facGenderm", "<unicode>", 0.757176665843934, "debCollin1",
-			 0.0162410037667932, -0.309190439733594, 1, -0.171917887668096,
-			 1.0120526981081, 0.42006740522, 0.275502846575382, "facGenderm",
-			 "<unicode>", 0.164294363427659, "contGamma", 0.302038862732989,
-			 1.39077270195972))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.0794164424573981, 0.0476217100865712, -0.0158973661854134,
-			 -0.0150956620673278, "m", "Total", "facGender", "contNormal",
-			 "<unicode>", 0.623756092127383, 0.0324082874853901, -0.490533978155436,
-			 1, -0.0794164424573981, 0.0476217100865712, -0.0158973661854134,
-			 -0.0150956620673278, "m", "Total indirect", "facGender", "contNormal",
-			 "<unicode>", 0.623756092127383, 0.0324082874853901, -0.490533978155436
-			))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-model-1-total-effects")
 
 
 
@@ -1232,10 +908,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0189754537136883, "contNormal", 0.00389806847640062,
-			 "debCollin1", 0.0299734851133651))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-x-m-factor-works-r-squared")
 
 })
 test_that("Test that model number confounder_M_Y - continuous works", {
@@ -1283,79 +958,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(752.56251014022, 789.034892744054, 0, "Model 1", 100, -362.28125507011
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.403934279165462, 0.194627916389695, -0.104653181387884, "contcor2",
-			 "<unicode>", 0.493114305545926, "contGamma", 0.152697243489304,
-			 -0.685363920110415, 1.6804109041576, 2.96919117474293, 2.32480103945026,
-			 "contGamma", "<unicode>", 1.53743684450092e-12, "contGamma",
-			 0.328776518535817, 7.07106775691767, 0.797840916249277, 1.40973983836072,
-			 1.103790377305, "contNormal", "<unicode>", 1.53743684450092e-12,
-			 "contNormal", 0.156099532169474, 7.07106781144375, 0.00467108278727995,
-			 0.0082535394737301, 0.00646231113050502, "debCollin1", "<unicode>",
-			 1.53743684450092e-12, "debCollin1", 0.000913908805138288, 7.07106780695387,
-			 0.721541822447467, 1.27492365067341, 0.998232736560439, "contcor2",
-			 "<unicode>", 1.53743684450092e-12, "contcor2", 0.141171427789222,
-			 7.07106779461679))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.179344122797047, 0.0952661459312235, -0.0420389884329116, -0.0608656325871966,
-			 "contGamma", "contNormal", "", "<unicode>", "", 0.54844885238372,
-			 0.0700549272574295, -0.600086104984903, -0.176275917661335,
-			 0.237313209389221, 0.0305186458639426, 0.028953972069749, "contcor2",
-			 "contNormal", "", "<unicode>", "", 0.772389630547592, 0.105509369129457,
-			 0.289250576662031, -0.0206637931947885, 0.0256217176030195,
-			 0.00247896220411552, 0.00358913495157077, "contGamma", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", 0.833711582745605, 0.0118077452348365,
-			 0.209943740723827, -0.0112451679238735, 0.00924475029860799,
-			 -0.00100020881263275, -0.000948928669836602, "contcor2", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", 0.848251365626849, 0.00522711600419787,
-			 -0.191350031610066))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.179344122797047, 0.0952661459312235, -0.0420389884329116, -0.0608656325871966,
-			 "contGamma", "<unicode>", 0.54844885238372, "contNormal", 0.0700549272574295,
-			 -0.600086104984903, -2.83802376958708, 2.28501281091168, -0.276505479337703,
-			 -0.0214418272935178, "debCollin1", "<unicode>", 0.832442407475128,
-			 "contNormal", 1.30692110184387, -0.211570139121325, -0.176275917661335,
-			 0.237313209389221, 0.0305186458639426, 0.028953972069749, "contcor2",
-			 "<unicode>", 0.772389630547592, "contNormal", 0.105509369129457,
-			 0.289250576662031, -0.019323338419145, 0.00139268322885198,
-			 -0.00896532759514653, -0.167389416136927, "contGamma", "<unicode>",
-			 0.0898030349320584, "debCollin1", 0.00528479650937527, -1.69643761670709,
-			 -0.0121898218136923, 0.0194244619013208, 0.00361732004381427,
-			 0.0442559608771532, "contcor2", "<unicode>", 0.65377805857522,
-			 "debCollin1", 0.00806501649121682, 0.448519857058409))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.174961349319111, 0.0958412968615187, -0.0395600262287961, -0.0572764976356258,
-			 "Total", "contGamma", "contNormal", "<unicode>", 0.566888405422281,
-			 0.0690835771260815, -0.57264009587397, -0.177114666364838, 0.236151540467458,
-			 0.0295184370513098, 0.0280050433999124, "Total", "contcor2",
-			 "contNormal", "<unicode>", 0.779485656457447, 0.105426990009022,
-			 0.279989375100092, -0.0206637931947885, 0.0256217176030195,
-			 0.00247896220411552, 0.00358913495157077, "Total indirect",
-			 "contGamma", "contNormal", "<unicode>", 0.833711582745605, 0.0118077452348365,
-			 0.209943740723827, -0.0112451679238735, 0.00924475029860799,
-			 -0.00100020881263275, -0.000948928669836602, "Total indirect",
-			 "contcor2", "contNormal", "<unicode>", 0.848251365626849, 0.00522711600419787,
-			 -0.191350031610066))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-model-1-total-effects")
 
 
 
@@ -1371,10 +1000,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.00473076847581622, "debCollin1", 0.0309956323787196
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-continuous-works-r-squared")
 
 })
 test_that("Test that model number confounder_M_Y - factor works", {
@@ -1422,79 +1050,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(607.365516379343, 643.837898983176, 0, "Model 1", 100, -289.682758189671
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0458149261601921, 0.255848629885303, 0.105016851862555, "facGenderm",
-			 "<unicode>", 0.172370041742522, "contGamma", 0.076956402879078,
-			 1.36462786634621, 1.68041089584409, 2.96919114574589, 2.32480102079499,
-			 "contGamma", "<unicode>", 1.53743684450092e-12, "contGamma",
-			 0.32877651325931, 7.07106781365917, 0.755846181346443, 1.33553751357618,
-			 1.04569184746131, "contNormal", "<unicode>", 1.53743684450092e-12,
-			 "contNormal", 0.147883159283096, 7.07106781144378, 0.00467600940080281,
-			 0.00826224451744211, 0.00646912695912246, "debCollin1", "<unicode>",
-			 1.53743684450092e-12, "debCollin1", 0.000914872708102564, 7.07106781285383,
-			 0.180704808782256, 0.3192951912193, 0.250000000000778, "facGenderm",
-			 "<unicode>", 1.53743684450092e-12, "facGenderm", 0.0353553390598568,
-			 7.07106781178159))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.19913168017162, 0.0699782266445844, -0.0645767267635179, -0.0934966195856302,
-			 "", "contGamma", "contNormal", "", "<unicode>", "", 0.3468882815177,
-			 0.0686517479246836, -0.940642135351945, 1, 0.0859003151807574,
-			 0.895699802300167, 0.490800058740462, 0.466049013825033, "m",
-			 "facGender", "contNormal", "", "<unicode>", "", 0.017512166882697,
-			 0.206585297869503, 2.37577438376323, -0.0207692256665308, 0.0237283783202265,
-			 0.00147957632684783, 0.00214218638683537, "", "contGamma", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", 0.896297169245593, 0.0113516381774738,
-			 0.130340335352116, 1, -0.0127511137942489, 0.0144204791248491,
-			 0.000834682665300087, 0.000792589621969997, "m", "facGender",
-			 "debCollin1", "contNormal", "<unicode>", "<unicode>", 0.904153576874904,
-			 0.00693165617670122, 0.120416051232552))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.19913168017162, 0.0699782266445844, -0.0645767267635179, -0.0934966195856302,
-			 "contGamma", "<unicode>", 0.3468882815177, "contNormal", 0.0686517479246836,
-			 -0.940642135351945, -2.6580996563109, 2.32566023378102, -0.166219711264941,
-			 -0.012889633691387, "debCollin1", "<unicode>", 0.895982174677495,
-			 "contNormal", 1.27139068100312, -0.130738500563647, 1, 0.0859003151807574,
-			 0.895699802300167, 0.490800058740462, 0.466049013825033, "facGenderm",
-			 "<unicode>", 0.017512166882697, "contNormal", 0.206585297869503,
-			 2.37577438376323, -0.0193398289916252, 0.00153717110480582,
-			 -0.00890132894340971, -0.166194512437293, "contGamma", "<unicode>",
-			 0.0946545119878845, "debCollin1", 0.00532586319470822, -1.67134014111629,
-			 1, -0.0368533470582378, 0.0268102221009376, -0.00502156247865012,
-			 -0.0614904690813373, "facGenderm", "<unicode>", 0.757176710466698,
-			 "debCollin1", 0.0162410048504323, -0.30919038106909))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.195822608927747, 0.0696283080544071, -0.0630971504366701, -0.0913544331987949,
-			 "", "Total", "contGamma", "contNormal", "<unicode>", 0.351461080299298,
-			 0.0677183149986422, -0.931759014351365, 1, 0.0868938127785532,
-			 0.896375670032971, 0.491634741405762, 0.466841603447003, "m",
-			 "Total", "facGender", "contNormal", "<unicode>", 0.0172775001107066,
-			 0.206504268353783, 2.38074856914577, -0.0207692256665308, 0.0237283783202265,
-			 0.00147957632684783, 0.00214218638683537, "", "Total indirect",
-			 "contGamma", "contNormal", "<unicode>", 0.896297169245593, 0.0113516381774738,
-			 0.130340335352116, 1, -0.0127511137942489, 0.0144204791248491,
-			 0.000834682665300087, 0.000792589621969997, "m", "Total indirect",
-			 "facGender", "contNormal", "<unicode>", 0.904153576874904, 0.00693165617670122,
-			 0.120416051232552))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-model-1-total-effects")
 
 
 
@@ -1510,10 +1092,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.0571172362749812, "debCollin1", 0.0299736193555925
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-m-y-factor-works-r-squared")
 
 })
 test_that("Test that model number confounder_moderator - continuous works", {
@@ -1561,97 +1142,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1566.22297465271, 1618.32637837247, 0, "Model 1", 100, -763.111487326356,
-			 5))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-moderator-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.63677661572637, 0.244353492315104, -0.196211561705633, "contGamma:contcor1",
-			 "<unicode>", 0.382719617146324, "contGamma", 0.224782219212117,
-			 -0.872896274417847, -0.399784516426103, 0.0577143650542065,
-			 -0.171035075685948, "contcor1", "<unicode>", 0.142796133716097,
-			 "contGamma", 0.116711042929616, -1.4654575213512, 1.67248034253275,
-			 2.95517828195061, 2.31382931224168, "contGamma", "<unicode>",
-			 1.53743684450092e-12, "contGamma", 0.327224874930258, 7.07106790929275,
-			 0.770797942052738, 1.36195643029505, 1.0663771861739, "contNormal",
-			 "<unicode>", 1.53743684450092e-12, "contNormal", 0.150808507938232,
-			 7.07106781144378, 0.42497917862213, 0.896763085450182, 0.660871132036156,
-			 "contcor2", "<unicode>", 3.99655710747737e-08, "contcor1", 0.12035524901208,
-			 5.49100381961592, -0.253361710022425, 0.338176432307202, 0.0424073611423883,
-			 "contGamma:contcor1", "<unicode>", 0.778695381123019, "contcor1",
-			 0.150905360250394, 0.281019581226424, 0.732634584304539, 1.29452392248136,
-			 1.01357925339295, "contcor1", "<unicode>", 1.53743684450092e-12,
-			 "contcor1", 0.143341750820151, 7.07106790306109, -0.0195935307987344,
-			 0.577311814317426, 0.278859141759346, "contcor2", "<unicode>",
-			 0.0670570295781003, "contGamma:contcor1", 0.15227456979426,
-			 1.83129160789038, 1.62269996825505, 2.86721917664272, 2.24495957244889,
-			 "contGamma:contcor1", "<unicode>", 1.53743684450092e-12, "contGamma:contcor1",
-			 0.317485223760303, 7.07106789367874, 0.721541815314786, 1.27492362579503,
-			 0.998232720554909, "contcor2", "<unicode>", 1.53743684450092e-12,
-			 "contcor2", 0.141171423262175, 7.07106790799334))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-moderator-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.396528573925327, 0.156057761860895, "", -0.120235406032216,
-			 -0.114071003584804, "contcor2", "contNormal", "", "<unicode>",
-			 "", 0.393701468418957, 0.140968492315408, -0.852923969444156,
-			 -0.0205629490019745, 0.0186768208833481, 16, -0.000943064059313186,
-			 -0.000894713689092464, "contcor2", "contGamma", "contNormal",
-			 "<unicode>", "<unicode>", 0.924943060673788, 0.0100103293210592,
-			 -0.0942090943331126, -0.0132920498553611, 0.0180761725306477,
-			 50, 0.00239206133764331, 0.00226942168223118, "contcor2", "contGamma",
-			 "contNormal", "<unicode>", "<unicode>", 0.764998189408522, 0.00800224459057342,
-			 0.298923797013295, -0.0215259101762302, 0.0335833605887987,
-			 84, 0.00602872520628426, 0.0057196358153736, "contcor2", "contGamma",
-			 "contNormal", "<unicode>", "<unicode>", 0.668051435488613, 0.0140587457728111,
-			 0.428823829928237))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.159759911494695, 0.110922821030314, -0.0244185452321905, -0.0353540901508925,
-			 "contGamma", "<unicode>", 0.723623377693681, "contNormal", 0.069052986345698,
-			 -0.353620408391095, -0.0299980228550919, 0.514839519887169,
-			 0.242420748516038, 0.231753142420693, "contcor1", "<unicode>",
-			 0.0811350259914612, "contNormal", 0.138991723072431, 1.74413801884957,
-			 -0.172199171259846, 0.106681626850461, -0.0327587722046922,
-			 -0.0477503270698715, "contGamma:contcor1", "<unicode>", 0.645189742996223,
-			 "contNormal", 0.0711443680368831, -0.460454890648676, -0.396528573925327,
-			 0.156057761860895, -0.120235406032216, -0.114071003584804, "contcor2",
-			 "<unicode>", 0.393701468418957, "contNormal", 0.140968492315408,
-			 -0.852923969444156, -0.403237783441371, 0.193560880588568, -0.104838451426401,
-			 -0.0686979230413538, "contcor2", "<unicode>", 0.491071205088407,
-			 "contGamma", 0.152247354731365, -0.688606062229356))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.395739677048282, 0.153382736865224, 16, -0.121178470091529,
-			 -0.114965717273896, "Total", "contcor2", "contNormal", "<unicode>",
-			 0.387018812365088, 0.14008482253881, -0.865036396487256, -0.395397294784491,
-			 0.159710605395346, 50, -0.117843344694573, -0.111801581902573,
-			 "Total", "contcor2", "contNormal", "<unicode>", 0.40531982537256,
-			 0.14161176035847, -0.832157897029659, -0.396168920730011, 0.167755559078147,
-			 84, -0.114206680825932, -0.10835136776943, "Total", "contcor2",
-			 "contNormal", "<unicode>", 0.427271905259389, 0.143860929143679,
-			 -0.793868644570408, -0.0205629490019745, 0.0186768208833481,
-			 16, -0.000943064059313186, -0.000894713689092464, "Total indirect",
-			 "contcor2", "contNormal", "<unicode>", 0.924943060673788, 0.0100103293210592,
-			 -0.0942090943331126, -0.0132920498553611, 0.0180761725306477,
-			 50, 0.00239206133764331, 0.00226942168223118, "Total indirect",
-			 "contcor2", "contNormal", "<unicode>", 0.764998189408522, 0.00800224459057342,
-			 0.298923797013295, -0.0215259101762302, 0.0335833605887987,
-			 84, 0.00602872520628426, 0.0057196358153736, "Total indirect",
-			 "contcor2", "contNormal", "<unicode>", 0.668051435488613, 0.0140587457728111,
-			 0.428823829928237))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-continuous-works-model-1-total-effects")
 
 
 
@@ -1667,10 +1184,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.00471940463019582, "contNormal", 0.0384656132179468
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-moderator-continuous-works-r-squared")
 
 })
 test_that("Test that model number confounder_moderator - factor works", {
@@ -1718,91 +1234,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1204.64162296854, 1256.7450266883, 0, "Model 1", 100, -582.320811484271,
-			 5))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-confounder-moderator-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(0.627274027846072, 1.32814769192849, 0.977710859887281, "contGamma:facExperimexperimental",
-			 "<unicode>", 4.54486885903549e-08, "contGamma", 0.17879758750947,
-			 5.468255324393, -0.10581029933316, 0.186799957411388, 0.0404948290391141,
-			 "facExperimexperimental", "<unicode>", 0.587484113658183, "contGamma",
-			 0.0746468453126232, 0.542485471013818, 1.64852433860403, 2.91284940590342,
-			 2.28068687225373, "contGamma", "<unicode>", 1.53743684450092e-12,
-			 "contGamma", 0.32253783163166, 7.07106778983461, 0.728706145776807,
-			 1.28758260354611, 1.00814437466146, "contNormal", "<unicode>",
-			 1.53743684450092e-12, "contNormal", 0.14257314475614, 7.07106781144378,
-			 -0.00962232415901557, 0.0896223241711082, 0.0400000000060463,
-			 "facGenderm", "<unicode>", 0.114128617865521, "facExperimexperimental",
-			 0.025317977552892, 1.57990502687199, -0.0687837206856411, 0.126081242309251,
-			 0.028648760811805, "contGamma:facExperimexperimental", "<unicode>",
-			 0.564411033525636, "facExperimexperimental", 0.0497113632015594,
-			 0.576302055842763, 0.180704808439051, 0.319295190017036, 0.249999999228044,
-			 "facExperimexperimental", "<unicode>", 1.53743684450092e-12,
-			 "facExperimexperimental", 0.0353553388407053, 7.07106783375568,
-			 -0.0717450401219704, 0.123055822638848, 0.0256553912584387,
-			 "facGenderm", "<unicode>", 0.605675007803684, "contGamma:facExperimexperimental",
-			 0.0496950108005511, 0.5162568806234, 0.712125014905554, 1.25828468417248,
-			 0.985204849539019, "contGamma:facExperimexperimental", "<unicode>",
-			 1.53743684450092e-12, "contGamma:facExperimexperimental", 0.139329006444753,
-			 7.07106778895804, 0.180704808040152, 0.319295188630881, 0.249999998335516,
-			 "facGenderm", "<unicode>", 1.53743684450092e-12, "facGenderm",
-			 0.0353553385888497, 7.0710678588823))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-moderator-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.108832959968581, 0.914012149351937, 0.511422554660259, 0.485631517514317,
-			 "", "m", "facGender", "contNormal", "", "<unicode>", "", 0.0127813019124332,
-			 0.205406628829536, 2.48980550225903, 1, -0.198988493721296,
-			 0.0527669507072752, -0.0731107715070106, -0.0694237956266481,
-			 0, "m", "facGender", "contGamma", "contNormal", "<unicode>",
-			 "<unicode>", 0.254969144388356, 0.0642245078007521, -1.13836250382528,
-			 1, -0.0618215487828185, 0.132974666320372, 0.0355765587687768,
-			 0.0337824330690609, 1, "m", "facGender", "contGamma", "contNormal",
-			 "<unicode>", "<unicode>", 0.474043786846689, 0.0496938251518187,
-			 0.715915079189164))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.346197781237844, -0.00189289147618921, -0.174045336357017,
-			 -0.251989399974028, "contGamma", "<unicode>", 0.0475335885186532,
-			 "contNormal", 0.0878344940206779, -1.98151464635344, 1, -0.397726268417295,
-			 0.401048980587081, 0.00166135608489325, 0.00157757390495678,
-			 "facExperimexperimental", "<unicode>", 0.99349493764304, "contNormal",
-			 0.203772940550187, 0.00815297693799574, 1, -0.00348417438369047,
-			 0.520959850420884, 0.258737838018597, 0.374610397024033, "contGamma:facExperimexperimental",
-			 "<unicode>", 0.0531227537877437, "contNormal", 0.133789199429511,
-			 1.93392171507027, 1, 0.108832959968581, 0.914012149351937, 0.511422554660259,
-			 0.485631517514317, "facGenderm", "<unicode>", 0.0127813019124332,
-			 "contNormal", 0.205406628829536, 2.48980550225903, 1, -0.17191789735424,
-			 1.01205269254392, 0.42006739759484, 0.275502841126665, "facGenderm",
-			 "<unicode>", 0.164294372554289, "contGamma", 0.302038863784531,
-			 1.39077267187215))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, 0.0256784566768435, 0.850945109629653, 0.438311783153248, 0.416207721887669,
-			 0, "m", "Total", "facGender", "contNormal", "<unicode>", 0.0373485081631617,
-			 0.210531075943846, 2.08193389592593, 1, 0.136337845714669, 0.957660381143402,
-			 0.546999113429036, 0.519413950583378, 1, "m", "Total", "facGender",
-			 "contNormal", "<unicode>", 0.00903666479858312, 0.209524905025608,
-			 2.61066393688226, 1, -0.198988493721296, 0.0527669507072752,
-			 -0.0731107715070106, -0.0694237956266481, 0, "m", "Total indirect",
-			 "facGender", "contNormal", "<unicode>", 0.254969144388356, 0.0642245078007521,
-			 -1.13836250382528, 1, -0.0618215487828185, 0.132974666320372,
-			 0.0355765587687768, 0.0337824330690609, 1, "m", "Total indirect",
-			 "facGender", "contNormal", "<unicode>", 0.474043786846689, 0.0496938251518187,
-			 0.715915079189164))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-moderator-factor-works-model-1-total-effects")
 
 
 
@@ -1818,10 +1276,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contGamma", 0.0189754537408787, "contNormal", 0.0909731608597527
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-confounder-moderator-factor-works-r-squared")
 
 })
 test_that("Test that model number mediator_is_moderator - continuous works", {
@@ -1869,80 +1326,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(168.380208743122, 204.852591346956, 0, "Model 1", 100, -70.1901043715611
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-mediator-is-moderator-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0184428295532053, 0.0140671959859583, -0.00218781678362347,
-			 "contcor1:debCollin1", "<unicode>", 0.791935469481688, "contcor1",
-			 0.00829352625752273, -0.263798137931859, 0.732634591726433,
-			 1.29452394798965, 1.01357926985804, "contcor1", "<unicode>",
-			 1.53743684450092e-12, "contcor1", 0.143341755434111, 7.07106779031978,
-			 0.762161580987908, 1.34669646805998, 1.05442902452394, "contNormal",
-			 "<unicode>", 1.53743684450092e-12, "contNormal", 0.149118782713053,
-			 7.07106781144378, -0.00195555080791644, 0.000690341770729784,
-			 -0.000632604518593329, "contcor1:debCollin1", "<unicode>", 0.348649154772281,
-			 "debCollin1", 0.000674984999601189, -0.937212706900301, 0.00481693215894995,
-			 0.00851124707270876, 0.00666408961582935, "debCollin1", "<unicode>",
-			 1.53743684450092e-12, "debCollin1", 0.000942444591558595, 7.07106781185769,
-			 0.00490171549046988, 0.00866105443035969, 0.00678138496041478,
-			 "contcor1:debCollin1", "<unicode>", 1.53743684450092e-12, "contcor1:debCollin1",
-			 0.000959032658136323, 7.07106781284484))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-moderator-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.288727992940907, 0.291732486114246, 16, 0.00150224658666939,
-			 0.00143614097364905, "contcor1", "contNormal", "", "<unicode>",
-			 "", 0.991905700520868, 0.148079373813435, 0.0101448739819907,
-			 -0.00882848543639592, 0.395929561523528, 50, 0.193550538043566,
-			 0.185033442993176, "contcor1", "contNormal", "", "<unicode>",
-			 "", 0.0608665744095218, 0.103256501178747, 1.87446345589912,
-			 0.0456710843487463, 0.620808482871003, 84, 0.333239783609874,
-			 0.318575732864957, "contcor1", "contNormal", "", "<unicode>",
-			 "", 0.0231323602847013, 0.146721420153346, 2.27124153556848,
-			 -0.00544847514347793, 0.00547908084636812, "", 1.5302851445094e-05,
-			 1.46294570871277e-05, "contcor1", "debCollin1", "contNormal",
-			 "<unicode>", "<unicode>", 0.995620088967579, 0.00278769305865853,
-			 0.00548943198662547))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0273921980549064, 0.372684185259255, 0.172645993602174, 0.165048792620755,
-			 "contcor1", "<unicode>", 0.0907267260627953, "contNormal", 0.102062177282316,
-			 1.69157662710463, -2.46945355952382, 2.48332804631264, 0.00693724339441356,
-			 0.000537953805289269, "debCollin1", "<unicode>", 0.995619197037844,
-			 "contNormal", 1.26348791225333, 0.00549054987161811, -0.502040201335507,
-			 4.40943168570777, 1.95369574218613, 0.152525986173606, "contcor1:debCollin1",
-			 "<unicode>", 0.118930763973206, "contNormal", 1.2529495250383,
-			 1.55927729181781, -0.0136865077943561, 0.0180983038277538, 0.00220589801669883,
-			 0.0271946344524157, "contcor1", "<unicode>", 0.785585912683452,
-			 "debCollin1", 0.0081085193077078, 0.272046958635462))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.288289230213826, 0.291324329090055, 16, 0.00151754943811449,
-			 0.00145077043073617, "Total", "contcor1", "contNormal", "<unicode>",
-			 0.991811302359157, 0.147863318886418, 0.0102631906922108, -0.00881972294583566,
-			 0.395951404735858, 50, 0.193565840895011, 0.185048072450263,
-			 "Total", "contcor1", "contNormal", "<unicode>", 0.0608545089261927,
-			 0.103259838158884, 1.87455107761428, 0.0453679786378693, 0.62114219428477,
-			 84, 0.33325508646132, 0.318590362322044, "Total", "contcor1",
-			 "contNormal", "<unicode>", 0.0232784418101064, 0.146883876486643,
-			 2.26883368299191, -0.00544847514347793, 0.00547908084636812,
-			 "", 1.5302851445094e-05, 1.46294570871277e-05, "Total indirect",
-			 "contcor1", "contNormal", "<unicode>", 0.995620088967579, 0.00278769305865853,
-			 0.00548943198662547))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-continuous-works-model-1-total-effects")
 
 
 
@@ -1958,10 +1368,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.0492390707145125, "debCollin1", 0.00073954814300059
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-moderator-continuous-works-r-squared")
 
 })
 test_that("Test that model number mediator_is_moderator - factor works", {
@@ -2009,84 +1418,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-107.849818404746, -71.3774358009132, 0, "Model 1", 100, 67.9249092023732
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-mediator-is-moderator-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.00758080459604627, 0.00363548509922648, -0.00197265974840989,
-			 "facExperimexperimental:debCollin1", "<unicode>", 0.490561823492442,
-			 "facExperimexperimental", 0.00286135096964674, -0.689415513628317,
-			 0.180704809012174, 0.31929519202124, 0.250000000516707, "facExperimexperimental",
-			 "<unicode>", 1.53743684450092e-12, "facExperimexperimental",
-			 0.0353553392057837, 7.0710677971889, 0.800623470732841, 1.41465645497939,
-			 1.10763996285612, "contNormal", "<unicode>", 1.53743684450092e-12,
-			 "contNormal", 0.156643945779097, 7.07106781144378, 0.00213588775134652,
-			 0.0043517136280209, 0.00324380068968371, "facExperimexperimental:debCollin1",
-			 "<unicode>", 9.55319334750016e-09, "debCollin1", 0.000565272090240569,
-			 5.73847664812748, 0.00477549282399899, 0.00843802607595792,
-			 0.00660675944997846, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.000934336875791729, 7.07106785695479, 0.00235593261017279,
-			 0.00416279986027401, 0.0032593662352234, "facExperimexperimental:debCollin1",
-			 "<unicode>", 1.53743684450092e-12, "facExperimexperimental:debCollin1",
-			 0.000460943992939042, 7.07106781984777))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-moderator-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.527309947796762, 0.687448899982583, 16, 0.0800694760929102,
-			 0.0760315727446277, "experimental", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.796115436909967, 0.309893155527655, 0.258377684904257,
-			 1, -0.347131442420837, 0.48912556626868, 50, 0.0709970619239218,
-			 0.0674166803846675, "experimental", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.739287933641867, 0.213334789640475, 0.332796455953436,
-			 1, -0.52426695160269, 0.653063158602463, 84, 0.0643981034998865,
-			 0.0611505074066699, "experimental", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.830224311989945, 0.300344832734627, 0.214413888574491,
-			 1, -0.0556081007378739, 0.0566815458385265, "", 0.000536722550326287,
-			 0.000509655634332651, "experimental", "facExperim", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", 0.985051319283467, 0.0286458443782965,
-			 0.0187364890780785))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.342506177791371, 0.486475374510185, 0.0719845983594068,
-			 0.0683544153617944, "facExperimexperimental", "<unicode>", 0.733565201074938,
-			 "contNormal", 0.211478771763271, 0.340386875520471, -3.59103269068143,
-			 3.52301253058054, -0.0340100800504482, -0.0026373374679157,
-			 "debCollin1", "<unicode>", 0.98504853454813, "contNormal", 1.81484080252919,
-			 -0.0187399798390312, 1, -5.16866925629936, 4.98408300667599,
-			 -0.0922931248116825, -0.00715694040519209, "facExperimexperimental:debCollin1",
-			 "<unicode>", 0.971574258146553, "contNormal", 2.59003541469613,
-			 -0.0356339238791878, 1, -0.0476432272503267, 0.016080669942014,
-			 -0.0157812786541563, -0.193246272247228, "facExperimexperimental",
-			 "<unicode>", 0.331661043500685, "debCollin1", 0.0162563949376077,
-			 -0.970773576474066))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.497259307921241, 0.658471705207714, 16, 0.0806061986432365,
-			 0.0765412283789604, "experimental", "Total", "facExperim", "contNormal",
-			 "<unicode>", 0.784549986771765, 0.294834757741778, 0.273394491411467,
-			 1, -0.351674892498832, 0.494742461447328, 50, 0.0715337844742481,
-			 0.0679263360190001, "experimental", "Total", "facExperim", "contNormal",
-			 "<unicode>", 0.740427516682727, 0.215926762078944, 0.331287255852495,
-			 1, -0.550982106343651, 0.680851758444076, 84, 0.0649348260502128,
-			 0.0616601630410026, "experimental", "Total", "facExperim", "contNormal",
-			 "<unicode>", 0.836295019088072, 0.314249107255102, 0.206634878353051,
-			 1, -0.0556081007378739, 0.0566815458385265, "", 0.000536722550326287,
-			 0.000509655634332651, "experimental", "Total indirect", "facExperim",
-			 "contNormal", "<unicode>", 0.985051319283467, 0.0286458443782965,
-			 0.0187364890780785))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-moderator-factor-works-model-1-total-effects")
 
 
 
@@ -2102,10 +1460,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.00125966187125981, "debCollin1", 0.00933603045365838
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-mediator-is-moderator-factor-works-r-squared")
 
 })
 test_that("Test that model number independent_is_moderator - continuous works", {
@@ -2153,86 +1510,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(168.380208743122, 204.852591346956, 0, "Model 1", 100, -70.1901043715611
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-independent-is-moderator-continuous-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0184428295532053, 0.0140671959859583, -0.00218781678362347,
-			 "debCollin1:contcor1", "<unicode>", 0.791935469481688, "contcor1",
-			 0.00829352625752273, -0.263798137931859, 0.732634591726433,
-			 1.29452394798965, 1.01357926985804, "contcor1", "<unicode>",
-			 1.53743684450092e-12, "contcor1", 0.143341755434111, 7.07106779031978,
-			 0.762161580987908, 1.34669646805998, 1.05442902452394, "contNormal",
-			 "<unicode>", 1.53743684450092e-12, "contNormal", 0.149118782713053,
-			 7.07106781144378, -0.00195555080791644, 0.000690341770729784,
-			 -0.000632604518593329, "debCollin1:contcor1", "<unicode>", 0.348649154772281,
-			 "debCollin1", 0.000674984999601189, -0.937212706900301, 0.00481693215894995,
-			 0.00851124707270876, 0.00666408961582935, "debCollin1", "<unicode>",
-			 1.53743684450092e-12, "debCollin1", 0.000942444591558595, 7.07106781185769,
-			 0.00490171549046988, 0.00866105443035969, 0.00678138496041478,
-			 "debCollin1:contcor1", "<unicode>", 1.53743684450092e-12, "debCollin1:contcor1",
-			 0.000959032658136323, 7.07106781284484))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-continuous-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0273921980549064, 0.372684185259255, "", 0.172645993602174,
-			 0.165048792620755, "contcor1", "contNormal", "", "<unicode>",
-			 "", 0.0907267260627953, 0.102062177282316, 1.69157662710463,
-			 -0.0367950519886839, 0.0280339644232145, 16, -0.00438054378273467,
-			 -0.00418778013481575, "contcor1", "debCollin1", "contNormal",
-			 "<unicode>", "<unicode>", 0.791107773522479, 0.0165383182862699,
-			 -0.264872383449737, -0.00581869752512981, 0.00542781910956629,
-			 50, -0.00019543920778176, -0.000186839002759981, "contcor1",
-			 "debCollin1", "contNormal", "<unicode>", "<unicode>", 0.945690470358525,
-			 0.00286906206527446, -0.0681195468537427, -0.0281241357758637,
-			 0.036860241675855, 84, 0.00436805294999565, 0.00417583895495174,
-			 "contcor1", "debCollin1", "contNormal", "<unicode>", "<unicode>",
-			 0.792176258871264, 0.016577951932869, 0.26348568072122))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-continuous-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0273921980549064, 0.372684185259255, 0.172645993602174, 0.165048792620755,
-			 "contcor1", "<unicode>", 0.0907267260627953, "contNormal", 0.102062177282316,
-			 1.69157662710463, -2.46945355952382, 2.48332804631264, 0.00693724339441356,
-			 0.000537953805289269, "debCollin1", "<unicode>", 0.995619197037844,
-			 "contNormal", 1.26348791225333, 0.00549054987161811, -0.502040201335507,
-			 4.40943168570777, 1.95369574218613, 0.152525986173606, "debCollin1:contcor1",
-			 "<unicode>", 0.118930763973206, "contNormal", 1.2529495250383,
-			 1.55927729181781, -0.0136865077943561, 0.0180983038277538, 0.00220589801669883,
-			 0.0271946344524157, "contcor1", "<unicode>", 0.785585912683452,
-			 "debCollin1", 0.0081085193077078, 0.272046958635462))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-continuous-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.0341174883520262, 0.370648387990906, 16, 0.16826544981944,
-			 0.160861012485939, "Total", "contcor1", "contNormal", "<unicode>",
-			 0.103195484841766, 0.103258498507032, 1.6295554579266, -0.0275247777681401,
-			 0.372425886556926, 50, 0.172450554394393, 0.164861953617995,
-			 "Total", "contcor1", "contNormal", "<unicode>", 0.0909910666612472,
-			 0.102030105522302, 1.6901928456469, -0.0256412445260685, 0.379669337630409,
-			 84, 0.17701404655217, 0.169224631575707, "Total", "contcor1",
-			 "contNormal", "<unicode>", 0.0869009446512978, 0.1033974566251,
-			 1.71197679643117, -0.0367950519886839, 0.0280339644232145, 16,
-			 -0.00438054378273467, -0.00418778013481575, "Total indirect",
-			 "contcor1", "contNormal", "<unicode>", 0.791107773522479, 0.0165383182862699,
-			 -0.264872383449737, -0.00581869752512981, 0.00542781910956629,
-			 50, -0.00019543920778176, -0.000186839002759981, "Total indirect",
-			 "contcor1", "contNormal", "<unicode>", 0.945690470358525, 0.00286906206527446,
-			 -0.0681195468537427, -0.0281241357758637, 0.036860241675855,
-			 84, 0.00436805294999565, 0.00417583895495174, "Total indirect",
-			 "contcor1", "contNormal", "<unicode>", 0.792176258871264, 0.016577951932869,
-			 0.26348568072122))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-continuous-works-model-1-total-effects")
 
 
 
@@ -2248,10 +1552,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.0492390707145125, "debCollin1", 0.00073954814300059
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-moderator-continuous-works-r-squared")
 
 })
 test_that("Test that model number independent_is_moderator - factor works", {
@@ -2299,82 +1602,33 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["modelSummaryTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-107.849818404746, -71.3774358009132, 0, "Model 1", 100, 67.9249092023732
-			))
+	snapshotTableNode <- results[["results"]][["modelSummaryTable"]]
+	table <- snapshotTableNode[["data"]]
+	jaspTools::expect_snapshot_table(snapshotTableNode, "test-that-model-number-independent-is-moderator-factor-works-model-summary")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(-0.00758080459604627, 0.00363548509922648, -0.00197265974840989,
-			 "debCollin1:facExperimexperimental", "<unicode>", 0.490561823492442,
-			 "facExperimexperimental", 0.00286135096964674, -0.689415513628317,
-			 0.180704809012174, 0.31929519202124, 0.250000000516707, "facExperimexperimental",
-			 "<unicode>", 1.53743684450092e-12, "facExperimexperimental",
-			 0.0353553392057837, 7.0710677971889, 0.800623470732841, 1.41465645497939,
-			 1.10763996285612, "contNormal", "<unicode>", 1.53743684450092e-12,
-			 "contNormal", 0.156643945779097, 7.07106781144378, 0.00213588775134652,
-			 0.0043517136280209, 0.00324380068968371, "debCollin1:facExperimexperimental",
-			 "<unicode>", 9.55319334750016e-09, "debCollin1", 0.000565272090240569,
-			 5.73847664812748, 0.00477549282399899, 0.00843802607595792,
-			 0.00660675944997846, "debCollin1", "<unicode>", 1.53743684450092e-12,
-			 "debCollin1", 0.000934336875791729, 7.07106785695479, 0.00235593261017279,
-			 0.00416279986027401, 0.0032593662352234, "debCollin1:facExperimexperimental",
-			 "<unicode>", 1.53743684450092e-12, "debCollin1:facExperimexperimental",
-			 0.000460943992939042, 7.07106781984777))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-moderator-factor-works-model-1-covariances")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.342506177791371, 0.486475374510185, 0.0719845983594068,
-			 0.0683544153617944, "experimental", "", "facExperim", "contNormal",
-			 "", "<unicode>", "", 0.733565201074938, 0.211478771763271, 0.340386875520471,
-			 1, -0.0556081007378739, 0.0566815458385265, 0.000536722550326287,
-			 0.000509655634332651, "experimental", 0, "facExperim", "debCollin1",
-			 "contNormal", "<unicode>", "<unicode>", 0.985051319283467, 0.0286458443782965,
-			 0.0187364890780785, 1, -0.0553043591200241, 0.0592908112617086,
-			 0.00199322607084228, 0.00189270768833158, "experimental", 1,
-			 "facExperim", "debCollin1", "contNormal", "<unicode>", "<unicode>",
-			 0.945640931171293, 0.0292339990136668, 0.068181779369646))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-factor-works-model-1-mediation-effects")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.342506177791371, 0.486475374510185, 0.0719845983594068,
-			 0.0683544153617944, "facExperimexperimental", "<unicode>", 0.733565201074938,
-			 "contNormal", 0.211478771763271, 0.340386875520471, -3.59103269068143,
-			 3.52301253058054, -0.0340100800504482, -0.0026373374679157,
-			 "debCollin1", "<unicode>", 0.98504853454813, "contNormal", 1.81484080252919,
-			 -0.0187399798390312, 1, -5.16866925629936, 4.98408300667599,
-			 -0.0922931248116825, -0.00715694040519209, "debCollin1:facExperimexperimental",
-			 "<unicode>", 0.971574258146553, "contNormal", 2.59003541469613,
-			 -0.0356339238791878, 1, -0.0476432272503267, 0.016080669942014,
-			 -0.0157812786541563, -0.193246272247228, "facExperimexperimental",
-			 "<unicode>", 0.331661043500685, "debCollin1", 0.0162563949376077,
-			 -0.970773576474066))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-factor-works-model-1-path-coefficients")
 
 
 
-	table <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list(1, -0.341970871821863, 0.487013513641329, 0.0725213209097331,
-			 0.068864070996127, "experimental", 0, "Total", "facExperim",
-			 "contNormal", "<unicode>", 0.731655896594717, 0.211479494521868,
-			 0.342923653537644, 1, -0.340532487033941, 0.488488135894439,
-			 0.0739778244302491, 0.0702471230501259, "experimental", 1, "Total",
-			 "facExperim", "contNormal", "<unicode>", 0.726492122332321,
-			 0.211488738943059, 0.349795572095054, 1, -0.0556081007378739,
-			 0.0566815458385265, 0.000536722550326287, 0.000509655634332651,
-			 "experimental", 0, "Total indirect", "facExperim", "contNormal",
-			 "<unicode>", 0.985051319283467, 0.0286458443782965, 0.0187364890780785,
-			 1, -0.0553043591200241, 0.0592908112617086, 0.00199322607084228,
-			 0.00189270768833158, "experimental", 1, "Total indirect", "facExperim",
-			 "contNormal", "<unicode>", 0.945640931171293, 0.0292339990136668,
-			 0.068181779369646))
+	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_totalEffectsTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-factor-works-model-1-total-effects")
 
 
 
@@ -2390,9 +1644,8 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 
 
-	table <- results[["results"]][["rSquaredTable"]][["data"]]
-	jaspTools::expect_equal_tables(table,
-		list("contNormal", 0.00125966187125981, "debCollin1", 0.00933603045365838
-			))
+	snapshotTableNode <- results[["results"]][["rSquaredTable"]]
+	table <- snapshotTableNode[["data"]]
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-independent-is-moderator-factor-works-r-squared")
 
 })

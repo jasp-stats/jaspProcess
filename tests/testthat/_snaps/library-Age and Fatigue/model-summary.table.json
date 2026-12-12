@@ -1,0 +1,56 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "AIC": 3006.4694555564865,
+      "BIC": 3053.7217203976866,
+      "Df": 9,
+      "Model": "Model 1",
+      "N": 280,
+      "col6": 5,
+      "logLik": -1490.2347277782433
+    }
+  ],
+  "footnotes": [],
+  "name": "modelSummaryTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "Model",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "AIC",
+        "title": "AIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "BIC",
+        "title": "BIC",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "logLik",
+        "title": "Log-likelihood",
+        "type": "number"
+      },
+      {
+        "name": "N",
+        "title": "n",
+        "type": "integer"
+      },
+      {
+        "name": "Df",
+        "title": "df",
+        "type": "integer"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Model summary"
+}

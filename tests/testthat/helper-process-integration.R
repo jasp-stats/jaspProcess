@@ -6,6 +6,27 @@
 # preserving the broad numeric structure of the expected tables.
 options("jaspRoundToPrecision" = function(x) signif(round(x, digits = 4), digits = 3))
 
+# The classical integration fits use slightly different numerical libraries on
+# Windows and Ubuntu. Allow the measured drift only in their reported statistics.
+getClassicalProcessSnapshotColumns <- function(table, name, relativeOverrides = NULL) {
+  relative <- c(est = 1e-4, est.std = 1e-4, se = 8e-5, ci.lower = 1e-4,
+                ci.upper = 8e-5, z = 1e-4, pvalue = 4e-5, rsq_1 = 3e-5)
+  # For covariance Wald p-values, 1 - Phi(|z|) can lose a few last digits
+  # around p = 1e-12. The comparison remains purely relative, even at zero.
+  if (endsWith(name, "-covariances"))
+    relative[["pvalue"]] <- 5e-4
+  stopifnot(all(names(relativeOverrides) %in% names(relative)))
+  relative[names(relativeOverrides)] <- relativeOverrides
+  fields <- vapply(table[["schema"]][["fields"]], `[[`, character(1L), "name")
+  selected <- relative[intersect(names(relative), fields)]
+  lapply(selected, function(rtol) list(rtol = rtol, atol = 0))
+}
+
+expectClassicalProcessTable <- function(table, name, relativeOverrides = NULL) {
+  jaspTools::expect_snapshot_table(table, name,
+                                  columns = getClassicalProcessSnapshotColumns(table, name, relativeOverrides))
+}
+
 # jaspTools installs the module (when its sources changed) before each runAnalysis(). Unit tests that call
 # jaspProcess::: functions directly need the same, as no runAnalysis() may have run yet (e.g. on CI, where the
 # Bayesian integration tests are skipped).

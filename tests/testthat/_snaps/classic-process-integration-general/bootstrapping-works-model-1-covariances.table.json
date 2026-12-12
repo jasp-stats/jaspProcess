@@ -1,0 +1,163 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -1.9215168382456784,
+      "ci.upper": 0.5647275009628089,
+      "est": -0.5918422748150532,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 0.1333837272149967,
+      "rhs": "contGamma",
+      "se": 0.3943272565186208,
+      "z": -1.5008911127275968
+    },
+    {
+      "ci.lower": -0.5888668900876447,
+      "ci.upper": 0.03500526534961528,
+      "est": -0.24031981409381944,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 0.12193240921638804,
+      "rhs": "contGamma",
+      "se": 0.15537451157595997,
+      "z": -1.5467132392324925
+    },
+    {
+      "ci.lower": 1.5455574280698003,
+      "ci.upper": 3.5824096952125988,
+      "est": 2.324801051044613,
+      "lhs": "contGamma",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contGamma",
+      "se": 0.3287765218155244,
+      "z": 7.071067721645441
+    },
+    {
+      "ci.lower": 0.7645146837993616,
+      "ci.upper": 1.6046347940068733,
+      "est": 1.0734482254620283,
+      "lhs": "contNormal",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contNormal",
+      "se": 0.15180850498943713,
+      "z": 7.071067760905222
+    },
+    {
+      "ci.lower": 0.005181887629582735,
+      "ci.upper": 0.008566229547340482,
+      "est": 0.006475311394798896,
+      "lhs": "debCollin1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1",
+      "se": 0.0009157473242805777,
+      "z": 7.071067775039342
+    },
+    {
+      "ci.lower": 1.529137184512472,
+      "ci.upper": 2.746256761392299,
+      "est": 2.0903458173115195,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 2.9055580164083494e-10,
+      "rhs": "contcor1",
+      "se": 0.3316042902905581,
+      "z": 6.303735743225511
+    },
+    {
+      "ci.lower": 0.8066332167600123,
+      "ci.upper": 1.215096452791285,
+      "est": 1.013579285170379,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contcor1",
+      "se": 0.14334175976513042,
+      "z": 7.071067683494034
+    },
+    {
+      "ci.lower": 4.200241782588749,
+      "ci.upper": 9.451166804213104,
+      "est": 6.537815723529257,
+      "lhs": "contGamma:contcor1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contGamma:contcor1",
+      "se": 0.9245867737423374,
+      "z": 7.071067756103557
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are bias-corrected percentile bootstrapped. Standard errors, <em>z<\/em>-values and <em>p<\/em>-values are not bootstrapped."
+    }
+  ],
+  "name": "parEstContainer_Model 1_covariancesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual covariances"
+}

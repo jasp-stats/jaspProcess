@@ -1,0 +1,336 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": 0.0345966304307882,
+      "ci.upper": 1.1784727296453732,
+      "est": 0.6065346800380806,
+      "est.std": 0.5759471967637859,
+      "lhs": "sm",
+      "op": "→",
+      "pvalue": 0.03766125696772904,
+      "rhs": "M",
+      "se": 0.291810489436881,
+      "z": 2.0785225411483195
+    },
+    {
+      "ci.lower": -3.5494187560531385,
+      "ci.upper": 3.3334590578761265,
+      "est": -0.10797984908850607,
+      "est.std": -0.00837338023881802,
+      "lhs": "jasp",
+      "op": "→",
+      "pvalue": 0.9509637629608008,
+      "rhs": "M",
+      "se": 1.7558684415174282,
+      "z": -0.06149654867946113
+    },
+    {
+      "ci.lower": -0.12189454804250566,
+      "ci.upper": 0.4223768253829209,
+      "est": 0.1502411386702076,
+      "est.std": 0.14259657558226765,
+      "lhs": "Z",
+      "op": "→",
+      "pvalue": 0.2792257380898986,
+      "rhs": "M",
+      "se": 0.1388472894702581,
+      "z": 1.0820602925949818
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.4001403598941323,
+      "ci.upper": 0.7488262650017902,
+      "est": 0.17434295255382895,
+      "est.std": 0.16555085488697074,
+      "lhs": "medexperimental",
+      "op": "→",
+      "pvalue": 0.5519734045247113,
+      "rhs": "M",
+      "se": 0.29310911678960044,
+      "z": 0.5948056289186522
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -1.144864826983408,
+      "ci.upper": 0.5037731758926397,
+      "est": -0.32054582554538424,
+      "est.std": -0.30438073161060897,
+      "lhs": "sm:medexperimental",
+      "op": "→",
+      "pvalue": 0.4459679164113961,
+      "rhs": "M",
+      "se": 0.4205786473323731,
+      "z": -0.7621543023606348
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -4.673718787320826,
+      "ci.upper": 5.195205765172515,
+      "est": 0.26074348892584487,
+      "est.std": 0.02021955388900925,
+      "lhs": "jasp:medexperimental",
+      "op": "→",
+      "pvalue": 0.9175129137817535,
+      "rhs": "M",
+      "se": 2.5176290560281114,
+      "z": 0.10356707963054802
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.6319348032366986,
+      "ci.upper": 0.1967041005451494,
+      "est": -0.21761535134577462,
+      "est.std": -0.20654265649673806,
+      "lhs": "Z:medexperimental",
+      "op": "→",
+      "pvalue": 0.30327156122868115,
+      "rhs": "M",
+      "se": 0.21139135982039625,
+      "z": -1.029442979744614
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.040491797722031,
+      "ci.upper": 0.05051501207286958,
+      "est": 0.005011607175419292,
+      "est.std": 0.061368563352334614,
+      "lhs": "sm",
+      "op": "→",
+      "pvalue": 0.8290933726390932,
+      "rhs": "jasp",
+      "se": 0.023216449514570348,
+      "z": 0.2158644960881754
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.048849603636053694,
+      "ci.upper": 0.04215720615850808,
+      "est": -0.00334619873877281,
+      "est.std": -0.04097516068240141,
+      "lhs": "medexperimental",
+      "op": "→",
+      "pvalue": 0.8853974117376122,
+      "rhs": "jasp",
+      "se": 0.023216449514483914,
+      "z": -0.14413051128619975
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.08717383858731573,
+      "ci.upper": 0.04152922609246326,
+      "est": -0.02282230624742623,
+      "est.std": -0.279465667951994,
+      "lhs": "sm:medexperimental",
+      "op": "→",
+      "pvalue": 0.4869911920170682,
+      "rhs": "jasp",
+      "se": 0.032833017773533694,
+      "z": -0.6951023023483093
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.48752298278760586,
+      "ci.upper": 0.6054062244844641,
+      "est": 0.05894162084842912,
+      "est.std": 0.058969694220233564,
+      "lhs": "sm",
+      "op": "→",
+      "pvalue": 0.8325739618785009,
+      "rhs": "Z",
+      "se": 0.2788135945081023,
+      "z": 0.21140153137947612
+    },
+    {
+      "ci.lower": -3.6337209047408345,
+      "ci.upper": 2.1691023478177973,
+      "est": -0.7323092784615187,
+      "est.std": -0.05983184621879248,
+      "lhs": "jasp",
+      "op": "→",
+      "pvalue": 0.6208188412614144,
+      "rhs": "Z",
+      "se": 1.4803392558053523,
+      "z": -0.49469017023609146
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.5306025133402299,
+      "ci.upper": 0.562676535034178,
+      "est": 0.016037010846974082,
+      "est.std": 0.016044649133157233,
+      "lhs": "medexperimental",
+      "op": "→",
+      "pvalue": 0.9541466277269854,
+      "rhs": "Z",
+      "se": 0.2789028413272014,
+      "z": 0.05750034947890648
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -1.3151002996707237,
+      "ci.upper": 0.23340895732610067,
+      "est": -0.5408456711723115,
+      "est.std": -0.5411032711737551,
+      "lhs": "sm:medexperimental",
+      "op": "→",
+      "pvalue": 0.17096558629872782,
+      "rhs": "Z",
+      "se": 0.3950351305460887,
+      "z": -1.3691077814387222
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -3.4698763335019973,
+      "ci.upper": 5.951960127200573,
+      "est": 1.2410418968492878,
+      "est.std": 0.10139681430687618,
+      "lhs": "jasp:medexperimental",
+      "op": "→",
+      "pvalue": 0.6056226109614378,
+      "rhs": "Z",
+      "se": 2.403573875596903,
+      "z": 0.5163319128441964
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    },
+    {
+      "cols": [
+        "est.std"
+      ],
+      "myOrder": 149,
+      "rows": [
+        "Z__medexperimental",
+        "jasp__medexperimental",
+        "medexperimental",
+        "sm",
+        "sm__medexperimental"
+      ],
+      "symbol": 0,
+      "text": "Partially standardized estimate because effect involves categorical predictor."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}
