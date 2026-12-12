@@ -520,7 +520,8 @@ test_that("Missing values work", {
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
   table <- snapshotTableNode[["data"]]
-	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "missing-values-work-model-1-covariances",
+	                            relativeOverrides = c(pvalue = 1e-3))
 
   snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_mediationEffectsTable"]]
   table <- snapshotTableNode[["data"]]

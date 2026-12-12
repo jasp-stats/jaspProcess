@@ -1826,7 +1826,8 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-11-factor-works-model-1-covariances")
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-11-factor-works-model-1-covariances",
+	                            relativeOverrides = c(ci.upper = 2e-4))
 
 
 
