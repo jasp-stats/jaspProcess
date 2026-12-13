@@ -31,12 +31,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -161,12 +158,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -288,12 +282,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -479,12 +470,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -659,12 +647,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -892,12 +877,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -1116,12 +1098,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -1247,12 +1226,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -1378,12 +1354,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -1649,12 +1622,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -1891,12 +1861,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -2181,12 +2148,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -2442,12 +2406,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -2622,12 +2583,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -2803,12 +2761,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 
@@ -3053,12 +3008,9 @@ options$rhoPriorBeta <- 1
 options$statisticalPathPlotsParameterEstimates <- FALSE
 options$statisticalPathPlotsCovariances <- TRUE
 options$statisticalPathPlotsResidualVariances <- TRUE
-options$pathPlotsLegend <- FALSE
 options$pathPlotsLegendLabels <- FALSE
 options$pathPlotsLegendColor <- TRUE
-options$pathPlotsColor <- TRUE
 options$colorPalette <- "colorblind"
-options$pathPlotsColorPalette <- "colorblind"
 options$pathPlotsLabelLength <- 3
 options$processModels <- list(list(conceptualPathPlot = TRUE, independentCovariances = TRUE, 
     inputType = "inputVariables", mediationEffects = TRUE, mediatorCovariances = TRUE, 

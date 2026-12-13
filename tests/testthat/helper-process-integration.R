@@ -1,5 +1,9 @@
 ### Helper files for integration tests
 
+# The form binds pathPlotsLegendLabels, pathPlotsLegendColor and colorPalette.
+# The former pathPlotsLegend, pathPlotsColor and pathPlotsColorPalette keys
+# produced three ignored-option warnings per integration run.
+
 # Reduce numeric precision to avoid cross-platform rounding boundary failures.
 # First round to 4 decimal places, then to 3 significant digits. This is
 # coarse enough to absorb platform drift around tie boundaries while still
@@ -78,12 +82,9 @@ getOptionsClassical <- function() {
   options[["statisticalPathPlotsParameterEstimates"]] <- FALSE
   options[["statisticalPathPlotsCovariances"]] <- TRUE
   options[["statisticalPathPlotsResidualVariances"]] <- TRUE
-  options[["pathPlotsLegend"]] <-  FALSE
   options[["pathPlotsLegendLabels"]] <- FALSE
   options[["pathPlotsLegendColor"]] <- FALSE
-  options[["pathPlotsColor"]] <-  TRUE
   options[["colorPalette"]] <- "colorblind"
-  options[["pathPlotsColorPalette"]] <-  "colorblind"
   options[["pathPlotsLabelLength"]] <- 3
 
   return(options)
@@ -139,12 +140,9 @@ getOptionsBayesian <- function() {
   options[["statisticalPathPlotsParameterEstimates"]] <- FALSE
   options[["statisticalPathPlotsCovariances"]] <- TRUE
   options[["statisticalPathPlotsResidualVariances"]] <- TRUE
-  options[["pathPlotsLegend"]] <- FALSE
   options[["pathPlotsLegendLabels"]] <- FALSE
   options[["pathPlotsLegendColor"]] <- TRUE
-  options[["pathPlotsColor"]] <-  TRUE
   options[["colorPalette"]] <- "colorblind"
-  options[["pathPlotsColorPalette"]] <-  "colorblind"
   options[["pathPlotsLabelLength"]] <- 3
 
   options[["seed"]] <- 1
