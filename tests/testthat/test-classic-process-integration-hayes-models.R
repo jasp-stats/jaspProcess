@@ -6929,8 +6929,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
 	expectProcessWaldStatistics(snapshotTableNode$data)
+	# macOS shifted the interaction covariance by 7.14e-6 (0.01685%), as in model 86.
 	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-83-continuous-works-model-1-covariances",
-	                            relativeOverrides = c(pvalue = 6.5e-4))
+	                            relativeOverrides = c(est = 1.8e-4, z = 1.8e-4, pvalue = 6.5e-4))
 
 
 
