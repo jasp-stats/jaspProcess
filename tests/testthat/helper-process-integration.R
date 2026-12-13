@@ -26,6 +26,17 @@ getClassicalProcessSnapshotColumns <- function(table, name, relativeOverrides = 
   lapply(selected, function(rtol) list(rtol = rtol, atol = 0))
 }
 
+# On macOS, the largest reported relative changes for models 12, 83 and
+# 86 were 0.000328, 0.000287 and 0.000165. Model 83 also lost four units
+# of machine precision for a covariance p-value near 1.54e-12. Verify the
+# Wald identities independently of the table-specific rounding allowance.
+expectProcessWaldStatistics <- function(rows) {
+  values <- function(key) vapply(rows, `[[`, numeric(1), key)
+  z <- values("est") / values("se")
+  expect_lt(max(abs(values("z") - z)), 1e-10)
+  expect_lt(max(abs(values("pvalue") - 2 * pnorm(-abs(z)))), 1e-12)
+}
+
 expectClassicalProcessTable <- function(table, name, relativeOverrides = NULL) {
   jaspTools::expect_snapshot_table(table, name,
                                   columns = getClassicalProcessSnapshotColumns(table, name, relativeOverrides))

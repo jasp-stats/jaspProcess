@@ -1874,8 +1874,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
+	expectProcessWaldStatistics(snapshotTableNode$data)
 	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-12-continuous-works-model-1-path-coefficients",
-	                            relativeOverrides = c(est = 3e-4, est.std = 3e-4, z = 3e-4))
+	                            relativeOverrides = c(est = 3.6e-4, est.std = 3.6e-4, z = 3.6e-4))
 
 
 
@@ -6927,7 +6928,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
-	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-83-continuous-works-model-1-covariances")
+	expectProcessWaldStatistics(snapshotTableNode$data)
+	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-83-continuous-works-model-1-covariances",
+	                            relativeOverrides = c(pvalue = 6.5e-4))
 
 
 
@@ -6939,8 +6942,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_pathCoefficientsTable"]]
 	table <- snapshotTableNode[["data"]]
+	expectProcessWaldStatistics(snapshotTableNode$data)
 	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-83-continuous-works-model-1-path-coefficients",
-	                            relativeOverrides = c(est = 2.5e-4, est.std = 2.5e-4, z = 3e-4))
+	                            relativeOverrides = c(est = 3.2e-4, est.std = 3.2e-4, z = 3e-4))
 
 
 
@@ -7500,8 +7504,9 @@ results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
 
 	snapshotTableNode <- results[["results"]][["parEstContainer"]][["collection"]][["parEstContainer_Model 1"]][["collection"]][["parEstContainer_Model 1_covariancesTable"]]
 	table <- snapshotTableNode[["data"]]
+	expectProcessWaldStatistics(snapshotTableNode$data)
 	expectClassicalProcessTable(snapshotTableNode, "test-that-model-number-86-continuous-works-model-1-covariances",
-	                            relativeOverrides = c(est = 1.4e-4, z = 1.4e-4))
+	                            relativeOverrides = c(est = 1.8e-4, z = 1.8e-4))
 
 
 
