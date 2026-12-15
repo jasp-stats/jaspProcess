@@ -88,6 +88,7 @@ test_that("Missing values work without independent covariances", {
 test_that("Incomplete Hayes configuration works", {
   skip_on_ci()
   options <- getOptionsBayesian()
+  options$mcmcBurnin <- 100L
   options$standardizedModelEstimates <- FALSE
   options$processModels <- list(getProcessModel(list()))
   options$processModels[[1]]$inputType <- "inputModelNumber"
@@ -109,6 +110,7 @@ test_that("Incomplete Hayes configuration works", {
 test_that("Residual Q-Q plot with credible intervals works", {
   skip_on_ci()
   options <- getOptionsBayesian()
+  options$mcmcBurnin <- 100L
   options$dependent <- "contNormal"
   options$covariates <- list("contGamma", "contcor1")
   options$factors <- list()

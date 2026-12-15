@@ -1,0 +1,267 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": 0.02979982294137462,
+      "ci.upper": 1.1861513864233033,
+      "est": 0.607975604682339,
+      "est.std": 0.5773153974478892,
+      "lhs": "sm",
+      "op": "→",
+      "pvalue": 0.03930468976149459,
+      "rhs": "M",
+      "se": 0.29499306431217176,
+      "z": 2.0609827085255077
+    },
+    {
+      "ci.lower": -2.5253580734583143,
+      "ci.upper": 2.4271010216723075,
+      "est": -0.049128525893003615,
+      "est.std": -0.0038097088316449857,
+      "lhs": "jasp",
+      "op": "→",
+      "pvalue": 0.9689814462002944,
+      "rhs": "M",
+      "se": 1.2634056376022693,
+      "z": -0.03888578967103651
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.42796242039312005,
+      "ci.upper": 0.7211640924919427,
+      "est": 0.14660083604941135,
+      "est.std": 0.13920775649259748,
+      "lhs": "medexperimental",
+      "op": "→",
+      "pvalue": 0.6170129082500848,
+      "rhs": "M",
+      "se": 0.2931499052914304,
+      "z": 0.5000882940885497
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -1.09233336615473,
+      "ci.upper": 0.5692074097570162,
+      "est": -0.2615629781988569,
+      "est.std": -0.2483723582880021,
+      "lhs": "sm:medexperimental",
+      "op": "→",
+      "pvalue": 0.5371801925586306,
+      "rhs": "M",
+      "se": 0.423870231549602,
+      "z": -0.6170826793913418
+    },
+    {
+      "ci.lower": -0.22679887497349024,
+      "ci.upper": 0.32054057534054176,
+      "est": 0.04687085018352575,
+      "est.std": 0.04446780809197462,
+      "lhs": "Z",
+      "op": "→",
+      "pvalue": 0.7371129472510949,
+      "rhs": "M",
+      "se": 0.1396299765279811,
+      "z": 0.33567899493367803
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.3930110655071456,
+      "ci.upper": 0.43839469469361025,
+      "est": 0.022691814593232322,
+      "est.std": 0.02152841803891982,
+      "lhs": "sm:Z",
+      "op": "→",
+      "pvalue": 0.9147986531394809,
+      "rhs": "M",
+      "se": 0.2120972035095488,
+      "z": 0.1069878066176894
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.040249354154968164,
+      "ci.upper": 0.05125178627329484,
+      "est": 0.005501216059163338,
+      "est.std": 0.06736396444681868,
+      "lhs": "sm",
+      "op": "→",
+      "pvalue": 0.8136862324771805,
+      "rhs": "jasp",
+      "se": 0.023342556585226146,
+      "z": 0.23567324509111998
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.048909669141333635,
+      "ci.upper": 0.04203502667042982,
+      "est": -0.003437321235451911,
+      "est.std": -0.0420909818860111,
+      "lhs": "medexperimental",
+      "op": "→",
+      "pvalue": 0.8822192276549194,
+      "rhs": "jasp",
+      "se": 0.02320060381954047,
+      "z": -0.14815654205330908
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.08828128954988587,
+      "ci.upper": 0.04293084455972795,
+      "est": -0.022675222495078966,
+      "est.std": -0.2776645864395506,
+      "lhs": "sm:medexperimental",
+      "op": "→",
+      "pvalue": 0.49814185701858915,
+      "rhs": "jasp",
+      "se": 0.03347309826726369,
+      "z": -0.6774163035052861
+    },
+    {
+      "ci.lower": -0.017410050717237162,
+      "ci.upper": 0.025880669152723683,
+      "est": 0.004235309217743262,
+      "est.std": 0.051816725355392376,
+      "lhs": "Z",
+      "op": "→",
+      "pvalue": 0.7013470840187028,
+      "rhs": "jasp",
+      "se": 0.011043753918804767,
+      "z": 0.38350267933185145
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.03702206861325776,
+      "ci.upper": 0.028764743349422785,
+      "est": -0.004128662631917487,
+      "est.std": -0.05051196186264108,
+      "lhs": "sm:Z",
+      "op": "→",
+      "pvalue": 0.8056762975073071,
+      "rhs": "jasp",
+      "se": 0.016782658375765713,
+      "z": -0.24600766693072343
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    },
+    {
+      "cols": [
+        "est.std"
+      ],
+      "myOrder": 149,
+      "rows": [
+        "medexperimental",
+        "sm",
+        "sm__Z",
+        "sm__medexperimental"
+      ],
+      "symbol": 0,
+      "text": "Partially standardized estimate because effect involves categorical predictor."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

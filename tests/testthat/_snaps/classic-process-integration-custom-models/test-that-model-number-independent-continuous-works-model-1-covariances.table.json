@@ -1,0 +1,141 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.01844283051172279,
+      "ci.upper": 0.014067194207055975,
+      "est": -0.0021878181523334074,
+      "lhs": "debCollin1:contcor1",
+      "op": "↔",
+      "pvalue": 0.7919353371770717,
+      "rhs": "contcor1",
+      "se": 0.008293526048237035,
+      "z": -0.26379830962229567
+    },
+    {
+      "ci.lower": 0.7326345937434844,
+      "ci.upper": 1.2945239550250067,
+      "est": 1.0135792743842456,
+      "lhs": "contcor1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contcor1",
+      "se": 0.14334175671431568,
+      "z": 7.071067758743454
+    },
+    {
+      "ci.lower": 0.7621615809879076,
+      "ci.upper": 1.3466964680599813,
+      "est": 1.0544290245239445,
+      "lhs": "contNormal",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contNormal",
+      "se": 0.14911878271305248,
+      "z": 7.071067811443779
+    },
+    {
+      "ci.lower": -0.0019555506575392005,
+      "ci.upper": 0.0006903417763615406,
+      "est": -0.00063260444058883,
+      "lhs": "debCollin1:contcor1",
+      "op": "↔",
+      "pvalue": 0.3486491878377467,
+      "rhs": "debCollin1",
+      "se": 0.000674984962675642,
+      "z": -0.9372126426064138
+    },
+    {
+      "ci.lower": 0.004816932097200999,
+      "ci.upper": 0.008511246857331971,
+      "est": 0.006664089477266486,
+      "lhs": "debCollin1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1",
+      "se": 0.0009424445523670987,
+      "z": 7.071067958882641
+    },
+    {
+      "ci.lower": 0.0049017153958113464,
+      "ci.upper": 0.008661054100204752,
+      "est": 0.006781384748008049,
+      "lhs": "debCollin1:contcor1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1:contcor1",
+      "se": 0.0009590325980596046,
+      "z": 7.071068034317829
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_covariancesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual covariances"
+}

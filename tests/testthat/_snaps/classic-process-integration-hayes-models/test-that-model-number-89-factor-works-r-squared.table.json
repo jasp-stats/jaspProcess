@@ -1,0 +1,38 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "__var__": "contNormal",
+      "rsq_1": 0.06555564180133666
+    },
+    {
+      "__var__": "debCollin1",
+      "rsq_1": 0.0028771244567941112
+    },
+    {
+      "__var__": "contcor2",
+      "rsq_1": 0.016687339554583347
+    }
+  ],
+  "footnotes": [],
+  "name": "rSquaredTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "__var__",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq_1",
+        "overTitle": "R²",
+        "title": "Model 1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "R-squared"
+}

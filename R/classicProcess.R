@@ -1629,15 +1629,6 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 }
 
 .procBootstrap <- function(fittedModel, samples) {
-  # Run bootstrap, track progress with progress bar
-  # Notes: faulty runs are simply ignored
-  # recommended: add a warning if not all boot samples are successful
-  # fit <- lavBootstrap(fit, samples = 1000)
-  # if (nrow(fit@boot$coef) < 1000)
-  #  tab$addFootnote(gettextf("Not all bootstrap samples were successful: CI based on %.0f samples.", nrow(fit@boot$coef)),
-  #                  "<em>Note.</em>")
-  
-  
   coef_with_callback <- function(lav_object) {
     # Progress bar is ticked every time coef() is evaluated, which happens once on the main object:
     # https://github.com/yrosseel/lavaan/blob/77a568a574e4113245e2f6aff1d7c3120a26dd90/R/lav_bootstrap.R#L107
@@ -2128,9 +2119,13 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 }
 
 .procBootstrapSamplesFootnote <- function(tbl, procResults, options) {
-  if (options$errorCalculationMethod == "bootstrap" && nrow(procResults@boot$coef) < options$bootstrapSamples) {
-    tab$addFootnote(.procBootstrapFailedSamplesFootnote(nrow(procResults@boot$coef)))
-  }
+  if (options$errorCalculationMethod != "bootstrap") return()
+
+  # lavaan retains failed fits as rows and excludes error.idx from the CI.
+  draws <- procResults@boot$coef
+  successful <- nrow(draws) - length(attr(draws, "error.idx"))
+  if (successful < options$bootstrapSamples)
+    tbl$addFootnote(.procBootstrapFailedSamplesFootnote(successful))
 }
 
 .procPathCoefficientsTable <- function(container, options, procResults, modelIdx) {
