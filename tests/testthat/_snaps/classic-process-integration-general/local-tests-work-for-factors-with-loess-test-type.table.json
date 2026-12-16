@@ -6,10 +6,10 @@
       "ci.upper": 0.17227013912261077,
       "cond": "contGamma",
       "estimate": -0.013986408289125169,
-      "lhs": "debCollin1",
+      "lhs": "facGenderm",
       "op1": "⫫",
       "op2": "∣",
-      "rhs": "facGenderm",
+      "rhs": "debCollin1",
       "std.error": 0.10047813496006072
     }
   ],

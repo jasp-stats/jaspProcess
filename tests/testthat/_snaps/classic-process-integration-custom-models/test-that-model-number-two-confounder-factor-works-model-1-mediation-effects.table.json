@@ -100,10 +100,10 @@
       ],
       "myOrder": 41,
       "rows": [
-        "facExperim__contNormal.facExperim__experimental",
         "facExperim__contGamma__contNormal.facExperim__experimental",
-        "facGender__contNormal.facGender__m",
-        "facGender__contGamma__contNormal.facGender__m"
+        "facExperim__contNormal.facExperim__experimental",
+        "facGender__contGamma__contNormal.facGender__m",
+        "facGender__contNormal.facGender__m"
       ],
       "symbol": 0,
       "text": "Partially standardized estimate because effect involves categorical predictor."
