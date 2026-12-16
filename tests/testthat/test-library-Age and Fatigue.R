@@ -6,7 +6,7 @@ context("Library: Age and Fatigue")
 test_that("ClassicProcess results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Age and Fatigue.jasp")
+  jaspFile <- jaspTools::examplePath("Age and Fatigue.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspProcess::ClassicProcess(
           data = NULL,

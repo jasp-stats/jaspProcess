@@ -6,7 +6,7 @@ context("Library: Imagery and Memory")
 test_that("BayesianProcess results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Imagery and Memory.jasp")
+  jaspFile <- jaspTools::examplePath("Imagery and Memory.jasp", source = "library")
   loadImageryBackend()
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspProcess::BayesianProcess(
