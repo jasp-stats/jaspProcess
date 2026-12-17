@@ -13,6 +13,39 @@
       "rhs": "MoodDisturb"
     },
     {
+      "ci.lower": -0.38618864965918076,
+      "ci.upper": -0.16902628904757389,
+      "cond": "Age",
+      "estimate": -0.28087388929735274,
+      "lhs": "HearImpair",
+      "op1": "⫫",
+      "op2": "∣",
+      "p.value": 1.1382074968710758e-05,
+      "rhs": "Memory"
+    },
+    {
+      "ci.lower": 0.11077994059044027,
+      "ci.upper": 0.3337863801749456,
+      "cond": "",
+      "estimate": 0.225077489466971,
+      "lhs": "HearImpair",
+      "op1": "⫫",
+      "op2": "",
+      "p.value": 0.0009677077001658505,
+      "rhs": "MoodDisturb"
+    },
+    {
+      "ci.lower": -0.209824875433915,
+      "ci.upper": 0.022988515054450594,
+      "cond": "Age",
+      "estimate": -0.09469878779809396,
+      "lhs": "HearImpair",
+      "op1": "⫫",
+      "op2": "∣",
+      "p.value": 0.8019869322570488,
+      "rhs": "AudAttention"
+    },
+    {
       "ci.lower": -0.49368611610293467,
       "ci.upper": -0.2938465226880589,
       "cond": "",
@@ -35,17 +68,6 @@
       "rhs": "AudAttention"
     },
     {
-      "ci.lower": -0.38618864965918076,
-      "ci.upper": -0.16902628904757389,
-      "cond": "Age",
-      "estimate": -0.28087388929735274,
-      "lhs": "Memory",
-      "op1": "⫫",
-      "op2": "∣",
-      "p.value": 1.1382074968710758e-05,
-      "rhs": "HearImpair"
-    },
-    {
       "ci.lower": -0.04827051765724773,
       "ci.upper": 0.1850751286935107,
       "cond": "",
@@ -55,28 +77,6 @@
       "op2": "",
       "p.value": 1,
       "rhs": "AudAttention"
-    },
-    {
-      "ci.lower": 0.11077994059044027,
-      "ci.upper": 0.3337863801749456,
-      "cond": "",
-      "estimate": 0.225077489466971,
-      "lhs": "MoodDisturb",
-      "op1": "⫫",
-      "op2": "",
-      "p.value": 0.0009677077001658505,
-      "rhs": "HearImpair"
-    },
-    {
-      "ci.lower": -0.209824875433915,
-      "ci.upper": 0.022988515054450594,
-      "cond": "Age",
-      "estimate": -0.09469878779809396,
-      "lhs": "AudAttention",
-      "op1": "⫫",
-      "op2": "∣",
-      "p.value": 0.8019869322570488,
-      "rhs": "HearImpair"
     }
   ],
   "footnotes": [

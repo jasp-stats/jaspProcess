@@ -6,7 +6,7 @@ context("Library: Climate Change Disasters")
 test_that("ClassicProcess (analysis 1) results match", {
 
   # Run the R syntax of analysis 1 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Climate Change Disasters.jasp")
+  jaspFile <- jaspTools::examplePath("Climate Change Disasters.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspProcess::ClassicProcess(
           data = NULL,
@@ -47,7 +47,7 @@ test_that("ClassicProcess (analysis 1) results match", {
 test_that("ClassicProcess (analysis 2) results match", {
 
   # Run the R syntax of analysis 2 of the JASP example file on the data of the file
-  jaspFile <- testthat::test_path("..", "..", "inst", "examples", "Climate Change Disasters.jasp")
+  jaspFile <- jaspTools::examplePath("Climate Change Disasters.jasp", source = "library")
   set.seed(1)
   results <- jaspTools::runAnalysisSyntax(jaspFile = jaspFile, jaspProcess::ClassicProcess(
           data = NULL,
