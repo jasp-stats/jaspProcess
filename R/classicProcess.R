@@ -179,12 +179,48 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 
   graph <- .procProcessRelationshipsToGraph(processRelationships, modelOptions[["inputType"]] == "inputVariables")
 
-  if (modelOptions[["inputType"]] == "inputModelNumber")
+  if (modelOptions[["inputType"]] == "inputModelNumber") {
     graph <- .procModelGraphInputModelNumber(graph, modelOptions, globalDependent)
-  
+    covariates <- unlist(modelOptions[["modelNumberCovariates"]])
+    if (length(covariates) > 0)
+      graph <- .procGraphAddCovariates(graph, .procEncodeColNames(covariates))
+  }
+
   if (!igraph::is_dag(graph)) stop(.procDagMsg())
 
   return(graph)
+}
+
+.procGraphAddCovariates <- function(graph, covariates) {
+  # Covariates (statistical controls) are regressed into every mediator and
+  # outcome equation, but not into the equation of X, as in the default of the
+  # PROCESS macro. They are stored as a graph attribute, so that later steps can
+  # keep them out of the focal effects (see `isCov` in .procGraphAddAttributes)
+  if (length(covariates) == 0) return(graph)
+
+  # Endogenous variables that are not interaction terms: mediators and outcome
+  targets <- igraph::V(graph)[!isExo & !isInt]$name
+
+  # A covariate must be a separate variable: as X, M or Y it would be regressed on
+  # itself or duplicate a focal path, and as W or Z it would duplicate the
+  # moderator's paths. The dialog prevents this, but R syntax does not.
+  inModel <- covariates[covariates %in% igraph::V(graph)$name]
+  if (length(inModel) > 0)
+    stop(gettextf("Covariates must not also be the independent variable, a mediator, a moderator, or the dependent variable. Remove %s from the covariates.", paste(inModel, collapse = ", ")), call. = FALSE)
+
+  graph <- igraph::add_vertices(graph, length(covariates), name = covariates)
+
+  edgeSources <- rep(covariates, each = length(targets))
+  edgeTargets <- rep(targets, times = length(covariates))
+  graph <- igraph::add_edges(graph,
+    edges = as.vector(rbind(edgeSources, edgeTargets)),
+    source = edgeSources,
+    target = edgeTargets
+  )
+
+  igraph::graph_attr(graph, "covariates") <- covariates
+
+  return(.procGraphAddAttributes(graph))
 }
 
 .procProcessRelationshipsToGraph <- function(processRelationships, inputVariables = TRUE) {
@@ -325,8 +361,10 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   igraph::V(graph)$isPartOfThreewayInt <- sapply(igraph::V(graph)$name, function(v) {
     any(sapply(igraph::V(graph)$intVars, function(vars) length(vars) > 2))
   })
-  # Is treatment variable (i.e., X): When exo, not int, and not part of int
-  igraph::V(graph)$isTreat <- igraph::V(graph)$isExo & !igraph::V(graph)$isInt & !igraph::V(graph)$isPartOfInt
+  # Is covariate (statistical control, see .procGraphAddCovariates)
+  igraph::V(graph)$isCov <- igraph::V(graph)$name %in% igraph::graph_attr(graph, "covariates")
+  # Is treatment variable (i.e., X): When exo, not int, not part of int, and not a covariate
+  igraph::V(graph)$isTreat <- igraph::V(graph)$isExo & !igraph::V(graph)$isInt & !igraph::V(graph)$isPartOfInt & !igraph::V(graph)$isCov
   # Is edge moderated
   igraph::E(graph)$isMod <- FALSE
 
@@ -510,10 +548,34 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   for (f in unlist(options[["factors"]])) {
     if (is.null(dataset[[f]])) next
     dataset[[f]] <- as.factor(dataset[[f]])
-    safeLevels <- gsub("[^A-Za-z0-9._]+", ".", levels(dataset[[f]]))
+    safeLevels <- .procSafeLevelLabels(levels(dataset[[f]]))
     levels(dataset[[f]]) <- make.unique(safeLevels, sep = "_")
   }
   return(dataset)
+}
+
+.procSafeLevelLabels <- function(levels) {
+  # Replace runs of characters that are invalid within a name (see .procSafeFactorLevels)
+  return(gsub("[^A-Za-z0-9._]+", ".", levels))
+}
+
+.procCheckFactorLevels <- function(dataset, factors) {
+  # "__" separates the terms of interaction variables (e.g. <X>__<W>), and
+  # factor dummy variables are named <factor><level>. A level label that
+  # contains "__" or ends with "_" (also after .procSafeLevelLabels) is
+  # therefore split at the wrong place when the interaction and centering
+  # variables are built, which crashes the analysis. Stop early with a clear
+  # message instead.
+  for (f in factors) {
+    levs <- levels(as.factor(dataset[[f]]))
+    badLevels <- levs[grepl("__|_$", .procSafeLevelLabels(levs))]
+    if (length(badLevels) > 0) {
+      .quitAnalysis(gettextf(
+        "Levels of the categorical variable %1$s must not contain two consecutive underscores (__) or end with an underscore (_), because __ separates the variables in interaction terms. Please rename these levels: %2$s.",
+        f, paste(badLevels, collapse = ", ")
+      ))
+    }
+  }
 }
 
 .procAddFactorDummyIntVars <- function(jaspResults, dataset, options) {
@@ -576,6 +638,10 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     # Split terms of predictor vars
     sourcVarsSplit <- strsplit(unique(igraph::E(graph)$source), "__")
 
+    # Covariates are carried over to the new graph under their dummy-coded names
+    covariates <- igraph::graph_attr(graph, "covariates")
+    facCovariates <- character(0)
+
     # Replace dummy-coded variables in graph
     # Goes through all source variables and replaces them with dummy coded variable names
     # if necessary
@@ -592,6 +658,9 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       # Concatenate source var and interaction terms in dummy coded variable
       contr <- .doCallPaste(contr, sep = "__")
       sourceName <- paste(vars, collapse = "__")
+
+      if (sourceName %in% covariates)
+        facCovariates <- c(facCovariates, contr)
       
 
       # Add nodes for source variables not in graph
@@ -621,6 +690,9 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       }
     }
 
+    if (length(facCovariates) > 0)
+      igraph::graph_attr(facGraph, "covariates") <- facCovariates
+
     # Add attributes to graph
     facGraph <- .procGraphAddAttributes(facGraph)
 
@@ -649,8 +721,11 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 
 .procGraphAddParNamesSingleModel <- function(graph) {
   igraph::E(graph)$parSymbol <- ifelse(
-    # If source is mediator and target is global dependent -> b
-    igraph::V(graph)[igraph::E(graph)$source]$isMed & igraph::V(graph)[igraph::E(graph)$target]$isDep, "b",
+    # If source is covariate -> f into a mediator, g into the global dependent
+    # (as in the processR package), so that covariate paths are not read as a or c paths
+    igraph::V(graph)[igraph::E(graph)$source]$isCov, ifelse(igraph::V(graph)[igraph::E(graph)$target]$isDep, "g", "f"),
+    # Else If source is mediator and target is global dependent -> b
+    ifelse(igraph::V(graph)[igraph::E(graph)$source]$isMed & igraph::V(graph)[igraph::E(graph)$target]$isDep, "b",
       # Else If source is mediator and target is not global dependent (i.e., other mediator) -> d
       ifelse(igraph::V(graph)[igraph::E(graph)$source]$isMed & !igraph::V(graph)[igraph::E(graph)$target]$isDep, "d",
         # Else If source is exogenous and target is mediator -> a
@@ -658,6 +733,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
           # Else -> c
           "c")
       )
+    )
   )
   # Get occurence of each symbol
   parSymbolTable <- table(igraph::E(graph)$parSymbol)
@@ -720,6 +796,22 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       }
     }
   }
+
+  .procCheckFactorLevels(dataset, factors)
+}
+
+.procModelCompleteCases <- function(graph, dataset, options) {
+  # Rows that lavaan uses for this model. With listwise deletion, these are the
+  # cases that are complete on the model's own (dummy-coded) variables only.
+  # Missing values in variables of other models, or in variables that are only
+  # listed in the variable boxes, must not restrict this model's sample:
+  # otherwise its moderators are centered and probed on a smaller sample than
+  # the one lavaan fits, and the excluded rows enter the fit uncentered.
+  if (is.null(options$naAction) || options$naAction != "listwise") {
+    return(!logical(nrow(dataset)))
+  }
+  modelVars <- intersect(igraph::V(graph)$name, names(dataset))
+  return(complete.cases(dataset[, modelVars, drop = FALSE]))
 }
 
 .procMeanCenter <- function(graph, dataset, options) {
@@ -727,12 +819,8 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   if (options$meanCenteredModeration) {
     # Only use complete cases for standardization with listwise deletion
     # Otherwise data entered into lavaan is not actually standardized
-    if (!is.null(options$naAction) && options$naAction == "listwise") {
-      isComplete <- complete.cases(dataset)
-    } else {
-      isComplete <- !logical(nrow(dataset))
-    }
-    
+    isComplete <- .procModelCompleteCases(graph, dataset, options)
+
     for (v in unique(unlist(igraph::V(graph)[intLength > 1]$intVars))) {
       # Only center continuous variables
       if (v %in% options[["covariates"]]) {
@@ -793,6 +881,9 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   # Mean-center data set before quantile computation
   dataset <- .procMeanCenter(container[["graph"]]$object, dataset, options)
 
+  # If listwise missing value deletion, only use the model's complete cases for quantiles
+  isComplete <- .procModelCompleteCases(graph, dataset, options)
+
   modProbes <- lapply(modVars, function(nms) {
     # Is moderator factor
     matchFac <- sapply(options[["factors"]], grepl, x = nms)
@@ -804,12 +895,6 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       row.names(conMat) <- as.character(conMat[, colIdx])
       # Return matrix with dummy coding for each factor
       return(conMat[, colIdx])
-    }
-    # If listwise missing value deletion, only use complete cases for quantiles
-    if (options$naAction == "listwise") {
-      isComplete <- complete.cases(dataset)
-    } else {
-      isComplete <- !logical(nrow(dataset))
     }
 
     vComplete <- dataset[[nms]][isComplete]
@@ -1727,6 +1812,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     c("processModels", modelIdx, "modelNumberMediators"),
     c("processModels", modelIdx, "modelNumberModeratorW"),
     c("processModels", modelIdx, "modelNumberModeratorZ"),
+    c("processModels", modelIdx, "modelNumberCovariates"),
     c("processModels", modelIdx, "independentCovariances"),
     c("processModels", modelIdx, "mediatorCovariances"),
     c("processModels", modelIdx, "dependentCovariances"),
@@ -1830,6 +1916,12 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 }
 
 .procRecognizeModelNumber <- function(graph) {
+  # Covariates do not define the Hayes configuration, so leave them out
+  if (any(igraph::V(graph)$isCov)) {
+    graph <- igraph::delete_vertices(graph, igraph::V(graph)[isCov])
+    graph <- igraph::delete_graph_attr(graph, "covariates")
+    graph <- .procGraphAddAttributes(graph)
+  }
   # Get global dependent variable
   globalDependent <- igraph::V(graph)[isDep]$name
   # Get mediator terms
@@ -1877,6 +1969,24 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       colNames = "modelNumber"
     )
   }
+}
+
+.procModeledVariables <- function(fit) {
+  # Variables whose distribution enters the likelihood. With independent covariances
+  # (fixed.x = FALSE, the default) the likelihood also includes the exogenous
+  # variables (X, moderators, covariates, interaction terms); otherwise it is
+  # conditional on them, as in a regression.
+  what <- if (fit@Options[["fixed.x"]]) "ov.nox" else "ov"
+  return(sort(lavaan::lavNames(fit, what)))
+}
+
+.procModelsShareData <- function(fits) {
+  # Information criteria and log-likelihoods are only comparable between models
+  # of the same data: the same modeled variables and the same cases. Models with
+  # different predictors or covariates qualify only without independent covariances.
+  modeledVars <- lapply(fits, .procModeledVariables)
+  caseIdx     <- lapply(fits, lavaan::lavInspect, what = "case.idx")
+  return(all(sapply(modeledVars, identical, modeledVars[[1]])) && all(sapply(caseIdx, identical, caseIdx[[1]])))
 }
 
 .procModelSummaryTable <- function(jaspResults, options, modelsContainer, errors) {
@@ -1965,6 +2075,10 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     }
     if (options[["bicWeights"]]) {
       summaryTable[["wBIC"]][converged] <- .computeWeights(bic)
+    }
+
+    if (sum(converged) > 1 && !.procModelsShareData(procResults[converged])) {
+      summaryTable$addFootnote(message = .procIncomparableModelsMsg())
     }
   }
   if (options$estimator %in% c("dwls", "gls", "wls", "uls")) {
@@ -3146,7 +3260,234 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       }
     }
   }
+
+  graph <- .procGraphLayoutCovariates(graph)
+
   return(graph)
+}
+
+.procResCovGraphWithoutCovariates <- function(resCovGraph, covariates) {
+  # The variances and covariances of covariates are not drawn in the statistical
+  # path plot: they are not of interest, and their arcs would run through the
+  # paths of the model. They are still listed in the covariances table.
+  covariates <- intersect(covariates, igraph::V(resCovGraph)$name)
+  if (length(covariates) == 0) return(resCovGraph)
+  return(igraph::delete_edges(resCovGraph, igraph::E(resCovGraph)[.inc(covariates)]))
+}
+
+.procPathPlotNodeSize <- function() {
+  # Width and height of the square nodes in the path plots, in plot coordinates
+  return(0.625)
+}
+
+.procGraphLayoutCovariates <- function(graph) {
+  # Place the covariates such that none of their paths runs through another
+  # node: such a path reads as an indirect effect (e.g., C -> M -> Y instead of
+  # C -> Y). Preferably, the covariates form one evenly spaced row below the
+  # diagram. When the nodes of a model leave no such row (e.g., moderators below
+  # the diagram), each covariate gets the closest free position around the diagram.
+  isCov <- igraph::V(graph)$isCov %in% TRUE
+  if (!any(isCov)) return(graph)
+
+  nodeNames <- igraph::V(graph)$name
+  covNames  <- nodeNames[isCov]
+
+  # Nodes that are drawn (hidden helper nodes have no position)
+  isFixed  <- !isCov & !is.na(igraph::V(graph)$posX) & !is.na(igraph::V(graph)$posY)
+  fixedPos <- cbind(igraph::V(graph)$posX[isFixed], igraph::V(graph)$posY[isFixed])
+  rownames(fixedPos) <- nodeNames[isFixed]
+
+  edgeSource <- igraph::E(graph)$source
+  edgeTarget <- igraph::E(graph)$target
+  isCovEdge  <- edgeSource %in% covNames & edgeTarget %in% rownames(fixedPos)
+  isCoreEdge <- !(edgeSource %in% covNames) & edgeSource %in% rownames(fixedPos) & edgeTarget %in% rownames(fixedPos)
+
+  paths <- list(
+    covSource = edgeSource[isCovEdge],
+    covTarget = edgeTarget[isCovEdge],
+    coreFrom  = fixedPos[edgeSource[isCoreEdge], , drop = FALSE],
+    coreTo    = fixedPos[edgeTarget[isCoreEdge], , drop = FALSE]
+  )
+
+  covPos <- .procCovariateRowPositions(covNames, fixedPos, paths)
+  if (is.null(covPos))
+    covPos <- .procCovariateFreePositions(covNames, fixedPos, paths)
+
+  posX <- igraph::V(graph)$posX
+  posY <- igraph::V(graph)$posY
+  posX[isCov] <- covPos[covNames, 1]
+  posY[isCov] <- covPos[covNames, 2]
+  igraph::V(graph)$posX <- posX
+  igraph::V(graph)$posY <- posY
+
+  return(graph)
+}
+
+.procCovariateRowPositions <- function(covNames, fixedPos, paths) {
+  # One evenly spaced row of covariates below the diagram, in the highest row
+  # and with the fewest crossing paths, as close to the centre as possible.
+  # NULL if no row up to three steps below the diagram keeps all paths clear of the nodes.
+  nCov   <- length(covNames)
+  xRange <- range(fixedPos[, 1])
+  for (row in 1:3) {
+    candidates <- NULL
+    for (step in if (nCov > 1) c(1, 1.5, 2) else 1) {
+      for (center in seq(xRange[1] - 1, xRange[2] + 1, by = 0.5)) {
+        covPos <- cbind(center + (seq_len(nCov) - (nCov + 1) / 2) * step, min(fixedPos[, 2]) - row)
+        rownames(covPos) <- covNames
+        score <- .procCovariatePathScore(covPos, fixedPos, paths)
+        candidates <- rbind(candidates, data.frame(
+          hits = score$hits, crossings = score$crossings, offset = abs(center - mean(xRange)), step = step, center = center
+        ))
+      }
+    }
+    candidates <- candidates[candidates$hits == 0, ]
+    if (nrow(candidates) > 0) {
+      best   <- candidates[order(candidates$crossings, candidates$offset, candidates$step)[1], ]
+      covPos <- cbind(best$center + (seq_len(nCov) - (nCov + 1) / 2) * best$step, min(fixedPos[, 2]) - row)
+      rownames(covPos) <- covNames
+      return(covPos)
+    }
+  }
+  return(NULL)
+}
+
+.procCovariateFreePositions <- function(covNames, fixedPos, paths) {
+  # Place the covariates one at a time on a grid around the diagram (not inside
+  # it): first avoid paths through nodes, then prefer positions below the
+  # diagram, then left of it, then close to the previous covariate (the first
+  # covariate starts below the centre), and then few crossing paths. If paths
+  # still run through nodes, the first covariate tries its next best positions.
+  xRange <- range(fixedPos[, 1])
+  yRange <- range(fixedPos[, 2])
+  grid <- as.matrix(expand.grid(
+    x = seq(xRange[1] - 3, xRange[2] + 3, by = 0.5),
+    y = seq(yRange[1] - 4, yRange[2] + 4, by = 1)
+  ))
+  isOutside <- grid[, 1] < xRange[1] | grid[, 1] > xRange[2] | grid[, 2] < yRange[1] | grid[, 2] > yRange[2]
+  grid <- grid[isOutside, , drop = FALSE]
+  region <- ifelse(grid[, 2] < yRange[1], 0, ifelse(grid[, 1] < xRange[1], 1, 2))
+
+  placeCovariates <- function(firstChoice) {
+    covPos <- matrix(numeric(0), ncol = 2)
+    anchor <- c(mean(xRange), yRange[1] - 1)
+    for (cov in covNames) {
+      nodes <- rbind(fixedPos, covPos)
+      # A node needs a free square around it
+      isTaken <- abs(outer(grid[, 1], nodes[, 1], "-")) < 1 & abs(outer(grid[, 2], nodes[, 2], "-")) < 1
+      free    <- which(rowSums(isTaken) == 0)
+      if (length(free) == 0) {
+        # No free position left on the grid: start a new row below all nodes
+        position <- c(x = anchor[[1]], y = min(nodes[, 2]) - 1)
+      } else {
+        scores <- vapply(free, function(k) {
+          candPos <- rbind(covPos, grid[k, ])
+          rownames(candPos) <- c(rownames(covPos), cov)
+          unlist(.procCovariatePathScore(candPos, fixedPos, paths))
+        }, numeric(2))
+        distance <- sqrt((grid[free, 1] - anchor[1])^2 + (grid[free, 2] - anchor[2])^2)
+        ranked   <- free[order(scores["hits", ], region[free], distance, scores["crossings", ])]
+        choice   <- if (cov == covNames[1]) min(firstChoice, length(ranked)) else 1
+        position <- grid[ranked[choice], ]
+      }
+      covPos <- rbind(covPos, position)
+      rownames(covPos)[nrow(covPos)] <- cov
+      anchor <- position
+    }
+    return(covPos)
+  }
+
+  best <- NULL
+  for (firstChoice in 1:5) {
+    covPos <- placeCovariates(firstChoice)
+    hits   <- .procCovariatePathScore(covPos, fixedPos, paths)$hits
+    if (is.null(best) || hits < best$hits)
+      best <- list(covPos = covPos, hits = hits)
+    if (best$hits == 0) break
+  }
+  return(best$covPos)
+}
+
+.procCovariatePathScore <- function(covPos, fixedPos, paths) {
+  # Number of times that a path runs through a node (hits) and that a covariate
+  # path crosses another path (crossings), for covariates at `covPos` (a matrix
+  # with rownames). Each crossing of two covariate paths is counted twice.
+  # A small clearance around the nodes keeps paths from grazing them.
+  halfSize <- .procPathPlotNodeSize() / 2 + 0.05
+
+  isPlaced  <- paths$covSource %in% rownames(covPos)
+  covSource <- paths$covSource[isPlaced]
+  covTarget <- paths$covTarget[isPlaced]
+  covFrom   <- covPos[covSource, , drop = FALSE]
+  covTo     <- fixedPos[covTarget, , drop = FALSE]
+  nodes     <- rbind(fixedPos, covPos)
+
+  # Covariate paths through any node other than their own source and target
+  pairs <- .procIndexPairs(length(covSource), nrow(nodes), c("path", "node"))
+  isOwn <- rownames(nodes)[pairs$node] == covSource[pairs$path] | rownames(nodes)[pairs$node] == covTarget[pairs$path]
+  hits  <- sum(!isOwn & .procSegmentHitsBox(
+    covFrom[pairs$path, 1], covFrom[pairs$path, 2], covTo[pairs$path, 1], covTo[pairs$path, 2],
+    nodes[pairs$node, 1], nodes[pairs$node, 2], halfSize
+  ))
+  # Paths of the model through a covariate
+  pairs <- .procIndexPairs(nrow(paths$coreFrom), nrow(covPos), c("path", "node"))
+  hits  <- hits + sum(.procSegmentHitsBox(
+    paths$coreFrom[pairs$path, 1], paths$coreFrom[pairs$path, 2], paths$coreTo[pairs$path, 1], paths$coreTo[pairs$path, 2],
+    covPos[pairs$node, 1], covPos[pairs$node, 2], halfSize
+  ))
+
+  allFrom <- rbind(paths$coreFrom, covFrom)
+  allTo   <- rbind(paths$coreTo, covTo)
+  pairs   <- .procIndexPairs(length(covSource), nrow(allFrom), c("path", "other"))
+  crossings <- sum(.procSegmentsCross(
+    covFrom[pairs$path, 1], covFrom[pairs$path, 2], covTo[pairs$path, 1], covTo[pairs$path, 2],
+    allFrom[pairs$other, 1], allFrom[pairs$other, 2], allTo[pairs$other, 1], allTo[pairs$other, 2]
+  ))
+
+  return(list(hits = hits, crossings = crossings))
+}
+
+.procIndexPairs <- function(n1, n2, names) {
+  # All combinations of the indices 1..n1 and 1..n2 (as expand.grid, but faster)
+  pairs <- list(rep(seq_len(n1), times = n2), rep(seq_len(n2), each = n1))
+  names(pairs) <- names
+  return(pairs)
+}
+
+.procSegmentHitsBox <- function(x1, y1, x2, y2, boxX, boxY, halfSize) {
+  # Does the line segment from (x1, y1) to (x2, y2) pass through the square with
+  # centre (boxX, boxY) and half-width `halfSize`? Vectorised over all arguments.
+  # Slab method: the segment hits the square if the parameter ranges in which it
+  # lies between the left and right edges, and between the bottom and top edges,
+  # overlap each other and [0, 1].
+  n  <- max(length(x1), length(boxX))
+  if (n == 0) return(logical(0))
+  x1 <- rep_len(x1, n); y1 <- rep_len(y1, n); x2 <- rep_len(x2, n); y2 <- rep_len(y2, n)
+  boxX <- rep_len(boxX, n); boxY <- rep_len(boxY, n)
+
+  slab <- function(start, delta, lower, upper) {
+    tMin <- pmin((lower - start) / delta, (upper - start) / delta)
+    tMax <- pmax((lower - start) / delta, (upper - start) / delta)
+    # A segment parallel to the slab lies either within it for all t, or for none
+    isParallel <- delta == 0
+    isWithin   <- start >= lower & start <= upper
+    tMin[isParallel] <- ifelse(isWithin[isParallel], -Inf, Inf)
+    tMax[isParallel] <- ifelse(isWithin[isParallel], Inf, -Inf)
+    return(list(min = tMin, max = tMax))
+  }
+  tx <- slab(x1, x2 - x1, boxX - halfSize, boxX + halfSize)
+  ty <- slab(y1, y2 - y1, boxY - halfSize, boxY + halfSize)
+  return(pmax(tx$min, ty$min, 0) <= pmin(tx$max, ty$max, 1))
+}
+
+.procSegmentsCross <- function(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+  # Do the line segments a and b properly cross? Vectorised over all arguments.
+  # Segments that only share an end point (e.g., two paths into the same node) do not cross.
+  orientation <- function(px, py, qx, qy, rx, ry) sign((qx - px) * (ry - py) - (qy - py) * (rx - px))
+  return(
+    orientation(bx1, by1, bx2, by2, ax1, ay1) * orientation(bx1, by1, bx2, by2, ax2, ay2) < 0 &
+    orientation(ax1, ay1, ax2, ay2, bx1, by1) * orientation(ax1, ay1, ax2, ay2, bx2, by2) < 0
+  )
 }
 
 .procLavToGraph <- function(container, type, estimates, options) {
@@ -3155,6 +3496,9 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   if (!.procCheckGraph(graph)) return()
   
   if (type == "conceptual") {
+    # Covariates are statistical controls, not part of the conceptual model, so they are not shown
+    if (any(igraph::V(graph)$isCov))
+      graph <- igraph::delete_vertices(graph, igraph::V(graph)[isCov])
     graph <- .procGraphLayoutConceptual(graph)
   } else {
     graph <- .procGraphLayoutStatistical(graph)
@@ -3186,10 +3530,11 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     edgeLabels <- if (estimates && !is.null(igraph::E(graph)$parEst)) round(as.numeric(igraph::E(graph)$parEst), 3) else igraph::E(graph)$parName
 
     resCovGraph <- igraph::as.directed(container[["resCovGraph"]]$object, mode = "arbitrary")
+    resCovGraph <- .procResCovGraphWithoutCovariates(resCovGraph, igraph::V(graph)$name[igraph::V(graph)$isCov %in% TRUE])
   }
 
   # Node size (scales with number of nodes automatically)
-  nodeSize <- 0.625
+  nodeSize <- .procPathPlotNodeSize()
 
   # Create variable for margin around edge ends (no margin for helper nodes)
   endCaps <- rep(ggraph::square(nodeSize, unit = "native"), length(igraph::E(graph)))
@@ -3204,8 +3549,10 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   # Create node type variable for coloring
   nodeType <- ifelse(igraph::V(graph)$isMed, "Mediator",
     ifelse(igraph::V(graph)$isInt | igraph::V(graph)$isPartOfInt, "Moderator",
-      ifelse(igraph::V(graph)$isExo, "Independent",
-        ifelse(igraph::V(graph)$isDep, "Dependent", NA)
+      ifelse(igraph::V(graph)$isCov, "Covariate",
+        ifelse(igraph::V(graph)$isExo, "Independent",
+          ifelse(igraph::V(graph)$isDep, "Dependent", NA)
+        )
       )
     )
   )
@@ -3215,8 +3562,15 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 
   nodeTypeLevels <- unique(na.omit(nodeType))
   if (options[["useColorPalette"]]) {
-    typeCols <- colorFun(length(nodeTypeLevels))
-    names(typeCols) <- nodeTypeLevels
+    # colorFun interpolates the palette, so each colour depends on the number of
+    # node types. Covariates therefore get a fixed light grey outside the palette:
+    # adding covariates, or dropping them in the conceptual plot, must not
+    # recolour the other node types
+    paletteLevels <- nodeTypeLevels[nodeTypeLevels != "Covariate"]
+    typeCols <- c(colorFun(length(paletteLevels)), "#D9D9D9")
+    names(typeCols) <- c(paletteLevels, "Covariate")
+    # Same order as nodeTypeLevels, which labels the legend
+    typeCols <- typeCols[nodeTypeLevels]
     igraph::V(graph)$nodeFill <- ifelse(is.na(nodeType), "transparent", typeCols[nodeType])
   } else {
     igraph::V(graph)$nodeFill <- "transparent"
@@ -3234,6 +3588,25 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     layout[,2] <- layout[,2] * yScale
   }
   
+  # Labels of covariate paths sit a third of the way along the path, where the
+  # paths of different covariates are apart, rather than in the middle of the
+  # plot where they cross the other paths. On short paths, they keep clear of
+  # the covariate, at most halfway along the path.
+  isCovPath <- igraph::E(graph)$source %in% igraph::V(graph)$name[igraph::V(graph)$isCov %in% TRUE]
+  pathLength <- sqrt(
+    (layout[igraph::E(graph)$target, 1] - layout[igraph::E(graph)$source, 1])^2 +
+    (layout[igraph::E(graph)$target, 2] - layout[igraph::E(graph)$source, 2])^2
+  )
+  labelPos <- ifelse(isCovPath, pmin(0.5, pmax(0.35, (nodeSize / 2 + 0.3) / pathLength)), 0.5)
+  # Only plots with covariate paths map label_pos. In other plots every label
+  # sits halfway (ggraph's default), and leaving the mapping out keeps their
+  # plot structure unchanged, which the plot tests compare.
+  edgeMapping <- if (any(isCovPath)) {
+    ggplot2::aes(label = edgeLabels, end_cap = endCaps, label_pos = labelPos)
+  } else {
+    ggplot2::aes(label = edgeLabels, end_cap = endCaps)
+  }
+
   xRange <- diff(range(layout[,1], na.rm = TRUE))
   yRange <- diff(range(layout[,2], na.rm = TRUE))
 
@@ -3259,10 +3632,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     # Add edges between nodes
     ggraph::geom_edge_link(
       data = ggraph::get_edges()(plotLayout),
-      ggplot2::aes(
-        label = edgeLabels,
-        end_cap = endCaps
-      ),
+      edgeMapping,
       edge_width = 0.9,
       color = "black",
       arrow = ggplot2::arrow(length = grid::unit(0.05, "native")),
@@ -3449,6 +3819,8 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 .procModelIncompleteMsg <- function() gettext("At least one model is incomplete or no model is specified. Please add at least one model and complete specified models.")
 
 .procInformationCriteriaMsg <- function() gettext("The AIC, BIC and additional information criteria are only available with ML-type estimators.")
+
+.procIncomparableModelsMsg <- function() gettext("The models differ in the variables they describe or in the cases used, so their information criteria and log-likelihoods cannot be compared. With 'Independent variables' selected under 'Residual Covariances', a model also describes its independent variables, moderators, and covariates; otherwise only its mediators and dependent variables.")
 
 .procCausalAssumptionsMsg <- function() gettext(
   "<b>Important</b>: Parameter estimates can only be interpreted as causal effects if all confounding effects are accounted for and if the causal effect directions are correctly specified."

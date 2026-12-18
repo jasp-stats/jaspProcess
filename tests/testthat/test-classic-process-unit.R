@@ -839,6 +839,255 @@ test_that("Test that .procSafeFactorLevels only relabels declared factor columns
   expect_identical(result[["Z"]], c("e f", "g h"))
 })
 
+test_that("Test that .procCheckFactorLevels rejects levels that clash with the interaction separator", {
+  dataset <- data.frame(
+    ok    = c("ctrl", "treat_A", "_treat", "a b"),
+    dbl   = c("ctrl", "treat__A", "treat__B", "ctrl"),
+    trail = c("ctrl", "treat_", "ctrl", "ctrl"),
+    space = c("ctrl", "treat _", "ctrl", "ctrl"),
+    stringsAsFactors = FALSE
+  )
+  expect_silent(jaspProcess:::.procCheckFactorLevels(dataset, "ok"))
+  expect_error(jaspProcess:::.procCheckFactorLevels(dataset, c("ok", "dbl")), "treat__A, treat__B", class = "validationError")
+  expect_error(jaspProcess:::.procCheckFactorLevels(dataset, "trail"), "treat_\\.", class = "validationError")
+  # Also after the name-safe relabelling ("treat _" -> "treat._" ends with "_")
+  expect_error(jaspProcess:::.procCheckFactorLevels(dataset, "space"), "treat _", class = "validationError")
+})
+
+# Covariates in the Hayes configuration input ------------------------------
+
+createDummyGraphModelMediationCovariates <- function() {
+  # Simple mediation (X = contGamma, M = contcor1, Y = contNormal) with two covariates
+  edgeList <- matrix(c("contGamma", "contNormal",
+                       "contGamma", "contcor1",
+                       "contcor1", "contNormal"
+  ), ncol = 2, byrow = TRUE)
+  graph <- create_graph_from_edgeList(edgeList)
+  return(jaspProcess:::.procGraphAddCovariates(graph, c("contcor2", "debCollin1")))
+}
+
+test_that("Test that .procGraphAddCovariates works", {
+  graph <- createDummyGraphModelMediationCovariates()
+  edges <- paste(igraph::E(graph)$source, igraph::E(graph)$target, sep = "->")
+
+  # Covariates enter the mediator and outcome equations, but not the equation of X
+  expect_setequal(edges, c(
+    "contGamma->contNormal", "contGamma->contcor1", "contcor1->contNormal",
+    "contcor2->contNormal", "contcor2->contcor1", "debCollin1->contNormal", "debCollin1->contcor1"
+  ))
+  expect_equal(igraph::V(graph)[isCov]$name, c("contcor2", "debCollin1"))
+  # Covariates are exogenous but they are not treatment variables
+  expect_true(all(igraph::V(graph)[isCov]$isExo))
+  expect_equal(igraph::V(graph)[isTreat]$name, "contGamma")
+  expect_equal(igraph::V(graph)[isMed]$name, "contcor1")
+})
+
+test_that("Test that .procGraphAddCovariates works - no covariates", {
+  graph <- createDummyGraphModelModeratedMediation()
+  expect_identical(jaspProcess:::.procGraphAddCovariates(graph, character(0)), graph)
+  expect_false(any(igraph::V(graph)$isCov))
+})
+
+test_that("Test that .procGraphAddCovariates works - moderated mediation", {
+  graph <- jaspProcess:::.procGraphAddCovariates(createDummyGraphModelModeratedMediation(), "debCollin1")
+
+  # No edges into moderators or interaction terms
+  expect_setequal(igraph::E(graph)[.from("debCollin1")]$target, c("contNormal", "contcor1"))
+  # Moderation structure is unchanged
+  expect_true(igraph::E(graph)[source == "contGamma" & target == "contNormal"]$isMod)
+  expect_equal(igraph::V(graph)[isTreat]$name, "contGamma")
+})
+
+test_that("Test that .procGraphAddCovariates rejects covariates that are already in the model", {
+  edgeList <- matrix(c("contGamma", "contNormal",
+                       "contGamma", "contcor1",
+                       "contcor1", "contNormal"
+  ), ncol = 2, byrow = TRUE)
+  graph <- create_graph_from_edgeList(edgeList)
+
+  # X, a mediator, or Y as a covariate
+  for (v in c("contGamma", "contcor1", "contNormal")) {
+    expect_error(jaspProcess:::.procGraphAddCovariates(graph, c("contcor2", v)), paste0("Remove ", v, " from the covariates"))
+  }
+  # A moderator as a covariate
+  expect_error(jaspProcess:::.procGraphAddCovariates(createDummyGraphModelModeratedMediation(), "contcor2"), "Remove contcor2 from the covariates")
+})
+
+test_that("Test that .procModelGraphSingleModel adds covariates for Hayes configurations", {
+  modelOptions <- list(
+    inputType = "inputModelNumber",
+    modelNumber = 4,
+    modelNumberIndependent = "contGamma",
+    modelNumberMediators = list("contcor1"),
+    modelNumberModeratorW = "",
+    modelNumberModeratorZ = "",
+    modelNumberCovariates = list("contcor2")
+  )
+  graph <- jaspProcess:::.procModelGraphSingleModel(modelOptions, globalDependent = "contNormal")
+
+  expect_setequal(igraph::E(graph)[.from("contcor2")]$target, c("contNormal", "contcor1"))
+  expect_equal(igraph::V(graph)[isCov]$name, "contcor2")
+
+  # Analyses saved before the option existed have no covariates
+  modelOptions[["modelNumberCovariates"]] <- NULL
+  graph <- jaspProcess:::.procModelGraphSingleModel(modelOptions, globalDependent = "contNormal")
+
+  expect_false(any(igraph::V(graph)$isCov))
+  expect_equal(igraph::ecount(graph), 3)
+})
+
+test_that("Test that .procModelGraphSingleModel does not encode covariate names twice", {
+  # The analysis form sends the variables of a model encoded, older JASP versions sent the plain names
+  testthat::local_mocked_bindings(
+    encodeColNames = function(x, ...) paste0("enc_", x),
+    decodeColNames = function(x, ...) sub("^enc_", "", x),
+    .package = "jaspProcess"
+  )
+  modelOptions <- list(
+    inputType = "inputModelNumber",
+    modelNumber = 4,
+    modelNumberIndependent = "enc_contGamma",
+    modelNumberMediators = list("enc_contcor1"),
+    modelNumberModeratorW = "",
+    modelNumberModeratorZ = "",
+    modelNumberCovariates = list("enc_contcor2", "facGender")
+  )
+  graph <- jaspProcess:::.procModelGraphSingleModel(modelOptions, globalDependent = "enc_contNormal")
+
+  expect_setequal(igraph::V(graph)[isCov]$name, c("enc_contcor2", "enc_facGender"))
+})
+
+test_that("Test that .procGraphAddParNamesSingleModel works - covariates", {
+  graph <- jaspProcess:::.procGraphAddParNamesSingleModel(createDummyGraphModelMediationCovariates())
+  # Covariate paths: f into the mediator, g into the outcome
+  expect_equal(igraph::E(graph)$parSymbol, c("c", "a", "b", "g", "f", "g", "f"))
+  expect_equal(igraph::E(graph)$parName, c("c1", "a1", "b1", "g1", "f1", "g2", "f2"))
+})
+
+test_that("Test that .procRecognizeModelNumber ignores covariates", {
+  edgeList <- matrix(c("contGamma", "contNormal",
+                       "contGamma", "contcor1",
+                       "contcor1", "contNormal"
+  ), ncol = 2, byrow = TRUE)
+  graphMediation <- create_graph_from_edgeList(edgeList)
+
+  expect_equal(
+    jaspProcess:::.procRecognizeModelNumber(createDummyGraphModelMediationCovariates()),
+    jaspProcess:::.procRecognizeModelNumber(graphMediation)
+  )
+  expect_true(4 %in% jaspProcess:::.procRecognizeModelNumber(createDummyGraphModelMediationCovariates()))
+
+  graph_5_14 <- jaspProcess:::.procGraphAddCovariates(createDummyGraphModelModeratedMediation(), "debCollin1")
+  expect_equal(jaspProcess:::.procRecognizeModelNumber(graph_5_14), c(5, 14))
+})
+
+test_that("Test that .procGraphLayoutStatistical places covariates in a row below the diagram", {
+  graph <- jaspProcess:::.procGraphLayoutStatistical(createDummyGraphModelMediationCovariates())
+  covNodes <- igraph::V(graph)[isCov]
+
+  # X is at (0, 0), M at (1, 1) and Y at (2, 0): the covariates are centred below them
+  expect_equal(covNodes$posX, c(0.5, 1.5))
+  expect_equal(covNodes$posY, c(-1, -1))
+  expect_false(anyNA(igraph::V(graph)$posY))
+})
+
+test_that("Test that covariate paths do not run through nodes in the statistical path plot", {
+  # Covariates used to be stacked below X, so that their paths ran through the
+  # covariates above them and through mediators (in model 6, C -> Y lay on top of C -> M2 -> Y)
+  meds <- c("contcor1", "contcor2", "contExpon")
+  covs <- c("debMiss1", "debMiss30", "debMiss80", "contBinom")
+  halfSize <- jaspProcess:::.procPathPlotNodeSize() / 2
+  nTested <- 0
+
+  for (model in jaspProcess:::.procHardCodedModelNumbers()) {
+    # Number of mediators and covariates: up to two covariates, or four with one mediator
+    for (k in list(c(1, 4), c(2, 2), c(3, 2))) {
+      modelOptions <- list(
+        inputType = "inputModelNumber", modelNumber = model, modelNumberIndependent = "contGamma",
+        modelNumberMediators = as.list(meds[seq_len(k[1])]), modelNumberModeratorW = "contWide",
+        modelNumberModeratorZ = "contNarrow", modelNumberCovariates = as.list(covs[seq_len(k[2])])
+      )
+      graph <- jaspProcess:::.procGraphLayoutStatistical(
+        jaspProcess:::.procModelGraphSingleModel(modelOptions, globalDependent = "contNormal")
+      )
+      V <- igraph::V(graph)
+      E <- igraph::E(graph)
+
+      # Skip models that need more mediators than given (placeholders remain)
+      if (!all(V[!isInt]$name %in% c("contGamma", meds, "contWide", "contNarrow", covs, "contNormal"))) next
+
+      pos <- cbind(V$posX, V$posY)
+      rownames(pos) <- V$name
+      # Skip models whose own nodes are drawn on the same spot (some models with
+      # three mediators, independent of covariates)
+      if (anyDuplicated(pos[!V$isCov & !is.na(pos[, 1]), , drop = FALSE]) > 0) next
+
+      config <- sprintf("Model %d with %d mediator(s) and %d covariate(s)", model, k[1], k[2])
+      for (e in which(E$source %in% V$name[V$isCov])) {
+        isOther <- !(V$name %in% c(E$source[e], E$target[e])) & !is.na(pos[, 1])
+        hits <- jaspProcess:::.procSegmentHitsBox(
+          pos[E$source[e], 1], pos[E$source[e], 2], pos[E$target[e], 1], pos[E$target[e], 2],
+          pos[isOther, 1], pos[isOther, 2], halfSize
+        )
+        expect_false(any(hits), label = sprintf("%s: path %s -> %s runs through %s",
+          config, E$source[e], E$target[e], paste(V$name[isOther][hits], collapse = ", ")))
+      }
+
+      # Covariates keep a full step away from all other nodes
+      drawn <- pos[!is.na(pos[, 1]), , drop = FALSE]
+      gap <- pmax(abs(outer(drawn[, 1], drawn[, 1], "-")), abs(outer(drawn[, 2], drawn[, 2], "-")))
+      diag(gap) <- Inf
+      expect_true(all(gap[rownames(drawn) %in% V$name[V$isCov], ] >= 1), label = sprintf("%s: covariates keep their distance", config))
+
+      nTested <- nTested + 1
+    }
+  }
+  expect_gt(nTested, 100)
+})
+
+test_that("Test that .procSegmentHitsBox works", {
+  hits <- function(x1, y1, x2, y2, boxX, boxY) jaspProcess:::.procSegmentHitsBox(x1, y1, x2, y2, boxX, boxY, halfSize = 0.25)
+  # Through the centre, and through a corner
+  expect_true(hits(0, 0, 2, 0, 1, 0))
+  expect_true(hits(0, 0, 2, 2, 1.2, 0.8))
+  # Passing above the box, and ending before it
+  expect_false(hits(0, 0, 2, 0, 1, 0.5))
+  expect_false(hits(0, 0, 0.5, 0, 1, 0))
+  # Vertical segments (parallel to two sides of the box)
+  expect_true(hits(1, -2, 1, 2, 1, 0))
+  expect_false(hits(1.5, -2, 1.5, 2, 1, 0))
+  # Vectorised over boxes
+  expect_equal(hits(0, 0, 2, 0, c(1, 1, 3), c(0, 1, 0)), c(TRUE, FALSE, FALSE))
+})
+
+test_that("Test that .procSegmentsCross works", {
+  cross <- function(a, b) jaspProcess:::.procSegmentsCross(a[1], a[2], a[3], a[4], b[1], b[2], b[3], b[4])
+  expect_true(cross(c(0, 0, 2, 2), c(0, 2, 2, 0)))
+  # Paths into the same node do not cross
+  expect_false(cross(c(0, 0, 1, 1), c(2, 0, 1, 1)))
+  # Parallel paths, and paths that would only cross when extended
+  expect_false(cross(c(0, 0, 2, 0), c(0, 1, 2, 1)))
+  expect_false(cross(c(0, 0, 1, 1), c(3, 0, 2, 1)))
+})
+
+test_that("Test that .procResCovGraphWithoutCovariates works", {
+  resCovGraph <- jaspProcess:::.procResCovGraphSingleModel(
+    createDummyGraphModelMediationCovariates(),
+    list(independentCovariances = TRUE, mediatorCovariances = TRUE, dependentCovariances = TRUE)
+  )
+  covariates <- c("contcor2", "debCollin1")
+  # With independent covariances, the covariates covary with X and with each other
+  expect_true(any(igraph::as_edgelist(resCovGraph) %in% covariates))
+
+  edges <- igraph::as_edgelist(jaspProcess:::.procResCovGraphWithoutCovariates(resCovGraph, covariates))
+  expect_false(any(edges %in% covariates))
+  # The (residual) variances of X, M and Y are kept
+  expect_setequal(paste(edges[, 1], edges[, 2]), c("contGamma contGamma", "contcor1 contcor1", "contNormal contNormal"))
+
+  # Without covariates, nothing changes
+  expect_identical(jaspProcess:::.procResCovGraphWithoutCovariates(resCovGraph, character(0)), resCovGraph)
+})
+
 test_that("Test that .procResiduals works", {
   set.seed(1)
   dat <- data.frame(x = rnorm(100), w = rnorm(100))
