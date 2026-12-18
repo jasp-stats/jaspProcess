@@ -183,7 +183,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     graph <- .procModelGraphInputModelNumber(graph, modelOptions, globalDependent)
     covariates <- unlist(modelOptions[["modelNumberCovariates"]])
     if (length(covariates) > 0)
-      graph <- .procGraphAddCovariates(graph, encodeColNames(covariates))
+      graph <- .procGraphAddCovariates(graph, .procEncodeColNames(covariates))
   }
 
   if (!igraph::is_dag(graph)) stop(.procDagMsg())

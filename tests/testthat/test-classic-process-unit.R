@@ -936,6 +936,27 @@ test_that("Test that .procModelGraphSingleModel adds covariates for Hayes config
   expect_equal(igraph::ecount(graph), 3)
 })
 
+test_that("Test that .procModelGraphSingleModel does not encode covariate names twice", {
+  # The analysis form sends the variables of a model encoded, older JASP versions sent the plain names
+  testthat::local_mocked_bindings(
+    encodeColNames = function(x, ...) paste0("enc_", x),
+    decodeColNames = function(x, ...) sub("^enc_", "", x),
+    .package = "jaspProcess"
+  )
+  modelOptions <- list(
+    inputType = "inputModelNumber",
+    modelNumber = 4,
+    modelNumberIndependent = "enc_contGamma",
+    modelNumberMediators = list("enc_contcor1"),
+    modelNumberModeratorW = "",
+    modelNumberModeratorZ = "",
+    modelNumberCovariates = list("enc_contcor2", "facGender")
+  )
+  graph <- jaspProcess:::.procModelGraphSingleModel(modelOptions, globalDependent = "enc_contNormal")
+
+  expect_setequal(igraph::V(graph)[isCov]$name, c("enc_contcor2", "enc_facGender"))
+})
+
 test_that("Test that .procGraphAddParNamesSingleModel works - covariates", {
   graph <- jaspProcess:::.procGraphAddParNamesSingleModel(createDummyGraphModelMediationCovariates())
   # Covariate paths: f into the mediator, g into the outcome
