@@ -1670,6 +1670,26 @@ test_that("Covariates do not change the node colours of the other variables in p
   expect_false("#D9D9D9" %in% conceptFills)
 })
 
+test_that("Statistical path plot with covariates works", {
+  # Covariates sit in a row below the model, and their variances and covariances
+  # are not drawn, even with those plot options on
+  options <- getOptionsClassical()
+  options$covariates <- list("contcor1", "contcor2", "debMiss1")
+  options$statisticalPathPlotsParameterEstimates <- TRUE
+  options$processModels <- list(getProcessModel(list()))
+  options$processModels[[1]]$inputType <- "inputModelNumber"
+  options$processModels[[1]]$modelNumber <- 4
+  options$processModels[[1]]$modelNumberIndependent <- "contcor2"
+  options$processModels[[1]]$modelNumberMediators <- list("contcor1")
+  options$processModels[[1]]$modelNumberCovariates <- list("debMiss1", "facGender")
+  set.seed(1)
+  results <- jaspTools::runAnalysis("ClassicProcess", "debug.csv", options)
+
+  plotName <- results[["results"]][["pathPlotContainer"]][["collection"]][["pathPlotContainer_Model 1"]][["collection"]][["pathPlotContainer_Model 1_statPathPlot"]][["data"]]
+  testPlot <- results[["state"]][["figures"]][[plotName]][["obj"]]
+  jaspTools::expect_equal_plots(testPlot, "statistical-path-plot-covariates")
+})
+
 test_that("Residual plots work", {
   options <- getOptionsClassical()
   options$dependent <- "contNormal"
