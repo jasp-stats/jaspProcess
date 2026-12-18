@@ -1,0 +1,337 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": 0.03512911066656965,
+      "ci.upper": 1.184254614206623,
+      "contcor2": "",
+      "est": 0.6096918624365963,
+      "est.std": 0.5789451041397382,
+      "facExperimexperimental": "0",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "contNormal",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.03754412372251004,
+      "se": 0.2931496478007272,
+      "z": 2.079797356096581
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.2376554236406282,
+      "ci.upper": 0.932487101523307,
+      "contcor2": "",
+      "est": 0.3474158389413394,
+      "est.std": 0.32989565950883076,
+      "facExperimexperimental": "1",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "contNormal",
+      "lhs_3": "",
+      "op_2": "→",
+      "op_3": "",
+      "pvalue": 0.24449357389875148,
+      "se": 0.2985112314292177,
+      "z": 1.1638283667853142
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.029194811644016862,
+      "ci.upper": 0.024693112129092476,
+      "contcor2": "",
+      "est": -0.002250849757462194,
+      "est.std": -0.002137339412779795,
+      "facExperimexperimental": "0",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.8699422510135728,
+      "se": 0.013747171937385182,
+      "z": -0.163731840098766
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.05766427719296945,
+      "ci.upper": 0.07366281873700578,
+      "contcor2": "",
+      "est": 0.007999270772018167,
+      "est.std": 0.0075958675775004755,
+      "facExperimexperimental": "1",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.8112863281800675,
+      "se": 0.033502425801154166,
+      "z": 0.23876691256615187
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.01353375962644413,
+      "ci.upper": 0.012645258283477285,
+      "contcor2": "16",
+      "est": -0.0004442506714834234,
+      "est.std": -0.0004218471118152177,
+      "facExperimexperimental": "0",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.9469637634746106,
+      "se": 0.006678443613356719,
+      "z": -0.06652009018911731
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.04285948786038062,
+      "ci.upper": 0.04601712323792224,
+      "contcor2": "16",
+      "est": 0.0015788176887708073,
+      "est.std": 0.0014991979187488835,
+      "facExperimexperimental": "1",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.9444848161975723,
+      "se": 0.02267302149410659,
+      "z": 0.06963419891703407
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.02139557872936592,
+      "ci.upper": 0.024747340761957712,
+      "contcor2": "50",
+      "est": 0.0016758810162958973,
+      "est.std": 0.0015913663430371552,
+      "facExperimexperimental": "0",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.8867883494129538,
+      "se": 0.011771369233132115,
+      "z": 0.14236925060331154
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.06943909539893349,
+      "ci.upper": 0.05752730431950508,
+      "contcor2": "50",
+      "est": -0.005955895539714201,
+      "est.std": -0.0056555397503666414,
+      "facExperimexperimental": "1",
+      "facGender": "m",
+      "lhs_1": "facGender",
+      "lhs_2": "debCollin1",
+      "lhs_3": "contNormal",
+      "op_2": "→",
+      "op_3": "→",
+      "pvalue": 0.854106977524139,
+      "se": 0.03238998285681098,
+      "z": -0.18388078703356872
+    },
+    {
+      "ci.lower": null,
+      "ci.upper": null,
+      "contcor2": "84",
+      "est": null,
+      "est.std": null,
+      "facExperimexperimental": null,
+      "facGender": null,
+      "lhs_1": null,
+      "lhs_2": null,
+      "lhs_3": null,
+      "op_2": null,
+      "op_3": null,
+      "pvalue": null,
+      "se": null,
+      "z": null
+    },
+    {
+      "ci.lower": null,
+      "ci.upper": null,
+      "contcor2": "84",
+      "est": null,
+      "est.std": null,
+      "facExperimexperimental": null,
+      "facGender": null,
+      "lhs_1": null,
+      "lhs_2": null,
+      "lhs_3": null,
+      "op_2": null,
+      "op_3": null,
+      "pvalue": null,
+      "se": null,
+      "z": null
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    },
+    {
+      "cols": [
+        "est.std"
+      ],
+      "myOrder": 44,
+      "rows": [
+        "facGender__contNormal.facGender__m.facExperimexperimental__0",
+        "facGender__contNormal.facGender__m.facExperimexperimental__1",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__0.contcor2__16",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__0.contcor2__50",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__0.contcor2__84",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__1.contcor2__16",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__1.contcor2__50",
+        "facGender__debCollin1__contNormal.facGender__m.facExperimexperimental__1.contcor2__84"
+      ],
+      "symbol": 0,
+      "text": "Partially standardized estimate because effect involves categorical predictor."
+    }
+  ],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_3",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facGender",
+        "title": "facGender",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "facExperimexperimental",
+        "title": "facExperimexperimental",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "contcor2",
+        "title": "contcor2",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

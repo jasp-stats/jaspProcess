@@ -1,0 +1,119 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 1.6724803566297752,
+      "ci.upper": 2.955178331120155,
+      "est": 2.313829343874965,
+      "lhs": "contGamma",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contGamma",
+      "se": 0.3272248838774942,
+      "z": 7.071067812621524
+    },
+    {
+      "ci.lower": 0.7985084370012046,
+      "ci.upper": 1.4109193098289903,
+      "est": 1.1047138734150974,
+      "lhs": "contNormal",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contNormal",
+      "se": 0.15623013424185464,
+      "z": 7.071067811443641
+    },
+    {
+      "ci.lower": 0.0046710827827508294,
+      "ci.upper": 0.008253539457932805,
+      "est": 0.006462311120341817,
+      "lhs": "debCollin1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1",
+      "se": 0.0009139088022636994,
+      "z": 7.071067818074456
+    },
+    {
+      "ci.lower": 0.7215418208960989,
+      "ci.upper": 1.274923645262321,
+      "est": 0.9982327330792099,
+      "lhs": "contcor2",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contcor2",
+      "se": 0.14117142680458097,
+      "z": 7.071067819276426
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_covariancesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual covariances"
+}

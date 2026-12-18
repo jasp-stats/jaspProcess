@@ -1,0 +1,165 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.17861591655540007,
+      "ci.upper": 0.09606624181907394,
+      "est": -0.04127483736816307,
+      "est.std": -0.059759268589491044,
+      "lhs": "contGamma",
+      "op": "→",
+      "pvalue": 0.555845159923738,
+      "rhs": "contNormal",
+      "se": 0.07007326678988285,
+      "z": -0.5890240209854511
+    },
+    {
+      "ci.lower": -2.8567415783233456,
+      "ci.upper": 2.2692686392046624,
+      "est": -0.2937364695593415,
+      "est.std": -0.02277801735338289,
+      "lhs": "debCollin1",
+      "op": "→",
+      "pvalue": 0.8222716585728576,
+      "rhs": "contNormal",
+      "se": 1.3076796966580315,
+      "z": -0.22462417234895396
+    },
+    {
+      "ci.lower": -0.17501035697572626,
+      "ci.upper": 0.23881414719348076,
+      "est": 0.03190189510887727,
+      "est.std": 0.030266303005352935,
+      "lhs": "contcor2",
+      "op": "→",
+      "pvalue": 0.7625081406191088,
+      "rhs": "contNormal",
+      "se": 0.10556941541615102,
+      "z": 0.30218880139783943
+    },
+    {
+      "ci.lower": -2.058676232083048,
+      "ci.upper": 2.7832410147050215,
+      "est": 0.36228239131098655,
+      "est.std": 0.02806862769550928,
+      "lhs": "debCollin1:contcor2",
+      "op": "→",
+      "pvalue": 0.7692949767348025,
+      "rhs": "contNormal",
+      "se": 1.2352056683134223,
+      "z": 0.2932972221586832
+    },
+    {
+      "ci.lower": -0.019996427182112267,
+      "ci.upper": 0.0009878221659770214,
+      "est": -0.009504302508067622,
+      "est.std": -0.17745249287379766,
+      "lhs": "contGamma",
+      "op": "→",
+      "pvalue": 0.07582600677265283,
+      "rhs": "debCollin1",
+      "se": 0.005353223200428777,
+      "z": -1.7754354997389903
+    },
+    {
+      "ci.lower": -0.015698756343162416,
+      "ci.upper": 0.01593888525894755,
+      "est": 0.00012006445789256786,
+      "est.std": 0.0014801722660138235,
+      "lhs": "contcor1",
+      "op": "→",
+      "pvalue": 0.9881310447422629,
+      "rhs": "debCollin1",
+      "se": 0.00807097524537789,
+      "z": 0.014876078075115736
+    },
+    {
+      "ci.lower": -0.014556304441320306,
+      "ci.upper": 0.0065428603559413365,
+      "est": -0.004006722042689485,
+      "est.std": -0.07531473094421431,
+      "lhs": "contGamma:contcor1",
+      "op": "→",
+      "pvalue": 0.4566390043204931,
+      "rhs": "debCollin1",
+      "se": 0.005382538904716915,
+      "z": -0.7443925838006016
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

@@ -1,0 +1,148 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "MoodDisturb": "16",
+      "ci.lower": -0.1916464866885703,
+      "ci.upper": 0.061583128329366243,
+      "est": -0.07404449159216205,
+      "label": "(c1 ＋ c3 ✻ −0.867) ＋ a1 ✻ b1 ＋ a2 ✻ b2 ＋ a3 ✻ b3",
+      "lbl": "Total",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "op": "→",
+      "pvalue": 0.2774336193127771,
+      "se": 0.06817449311857894,
+      "z": -1.0861025613109165
+    },
+    {
+      "MoodDisturb": "50",
+      "ci.lower": -0.17471972483993586,
+      "ci.upper": 0.04470078446089663,
+      "est": -0.07067571757887058,
+      "label": "(c1 ＋ c3 ✻ −0.27) ＋ a1 ✻ b1 ＋ a2 ✻ b2 ＋ a3 ✻ b3",
+      "lbl": "Total",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "op": "→",
+      "pvalue": 0.19900439870289643,
+      "se": 0.05502654143349453,
+      "z": -1.2843932352951848
+    },
+    {
+      "MoodDisturb": "84",
+      "ci.lower": -0.20748630737962206,
+      "ci.upper": 0.09354858498465266,
+      "est": -0.06360524213723873,
+      "label": "(c1 ＋ c3 ✻ 0.983) ＋ a1 ✻ b1 ＋ a2 ✻ b2 ＋ a3 ✻ b3",
+      "lbl": "Total",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "op": "→",
+      "pvalue": 0.3578318236480804,
+      "se": 0.06917339881274144,
+      "z": -0.9195043648126036
+    },
+    {
+      "MoodDisturb": "",
+      "ci.lower": -0.044617866090563264,
+      "ci.upper": 0.0910206356310789,
+      "est": 0.022826432463410207,
+      "label": "a1 ✻ b1 ＋ a2 ✻ b2 ＋ a3 ✻ b3",
+      "lbl": "Total indirect",
+      "lhs_1": "Age",
+      "lhs_2": "Fatigue",
+      "op": "→",
+      "pvalue": 0.43343471671762224,
+      "se": 0.029140337112733367,
+      "z": 0.7833276730843244
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are bias-corrected percentile bootstrapped. Standard errors, <em>z<\/em>-values and <em>p<\/em>-values are not bootstrapped."
+    }
+  ],
+  "name": "parEstContainer_Model 1_totalEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "combine": true,
+        "name": "lbl",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "MoodDisturb",
+        "title": "MoodDisturb",
+        "type": "string"
+      },
+      {
+        "name": "label",
+        "title": "Label",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Total effects"
+}

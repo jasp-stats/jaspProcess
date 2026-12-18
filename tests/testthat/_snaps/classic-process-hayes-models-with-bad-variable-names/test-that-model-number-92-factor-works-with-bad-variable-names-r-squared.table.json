@@ -1,0 +1,38 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "__var__": "M",
+      "rsq_1": 0.06632955902820437
+    },
+    {
+      "__var__": "jasp",
+      "rsq_1": 0.0155883226621929
+    },
+    {
+      "__var__": "Z",
+      "rsq_1": 0.0529319488579314
+    }
+  ],
+  "footnotes": [],
+  "name": "rSquaredTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "__var__",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "rsq_1",
+        "overTitle": "R²",
+        "title": "Model 1",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "R-squared"
+}

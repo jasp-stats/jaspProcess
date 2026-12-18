@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.97.1\n"
-"POT-Creation-Date: 2026-11-14 03:46\n"
+"POT-Creation-Date: 2026-12-12 03:47\n"
 "PO-Revision-Date: 2026-11-12 10:41+0000\n"
 "Last-Translator: Fahad Mahfouz Al-Subhi "
 "<fahadalsubhi@users.noreply.hosted.weblate.org>\n"
@@ -343,9 +343,10 @@ msgstr "تقدير معياري جزئيًا لأن الأثر يتضمن متغ
 msgid "Moderation effect estimates are based on mean-centered variables."
 msgstr "تستند تقديرات أثر التعديل إلى متغيرات متمركزة حول متوسطاتها."
 
+#, fuzzy
 msgid ""
 "Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values "
-"and <em>p</em>-values are based on the delta method."
+"and <em>p</em>-values are not bootstrapped."
 msgstr ""
 "فترات الثقة محسوبة بالبوتستراب بطريقة %s. تستند الأخطاء المعيارية وقيم "
 "<em>z</em> وقيم <em>p</em> إلى طريقة دلتا."

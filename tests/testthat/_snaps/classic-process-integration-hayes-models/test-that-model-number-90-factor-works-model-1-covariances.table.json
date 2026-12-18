@@ -1,0 +1,240 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": 0.09222634604857735,
+      "ci.upper": 0.19777361339722657,
+      "est": 0.14499997972290196,
+      "lhs": "facGenderm:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 7.237812171823066e-08,
+      "rhs": "facGenderm",
+      "se": 0.02692581807145249,
+      "z": 5.385165246906092
+    },
+    {
+      "ci.lower": -0.13167338113149457,
+      "ci.upper": 0.0006160192934701603,
+      "est": -0.0655286809190122,
+      "lhs": "contcor2:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 0.052172164860998294,
+      "rhs": "facGenderm",
+      "se": 0.03374791615265553,
+      "z": -1.941710433989446
+    },
+    {
+      "ci.lower": -0.009656574513489516,
+      "ci.upper": 0.08965654112217401,
+      "est": 0.03999998330434225,
+      "lhs": "facExperimexperimental",
+      "op": "↔",
+      "pvalue": 0.1143784585186014,
+      "rhs": "facGenderm",
+      "se": 0.0253354440232149,
+      "z": 1.5788151677030098
+    },
+    {
+      "ci.lower": 0.18070479254377317,
+      "ci.upper": 0.31929513457803627,
+      "est": 0.24999996356090473,
+      "lhs": "facGenderm",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "facGenderm",
+      "se": 0.03535532875283579,
+      "z": 7.071068842510838
+    },
+    {
+      "ci.lower": 0.7485414070036239,
+      "ci.upper": 1.3226303898734506,
+      "est": 1.0355858984385373,
+      "lhs": "contNormal",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "contNormal",
+      "se": 0.14645396226618643,
+      "z": 7.071067811441763
+    },
+    {
+      "ci.lower": 0.004806628019253165,
+      "ci.upper": 0.00849304025033818,
+      "est": 0.006649834134795672,
+      "lhs": "debCollin1",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "debCollin1",
+      "se": 0.0009404285640356056,
+      "z": 7.071067797281307
+    },
+    {
+      "ci.lower": 0.27339799278792676,
+      "ci.upper": 0.5777096251333311,
+      "est": 0.42555380896062894,
+      "lhs": "contcor2:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 4.212956805638157e-08,
+      "rhs": "contcor2",
+      "se": 0.07763194496066655,
+      "z": 5.481684236769316
+    },
+    {
+      "ci.lower": -0.06624692879582722,
+      "ci.upper": 0.0716770413956841,
+      "est": 0.0027150562999284393,
+      "lhs": "facExperimexperimental",
+      "op": "↔",
+      "pvalue": 0.9384927346229728,
+      "rhs": "contcor2",
+      "se": 0.03518533281209196,
+      "z": 0.07716443423821671
+    },
+    {
+      "ci.lower": 0.7091105076656674,
+      "ci.upper": 1.2539762119746831,
+      "est": 0.9815433598201753,
+      "lhs": "contcor2",
+      "op": "↔",
+      "pvalue": 1.6469048347289572e-12,
+      "rhs": "contcor2",
+      "se": 0.13899890727759465,
+      "z": 7.061518533091311
+    },
+    {
+      "ci.lower": 0.09216784238455754,
+      "ci.upper": 0.19818562352784846,
+      "est": 0.145176732956203,
+      "lhs": "facGenderm:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 7.97024879428676e-08,
+      "rhs": "facExperimexperimental",
+      "se": 0.027045849306299937,
+      "z": 5.367800852250782
+    },
+    {
+      "ci.lower": -0.06670588399271778,
+      "ci.upper": 0.05053432273071655,
+      "est": -0.008085780631000615,
+      "lhs": "contcor2:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 0.7868923950499209,
+      "rhs": "facExperimexperimental",
+      "se": 0.02990876558146225,
+      "z": -0.27034818969634317
+    },
+    {
+      "ci.lower": 0.1803326328230312,
+      "ci.upper": 0.32037534569155796,
+      "est": 0.2503539892572946,
+      "lhs": "facExperimexperimental",
+      "op": "↔",
+      "pvalue": 2.4236168627567167e-12,
+      "rhs": "facExperimexperimental",
+      "se": 0.035725838324878884,
+      "z": 7.0076449146037865
+    },
+    {
+      "ci.lower": -0.10537444984638382,
+      "ci.upper": -0.0003552584172715756,
+      "est": -0.0528648541318277,
+      "lhs": "facGenderm:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 0.04847001332308443,
+      "rhs": "contcor2:facExperimexperimental",
+      "se": 0.02679110235123968,
+      "z": -1.973224298080498
+    },
+    {
+      "ci.lower": 0.3171501278288088,
+      "ci.upper": 0.5596354304152941,
+      "est": 0.43839277912205143,
+      "lhs": "contcor2:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 1.3715695246219184e-12,
+      "rhs": "contcor2:facExperimexperimental",
+      "se": 0.06185963224303569,
+      "z": 7.086895980882699
+    },
+    {
+      "ci.lower": 0.14882847574327157,
+      "ci.upper": 0.2629715028488118,
+      "est": 0.2058999892960417,
+      "lhs": "facGenderm:facExperimexperimental",
+      "op": "↔",
+      "pvalue": 1.5374368445009168e-12,
+      "rhs": "facGenderm:facExperimexperimental",
+      "se": 0.029118654221681098,
+      "z": 7.071068179474214
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    }
+  ],
+  "name": "parEstContainer_Model 1_covariancesTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Residual covariances"
+}

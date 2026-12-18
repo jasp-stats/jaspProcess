@@ -1,0 +1,167 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": 0.07612483354050698,
+      "ci.upper": 0.8874692737676246,
+      "est": 0.4817970536540658,
+      "est.std": 0.4575000302508524,
+      "lhs": "facGenderm",
+      "op": "→",
+      "pvalue": 0.019925203999916707,
+      "rhs": "contNormal",
+      "se": 0.20697942580243803,
+      "z": 2.3277533589929913
+    },
+    {
+      "ci.lower": -2.4747400431372677,
+      "ci.upper": 2.458893513917734,
+      "est": -0.007923264609766747,
+      "est.std": -0.0006144155720691373,
+      "lhs": "debCollin1",
+      "op": "→",
+      "pvalue": 0.9949771229183813,
+      "rhs": "contNormal",
+      "se": 1.258603116172255,
+      "z": -0.006295284437133359
+    },
+    {
+      "ci.lower": -0.13819382704289618,
+      "ci.upper": 0.26788448277108484,
+      "est": 0.06484532786409433,
+      "est.std": 0.06152074426198352,
+      "lhs": "contcor2",
+      "op": "→",
+      "pvalue": 0.5313407976436684,
+      "rhs": "contNormal",
+      "se": 0.10359330911615597,
+      "z": 0.6259605800543091
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.040726368076944915,
+      "ci.upper": 0.02320492527657745,
+      "est": -0.00876072140018373,
+      "est.std": -0.1072775391936008,
+      "lhs": "facGenderm",
+      "op": "→",
+      "pvalue": 0.5911564146814066,
+      "rhs": "debCollin1",
+      "se": 0.016309303093782403,
+      "z": -0.537160990252464
+    },
+    {
+      ".footnotes": {
+        "est.std": [
+          1
+        ]
+      },
+      "ci.lower": -0.6464685827527002,
+      "ci.upper": 0.13026232043796093,
+      "est": -0.25810313115736966,
+      "est.std": -0.25833150262976057,
+      "lhs": "facGenderm",
+      "op": "→",
+      "pvalue": 0.19272190875123663,
+      "rhs": "contcor2",
+      "se": 0.19814927960855802,
+      "z": -1.3025691118698484
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Moderation effect estimates are based on mean-centered variables."
+    },
+    {
+      "cols": [
+        "est.std"
+      ],
+      "myOrder": 109,
+      "rows": [
+        "facGenderm"
+      ],
+      "symbol": 0,
+      "text": "Partially standardized estimate because effect involves categorical predictor."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est.std",
+        "title": "Std. Estimate",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}

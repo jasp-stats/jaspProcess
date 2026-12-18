@@ -91,6 +91,7 @@ test_that("Incomplete Hayes configuration works", {
   # format (720x576), as jasp-stats/jaspProcess#234 does for the classical ones
   skip_on_ci()
   options <- getOptionsBayesian()
+  options$mcmcBurnin <- 100L
   options$standardizedModelEstimates <- FALSE
   options$processModels <- list(getProcessModel(list()))
   options$processModels[[1]]$inputType <- "inputModelNumber"
@@ -198,6 +199,7 @@ test_that("Model summary works for models fitted to different numbers of cases",
 
 test_that("Residual Q-Q plot with credible intervals works", {
   options <- getOptionsBayesian()
+  options$mcmcBurnin <- 100L
   options$dependent <- "contNormal"
   options$covariates <- list("contGamma", "contcor1")
   options$factors <- list()

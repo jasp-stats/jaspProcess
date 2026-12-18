@@ -1,0 +1,118 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "Framing": "Climate",
+      "Skepticism": "16",
+      "ci.lower": -0.5301718765793907,
+      "ci.upper": 0.04901480195107,
+      "est": -0.24057853731416035,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "op_2": "→",
+      "pvalue": 0.10347560925882737,
+      "se": 0.14775441872886733,
+      "z": -1.6282324372012682
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "50",
+      "ci.lower": -0.22546716667482947,
+      "ci.upper": 0.2271520242599917,
+      "est": 0.000842428792581118,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "op_2": "→",
+      "pvalue": 0.9941787730263274,
+      "se": 0.11546620103864758,
+      "z": 0.007295890788847808
+    },
+    {
+      "Framing": "Climate",
+      "Skepticism": "84",
+      "ci.lower": 0.19148249528604178,
+      "ci.upper": 0.7758862267260872,
+      "est": 0.4836843610060645,
+      "lhs_1": "Framing",
+      "lhs_2": "Justification",
+      "op_2": "→",
+      "pvalue": 0.0011772069204325497,
+      "se": 0.14908532402884636,
+      "z": 3.2443459083368724
+    }
+  ],
+  "footnotes": [],
+  "name": "parEstContainer_Model 1_mediationEffectsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs_1",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "lhs_2",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "Framing",
+        "title": "Framing",
+        "type": "string"
+      },
+      {
+        "combine": false,
+        "name": "Skepticism",
+        "title": "Skepticism",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Direct and indirect effects"
+}

@@ -234,9 +234,9 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 
     # Encode variable names if the model is defined through the "Paths" dialog
     if (inputVariables) {
-      dependent       <- encodeColNames(dependent)
-      independent     <- encodeColNames(independent)
-      processVariable <- encodeColNames(processVariable)
+      dependent       <- .procEncodeColNames(dependent)
+      independent     <- .procEncodeColNames(independent)
+      processVariable <- .procEncodeColNames(processVariable)
     }
 
     # Add vertices for independent and dependent var
@@ -431,6 +431,17 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   return(lapply(processRelationships, .procEncodePath))
 }
 
+.procEncodeColNames <- function(varNames) {
+  # The analysis form sends the variables picked in a model's rows encoded (older JASP versions sent the plain names).
+  # Encoding an encoded name again would also encode any column whose name occurs in it, e.g. a column "Encoded".
+  if (length(varNames) == 0)
+    return(varNames)
+
+  isEncoded <- varNames != "" & decodeColNames(varNames, strict = TRUE) != varNames
+  varNames[!isEncoded] <- encodeColNames(varNames[!isEncoded])
+  return(varNames)
+}
+
 .procDecodeVarNames <- function(varNames) {
   # Decode a vector of var names
   encoding <- .procVarEncoding()
@@ -452,23 +463,23 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
   # Apply the JASP coding to X, W, Z, and M if the user has specified the variables and 'vars' still contains the dummy version
   if (independent != "" && encoding$X %in% vars) {
     # Apply JASP encoding:
-    jaspCodedX <- encodeColNames(independent)
+    jaspCodedX <- .procEncodeColNames(independent)
     # Sub the JASP-coded name into 'vars':
     vars       <- gsub(encoding$X, jaspCodedX, vars)
   }
 
   if (all(modW != "") && encoding$W %in% vars) {
-    jaspCodedW <- encodeColNames(modW)
+    jaspCodedW <- .procEncodeColNames(modW)
     vars       <- gsub(encoding$W, jaspCodedW, vars)
   }
 
   if (all(modZ != "") && encoding$Z %in% vars) {
-    jaspCodedZ <- encodeColNames(modZ)
+    jaspCodedZ <- .procEncodeColNames(modZ)
     vars       <- gsub(encoding$Z, jaspCodedZ, vars)
   }
 
   if (length(mediators) > 0 && any(grepl(encoding$M, vars))) {
-    jaspCodedM <- encodeColNames(mediators)
+    jaspCodedM <- .procEncodeColNames(mediators)
 
     ## Find the mediators in 'vars':
     meds <- grep(paste0("^", encoding$M, "\\d?$"), vars, value = TRUE)
@@ -1703,15 +1714,6 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 }
 
 .procBootstrap <- function(fittedModel, samples) {
-  # Run bootstrap, track progress with progress bar
-  # Notes: faulty runs are simply ignored
-  # recommended: add a warning if not all boot samples are successful
-  # fit <- lavBootstrap(fit, samples = 1000)
-  # if (nrow(fit@boot$coef) < 1000)
-  #  tab$addFootnote(gettextf("Not all bootstrap samples were successful: CI based on %.0f samples.", nrow(fit@boot$coef)),
-  #                  "<em>Note.</em>")
-  
-  
   coef_with_callback <- function(lav_object) {
     # Progress bar is ticked every time coef() is evaluated, which happens once on the main object:
     # https://github.com/yrosseel/lavaan/blob/77a568a574e4113245e2f6aff1d7c3120a26dd90/R/lav_bootstrap.R#L107
@@ -2231,9 +2233,13 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
 }
 
 .procBootstrapSamplesFootnote <- function(tbl, procResults, options) {
-  if (options$errorCalculationMethod == "bootstrap" && nrow(procResults@boot$coef) < options$bootstrapSamples) {
-    tab$addFootnote(.procBootstrapFailedSamplesFootnote(nrow(procResults@boot$coef)))
-  }
+  if (options$errorCalculationMethod != "bootstrap") return()
+
+  # lavaan retains failed fits as rows and excludes error.idx from the CI.
+  draws <- procResults@boot$coef
+  successful <- nrow(draws) - length(attr(draws, "error.idx"))
+  if (successful < options$bootstrapSamples)
+    tbl$addFootnote(.procBootstrapFailedSamplesFootnote(successful))
 }
 
 .procPathCoefficientsTable <- function(container, options, procResults, modelIdx) {
@@ -3686,10 +3692,14 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     }
 
     if (options[["statisticalPathPlotsResidualVariances"]]) {
-      p <- p + 
+      # Look up the loop direction now: the plot can be drawn after its data has been decoded,
+      # when the variable names in `source` no longer match the vertex names of `graph`
+      covLoopEdges <- ggraph::get_edges()(covPlotLayout)
+      covLoopEdges$loopDirection <- ifelse(igraph::V(graph)[covLoopEdges$source]$isDep, 45, 135)
+      p <- p +
         ggraph::geom_edge_loop(
-          data = ggraph::get_edges()(covPlotLayout),
-          mapping = ggplot2::aes(label = covEdgeLabels, direction = ifelse(igraph::V(graph)[source]$isDep, 45, 135)),
+          data = covLoopEdges,
+          mapping = ggplot2::aes(label = covEdgeLabels, direction = loopDirection),
           edge_width = 0.9,
           color = "black",
           alpha = 0.5,

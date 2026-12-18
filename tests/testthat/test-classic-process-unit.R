@@ -1,5 +1,8 @@
 # Unit tests for Classic Process analysis
 
+installJaspProcessForUnitTests()
+localPlainColumnNames()
+
 # Helper functions --------------------------------------------------------
 
 create_graph_from_edgeList <- function(edgeList) {
@@ -1111,4 +1114,19 @@ test_that("Test that .procBootstrappedCiFootnote works", {
     "Confidence intervals are percentile bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are not bootstrapped."
   )
   expect_false(grepl("delta method", footnote))
+})
+
+test_that("Bootstrap footnotes count the rows used by lavaan", {
+  draws <- matrix(1, nrow = 5, ncol = 2)
+  notes <- character()
+  table <- list(addFootnote = function(text) notes <<- c(notes, text))
+  options <- list(errorCalculationMethod = "bootstrap", bootstrapSamples = 5L)
+  loadNamespace("lavaan")
+  fit <- methods::new("lavaan", boot = list(coef = draws))
+  jaspProcess:::.procBootstrapSamplesFootnote(table, fit, options)
+  expect_length(notes, 0L)
+
+  attr(fit@boot$coef, "error.idx") <- c(2L, 4L)
+  jaspProcess:::.procBootstrapSamplesFootnote(table, fit, options)
+  expect_equal(notes, jaspProcess:::.procBootstrapFailedSamplesFootnote(3L))
 })

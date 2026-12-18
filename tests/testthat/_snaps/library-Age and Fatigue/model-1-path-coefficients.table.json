@@ -1,0 +1,188 @@
+{
+  "casesAcrossColumns": false,
+  "data": [
+    {
+      "ci.lower": -0.18370873215732822,
+      "ci.upper": 0.014420139828912102,
+      "est": -0.09197858390561629,
+      "label": "c1",
+      "lhs": "Age",
+      "op": "→",
+      "pvalue": 0.0738508871398662,
+      "rhs": "Fatigue",
+      "se": 0.05145551201571311,
+      "z": -1.7875360734439594
+    },
+    {
+      "ci.lower": -0.07240153116492232,
+      "ci.upper": 0.12568724712087712,
+      "est": 0.021920619564717393,
+      "label": "b1",
+      "lhs": "AudAttention",
+      "op": "→",
+      "pvalue": 0.646952892940774,
+      "rhs": "Fatigue",
+      "se": 0.04786168046872305,
+      "z": 0.4579993713142232
+    },
+    {
+      "ci.lower": 0.1388593914325024,
+      "ci.upper": 0.33432988160085375,
+      "est": 0.2348883481972624,
+      "label": "b2",
+      "lhs": "HearImpair",
+      "op": "→",
+      "pvalue": 5.958302649045066e-07,
+      "rhs": "Fatigue",
+      "se": 0.04704764091039353,
+      "z": 4.992563785389971
+    },
+    {
+      "ci.lower": -0.42428674161404123,
+      "ci.upper": -0.18897181429901586,
+      "est": -0.3010261375694608,
+      "label": "b3",
+      "lhs": "Memory",
+      "op": "→",
+      "pvalue": 5.386779911020767e-11,
+      "rhs": "Fatigue",
+      "se": 0.04588929187550304,
+      "z": -6.55983401064763
+    },
+    {
+      "ci.lower": 0.21272854835481836,
+      "ci.upper": 0.4303893363511749,
+      "est": 0.320541227854643,
+      "label": "c2",
+      "lhs": "MoodDisturb",
+      "op": "→",
+      "pvalue": 3.123079572731058e-11,
+      "rhs": "Fatigue",
+      "se": 0.04826957215826884,
+      "z": 6.640647793679119
+    },
+    {
+      "ci.lower": -0.08658079003931314,
+      "ci.upper": 0.09549977607758268,
+      "est": 0.005642837543201795,
+      "label": "c3",
+      "lhs": "Age:MoodDisturb",
+      "op": "→",
+      "pvalue": 0.9047700473396925,
+      "rhs": "Fatigue",
+      "se": 0.04716599531757221,
+      "z": 0.11963783452905305
+    },
+    {
+      "ci.lower": -0.3990407362115761,
+      "ci.upper": -0.19755203151919978,
+      "est": -0.29610442277511495,
+      "label": "a1",
+      "lhs": "Age",
+      "op": "→",
+      "pvalue": 2.1324957755197715e-07,
+      "rhs": "AudAttention",
+      "se": 0.05708146342708419,
+      "z": -5.187400690126988
+    },
+    {
+      "ci.lower": 0.11087309541532782,
+      "ci.upper": 0.35455688005522,
+      "est": 0.23629194173505938,
+      "label": "a2",
+      "lhs": "Age",
+      "op": "→",
+      "pvalue": 4.71849225680554e-05,
+      "rhs": "HearImpair",
+      "se": 0.05806911271996767,
+      "z": 4.069150201666641
+    },
+    {
+      "ci.lower": -0.03561335243957836,
+      "ci.upper": 0.2009538112505659,
+      "est": 0.08698579874625013,
+      "label": "a3",
+      "lhs": "Age",
+      "op": "→",
+      "pvalue": 0.14399101964695182,
+      "rhs": "Memory",
+      "se": 0.05953490785271038,
+      "z": 1.461088996080306
+    }
+  ],
+  "footnotes": [
+    {
+      "cols": null,
+      "myOrder": 0,
+      "rows": null,
+      "symbol": "<em>Note.<\/em>",
+      "text": "Confidence intervals are bias-corrected percentile bootstrapped. Standard errors, <em>z<\/em>-values and <em>p<\/em>-values are not bootstrapped."
+    }
+  ],
+  "name": "parEstContainer_Model 1_pathCoefficientsTable",
+  "overTitle": false,
+  "schema": {
+    "fields": [
+      {
+        "name": "lhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "op",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "rhs",
+        "title": "",
+        "type": "string"
+      },
+      {
+        "name": "label",
+        "title": "Label",
+        "type": "string"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "est",
+        "title": "Estimate",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "se",
+        "title": "Std. Error",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "z",
+        "title": "z-value",
+        "type": "number"
+      },
+      {
+        "format": "dp:3;p:.001",
+        "name": "pvalue",
+        "title": "p",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.lower",
+        "overTitle": "95% Confidence Interval",
+        "title": "Lower",
+        "type": "number"
+      },
+      {
+        "format": "sf:4;dp:3",
+        "name": "ci.upper",
+        "overTitle": "95% Confidence Interval",
+        "title": "Upper",
+        "type": "number"
+      }
+    ]
+  },
+  "status": "complete",
+  "title": "Path coefficients"
+}
