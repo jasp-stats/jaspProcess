@@ -3255,14 +3255,233 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     }
   }
 
-  # Place covariates in the column of X, below all other nodes
-  nCov <- sum(igraph::V(graph)$isCov)
-  if (nCov > 0) {
-    igraph::V(graph)[isCov]$posX <- 0
-    igraph::V(graph)[isCov]$posY <- min(igraph::V(graph)$posY, na.rm = TRUE) - seq_len(nCov)
-  }
+  graph <- .procGraphLayoutCovariates(graph)
 
   return(graph)
+}
+
+.procResCovGraphWithoutCovariates <- function(resCovGraph, covariates) {
+  # The variances and covariances of covariates are not drawn in the statistical
+  # path plot: they are not of interest, and their arcs would run through the
+  # paths of the model. They are still listed in the covariances table.
+  covariates <- intersect(covariates, igraph::V(resCovGraph)$name)
+  if (length(covariates) == 0) return(resCovGraph)
+  return(igraph::delete_edges(resCovGraph, igraph::E(resCovGraph)[.inc(covariates)]))
+}
+
+.procPathPlotNodeSize <- function() {
+  # Width and height of the square nodes in the path plots, in plot coordinates
+  return(0.625)
+}
+
+.procGraphLayoutCovariates <- function(graph) {
+  # Place the covariates such that none of their paths runs through another
+  # node: such a path reads as an indirect effect (e.g., C -> M -> Y instead of
+  # C -> Y). Preferably, the covariates form one evenly spaced row below the
+  # diagram. When the nodes of a model leave no such row (e.g., moderators below
+  # the diagram), each covariate gets the closest free position around the diagram.
+  isCov <- igraph::V(graph)$isCov %in% TRUE
+  if (!any(isCov)) return(graph)
+
+  nodeNames <- igraph::V(graph)$name
+  covNames  <- nodeNames[isCov]
+
+  # Nodes that are drawn (hidden helper nodes have no position)
+  isFixed  <- !isCov & !is.na(igraph::V(graph)$posX) & !is.na(igraph::V(graph)$posY)
+  fixedPos <- cbind(igraph::V(graph)$posX[isFixed], igraph::V(graph)$posY[isFixed])
+  rownames(fixedPos) <- nodeNames[isFixed]
+
+  edgeSource <- igraph::E(graph)$source
+  edgeTarget <- igraph::E(graph)$target
+  isCovEdge  <- edgeSource %in% covNames & edgeTarget %in% rownames(fixedPos)
+  isCoreEdge <- !(edgeSource %in% covNames) & edgeSource %in% rownames(fixedPos) & edgeTarget %in% rownames(fixedPos)
+
+  paths <- list(
+    covSource = edgeSource[isCovEdge],
+    covTarget = edgeTarget[isCovEdge],
+    coreFrom  = fixedPos[edgeSource[isCoreEdge], , drop = FALSE],
+    coreTo    = fixedPos[edgeTarget[isCoreEdge], , drop = FALSE]
+  )
+
+  covPos <- .procCovariateRowPositions(covNames, fixedPos, paths)
+  if (is.null(covPos))
+    covPos <- .procCovariateFreePositions(covNames, fixedPos, paths)
+
+  posX <- igraph::V(graph)$posX
+  posY <- igraph::V(graph)$posY
+  posX[isCov] <- covPos[covNames, 1]
+  posY[isCov] <- covPos[covNames, 2]
+  igraph::V(graph)$posX <- posX
+  igraph::V(graph)$posY <- posY
+
+  return(graph)
+}
+
+.procCovariateRowPositions <- function(covNames, fixedPos, paths) {
+  # One evenly spaced row of covariates below the diagram, in the highest row
+  # and with the fewest crossing paths, as close to the centre as possible.
+  # NULL if no row up to three steps below the diagram keeps all paths clear of the nodes.
+  nCov   <- length(covNames)
+  xRange <- range(fixedPos[, 1])
+  for (row in 1:3) {
+    candidates <- NULL
+    for (step in if (nCov > 1) c(1, 1.5, 2) else 1) {
+      for (center in seq(xRange[1] - 1, xRange[2] + 1, by = 0.5)) {
+        covPos <- cbind(center + (seq_len(nCov) - (nCov + 1) / 2) * step, min(fixedPos[, 2]) - row)
+        rownames(covPos) <- covNames
+        score <- .procCovariatePathScore(covPos, fixedPos, paths)
+        candidates <- rbind(candidates, data.frame(
+          hits = score$hits, crossings = score$crossings, offset = abs(center - mean(xRange)), step = step, center = center
+        ))
+      }
+    }
+    candidates <- candidates[candidates$hits == 0, ]
+    if (nrow(candidates) > 0) {
+      best   <- candidates[order(candidates$crossings, candidates$offset, candidates$step)[1], ]
+      covPos <- cbind(best$center + (seq_len(nCov) - (nCov + 1) / 2) * best$step, min(fixedPos[, 2]) - row)
+      rownames(covPos) <- covNames
+      return(covPos)
+    }
+  }
+  return(NULL)
+}
+
+.procCovariateFreePositions <- function(covNames, fixedPos, paths) {
+  # Place the covariates one at a time on a grid around the diagram (not inside
+  # it): first avoid paths through nodes, then prefer positions below the
+  # diagram, then left of it, then close to the previous covariate (the first
+  # covariate starts below the centre), and then few crossing paths. If paths
+  # still run through nodes, the first covariate tries its next best positions.
+  xRange <- range(fixedPos[, 1])
+  yRange <- range(fixedPos[, 2])
+  grid <- as.matrix(expand.grid(
+    x = seq(xRange[1] - 3, xRange[2] + 3, by = 0.5),
+    y = seq(yRange[1] - 4, yRange[2] + 4, by = 1)
+  ))
+  isOutside <- grid[, 1] < xRange[1] | grid[, 1] > xRange[2] | grid[, 2] < yRange[1] | grid[, 2] > yRange[2]
+  grid <- grid[isOutside, , drop = FALSE]
+  region <- ifelse(grid[, 2] < yRange[1], 0, ifelse(grid[, 1] < xRange[1], 1, 2))
+
+  placeCovariates <- function(firstChoice) {
+    covPos <- matrix(numeric(0), ncol = 2)
+    anchor <- c(mean(xRange), yRange[1] - 1)
+    for (cov in covNames) {
+      nodes <- rbind(fixedPos, covPos)
+      # A node needs a free square around it
+      isTaken <- abs(outer(grid[, 1], nodes[, 1], "-")) < 1 & abs(outer(grid[, 2], nodes[, 2], "-")) < 1
+      free    <- which(rowSums(isTaken) == 0)
+      if (length(free) == 0) {
+        # No free position left on the grid: start a new row below all nodes
+        position <- c(x = anchor[[1]], y = min(nodes[, 2]) - 1)
+      } else {
+        scores <- vapply(free, function(k) {
+          candPos <- rbind(covPos, grid[k, ])
+          rownames(candPos) <- c(rownames(covPos), cov)
+          unlist(.procCovariatePathScore(candPos, fixedPos, paths))
+        }, numeric(2))
+        distance <- sqrt((grid[free, 1] - anchor[1])^2 + (grid[free, 2] - anchor[2])^2)
+        ranked   <- free[order(scores["hits", ], region[free], distance, scores["crossings", ])]
+        choice   <- if (cov == covNames[1]) min(firstChoice, length(ranked)) else 1
+        position <- grid[ranked[choice], ]
+      }
+      covPos <- rbind(covPos, position)
+      rownames(covPos)[nrow(covPos)] <- cov
+      anchor <- position
+    }
+    return(covPos)
+  }
+
+  best <- NULL
+  for (firstChoice in 1:5) {
+    covPos <- placeCovariates(firstChoice)
+    hits   <- .procCovariatePathScore(covPos, fixedPos, paths)$hits
+    if (is.null(best) || hits < best$hits)
+      best <- list(covPos = covPos, hits = hits)
+    if (best$hits == 0) break
+  }
+  return(best$covPos)
+}
+
+.procCovariatePathScore <- function(covPos, fixedPos, paths) {
+  # Number of times that a path runs through a node (hits) and that a covariate
+  # path crosses another path (crossings), for covariates at `covPos` (a matrix
+  # with rownames). Each crossing of two covariate paths is counted twice.
+  # A small clearance around the nodes keeps paths from grazing them.
+  halfSize <- .procPathPlotNodeSize() / 2 + 0.05
+
+  isPlaced  <- paths$covSource %in% rownames(covPos)
+  covSource <- paths$covSource[isPlaced]
+  covTarget <- paths$covTarget[isPlaced]
+  covFrom   <- covPos[covSource, , drop = FALSE]
+  covTo     <- fixedPos[covTarget, , drop = FALSE]
+  nodes     <- rbind(fixedPos, covPos)
+
+  # Covariate paths through any node other than their own source and target
+  pairs <- .procIndexPairs(length(covSource), nrow(nodes), c("path", "node"))
+  isOwn <- rownames(nodes)[pairs$node] == covSource[pairs$path] | rownames(nodes)[pairs$node] == covTarget[pairs$path]
+  hits  <- sum(!isOwn & .procSegmentHitsBox(
+    covFrom[pairs$path, 1], covFrom[pairs$path, 2], covTo[pairs$path, 1], covTo[pairs$path, 2],
+    nodes[pairs$node, 1], nodes[pairs$node, 2], halfSize
+  ))
+  # Paths of the model through a covariate
+  pairs <- .procIndexPairs(nrow(paths$coreFrom), nrow(covPos), c("path", "node"))
+  hits  <- hits + sum(.procSegmentHitsBox(
+    paths$coreFrom[pairs$path, 1], paths$coreFrom[pairs$path, 2], paths$coreTo[pairs$path, 1], paths$coreTo[pairs$path, 2],
+    covPos[pairs$node, 1], covPos[pairs$node, 2], halfSize
+  ))
+
+  allFrom <- rbind(paths$coreFrom, covFrom)
+  allTo   <- rbind(paths$coreTo, covTo)
+  pairs   <- .procIndexPairs(length(covSource), nrow(allFrom), c("path", "other"))
+  crossings <- sum(.procSegmentsCross(
+    covFrom[pairs$path, 1], covFrom[pairs$path, 2], covTo[pairs$path, 1], covTo[pairs$path, 2],
+    allFrom[pairs$other, 1], allFrom[pairs$other, 2], allTo[pairs$other, 1], allTo[pairs$other, 2]
+  ))
+
+  return(list(hits = hits, crossings = crossings))
+}
+
+.procIndexPairs <- function(n1, n2, names) {
+  # All combinations of the indices 1..n1 and 1..n2 (as expand.grid, but faster)
+  pairs <- list(rep(seq_len(n1), times = n2), rep(seq_len(n2), each = n1))
+  names(pairs) <- names
+  return(pairs)
+}
+
+.procSegmentHitsBox <- function(x1, y1, x2, y2, boxX, boxY, halfSize) {
+  # Does the line segment from (x1, y1) to (x2, y2) pass through the square with
+  # centre (boxX, boxY) and half-width `halfSize`? Vectorised over all arguments.
+  # Slab method: the segment hits the square if the parameter ranges in which it
+  # lies between the left and right edges, and between the bottom and top edges,
+  # overlap each other and [0, 1].
+  n  <- max(length(x1), length(boxX))
+  if (n == 0) return(logical(0))
+  x1 <- rep_len(x1, n); y1 <- rep_len(y1, n); x2 <- rep_len(x2, n); y2 <- rep_len(y2, n)
+  boxX <- rep_len(boxX, n); boxY <- rep_len(boxY, n)
+
+  slab <- function(start, delta, lower, upper) {
+    tMin <- pmin((lower - start) / delta, (upper - start) / delta)
+    tMax <- pmax((lower - start) / delta, (upper - start) / delta)
+    # A segment parallel to the slab lies either within it for all t, or for none
+    isParallel <- delta == 0
+    isWithin   <- start >= lower & start <= upper
+    tMin[isParallel] <- ifelse(isWithin[isParallel], -Inf, Inf)
+    tMax[isParallel] <- ifelse(isWithin[isParallel], Inf, -Inf)
+    return(list(min = tMin, max = tMax))
+  }
+  tx <- slab(x1, x2 - x1, boxX - halfSize, boxX + halfSize)
+  ty <- slab(y1, y2 - y1, boxY - halfSize, boxY + halfSize)
+  return(pmax(tx$min, ty$min, 0) <= pmin(tx$max, ty$max, 1))
+}
+
+.procSegmentsCross <- function(ax1, ay1, ax2, ay2, bx1, by1, bx2, by2) {
+  # Do the line segments a and b properly cross? Vectorised over all arguments.
+  # Segments that only share an end point (e.g., two paths into the same node) do not cross.
+  orientation <- function(px, py, qx, qy, rx, ry) sign((qx - px) * (ry - py) - (qy - py) * (rx - px))
+  return(
+    orientation(bx1, by1, bx2, by2, ax1, ay1) * orientation(bx1, by1, bx2, by2, ax2, ay2) < 0 &
+    orientation(ax1, ay1, ax2, ay2, bx1, by1) * orientation(ax1, ay1, ax2, ay2, bx2, by2) < 0
+  )
 }
 
 .procLavToGraph <- function(container, type, estimates, options) {
@@ -3305,10 +3524,11 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     edgeLabels <- if (estimates && !is.null(igraph::E(graph)$parEst)) round(as.numeric(igraph::E(graph)$parEst), 3) else igraph::E(graph)$parName
 
     resCovGraph <- igraph::as.directed(container[["resCovGraph"]]$object, mode = "arbitrary")
+    resCovGraph <- .procResCovGraphWithoutCovariates(resCovGraph, igraph::V(graph)$name[igraph::V(graph)$isCov %in% TRUE])
   }
 
   # Node size (scales with number of nodes automatically)
-  nodeSize <- 0.625
+  nodeSize <- .procPathPlotNodeSize()
 
   # Create variable for margin around edge ends (no margin for helper nodes)
   endCaps <- rep(ggraph::square(nodeSize, unit = "native"), length(igraph::E(graph)))
@@ -3362,6 +3582,17 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     layout[,2] <- layout[,2] * yScale
   }
   
+  # Labels of covariate paths sit a third of the way along the path, where the
+  # paths of different covariates are apart, rather than in the middle of the
+  # plot where they cross the other paths. On short paths, they keep clear of
+  # the covariate, at most halfway along the path.
+  isCovPath <- igraph::E(graph)$source %in% igraph::V(graph)$name[igraph::V(graph)$isCov %in% TRUE]
+  pathLength <- sqrt(
+    (layout[igraph::E(graph)$target, 1] - layout[igraph::E(graph)$source, 1])^2 +
+    (layout[igraph::E(graph)$target, 2] - layout[igraph::E(graph)$source, 2])^2
+  )
+  labelPos <- ifelse(isCovPath, pmin(0.5, pmax(0.35, (nodeSize / 2 + 0.3) / pathLength)), 0.5)
+
   xRange <- diff(range(layout[,1], na.rm = TRUE))
   yRange <- diff(range(layout[,2], na.rm = TRUE))
 
@@ -3389,7 +3620,8 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       data = ggraph::get_edges()(plotLayout),
       ggplot2::aes(
         label = edgeLabels,
-        end_cap = endCaps
+        end_cap = endCaps,
+        label_pos = labelPos
       ),
       edge_width = 0.9,
       color = "black",
