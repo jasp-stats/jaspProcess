@@ -52,13 +52,14 @@ BayesianProcess(
   processModels = list(list(conceptualPathPlot = TRUE, dependentCovariances = FALSE,
     independentCovariances = TRUE, inputType = "inputVariables", intercepts = FALSE,
     mediationEffects = TRUE, mediatorCovariances = FALSE, modelNumber = 1,
-    modelNumberIndependent = NULL, modelNumberMediators = NULL, modelNumberModeratorW =
-    NULL, modelNumberModeratorZ = NULL, name = "Model 1", pathCoefficients = TRUE,
-    processRelationships = list(list(processDependent = NULL, processIndependent = NULL,
-    processType = "", processVariable = NULL, 
-     value = "#")), qqPlotCi = FALSE,
-    qqPlotCiLevel = 0.95, residualCovariances = FALSE, residualQqPlot = FALSE,
-    residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE, totalEffects = TRUE)),
+    modelNumberCovariates = NULL, modelNumberIndependent = NULL, modelNumberMediators =
+    NULL, modelNumberModeratorW = NULL, modelNumberModeratorZ = NULL, name = "Model 1",
+    pathCoefficients = TRUE, processRelationships = list(list(processDependent = NULL,
+    processIndependent = NULL, processType = "", 
+     processVariable = NULL, value =
+    "#")), qqPlotCi = FALSE, qqPlotCiLevel = 0.95, residualCovariances = FALSE,
+    residualQqPlot = FALSE, residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE,
+    totalEffects = TRUE)),
   psiPriorAlpha = 1,
   psiPriorBeta = 0.5,
   qqPlotCiForAllModels = FALSE,

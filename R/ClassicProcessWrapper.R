@@ -21,6 +21,7 @@
 #'
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 ClassicProcess <- function(
           data = NULL,
           version = "1",
@@ -61,7 +62,7 @@ ClassicProcess <- function(
           pathPlotsLegendLabels = TRUE,
           plotHeight = 320,
           plotWidth = 480,
-          processModels = list(list(conceptualPathPlot = TRUE, dependentCovariances = FALSE, independentCovariances = TRUE, inputType = "inputVariables", intercepts = FALSE, localTestBootstrap = FALSE, localTestBootstrapSamples = 1000, localTestType = "cis", localTests = FALSE, mediationEffects = TRUE, mediatorCovariances = FALSE, modelNumber = 1, modelNumberIndependent = NULL, modelNumberMediators = NULL, modelNumberModeratorW = NULL, modelNumberModeratorZ = NULL, name = "Model 1", pathCoefficients = TRUE, processRelationships = list(list(processDependent = NULL, processIndependent = NULL, processType = "", processVariable = NULL, value = "#")), qqPlotCi = FALSE, qqPlotCiLevel = 0.95, residualCovariances = FALSE, residualQqPlot = FALSE, residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE, totalEffects = TRUE)),
+          processModels = list(list(conceptualPathPlot = TRUE, dependentCovariances = FALSE, independentCovariances = TRUE, inputType = "inputVariables", intercepts = FALSE, localTestBootstrap = FALSE, localTestBootstrapSamples = 1000, localTestType = "cis", localTests = FALSE, mediationEffects = TRUE, mediatorCovariances = FALSE, modelNumber = 1, modelNumberCovariates = NULL, modelNumberIndependent = NULL, modelNumberMediators = NULL, modelNumberModeratorW = NULL, modelNumberModeratorZ = NULL, name = "Model 1", pathCoefficients = TRUE, processRelationships = list(list(processDependent = NULL, processIndependent = NULL, processType = "", processVariable = NULL, value = "#")), qqPlotCi = FALSE, qqPlotCiLevel = 0.95, residualCovariances = FALSE, residualQqPlot = FALSE, residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE, totalEffects = TRUE)),
           qqPlotCiForAllModels = FALSE,
           qqPlotCiLevelForAllModels = 0.95,
           rSquared = TRUE,

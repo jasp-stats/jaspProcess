@@ -21,6 +21,7 @@
 #'
 #' @param ... options that are not an argument of this function: the options of an older version of the
 #'   analysis, to be used together with `version`. They are upgraded to the options of this version.
+#' @export
 BayesianProcess <- function(
           data = NULL,
           version = "1",
@@ -66,7 +67,7 @@ BayesianProcess <- function(
           plotHeight = 320,
           plotWidth = 480,
           priorDistributions = FALSE,
-          processModels = list(list(conceptualPathPlot = TRUE, dependentCovariances = FALSE, independentCovariances = TRUE, inputType = "inputVariables", intercepts = FALSE, mediationEffects = TRUE, mediatorCovariances = FALSE, modelNumber = 1, modelNumberIndependent = NULL, modelNumberMediators = NULL, modelNumberModeratorW = NULL, modelNumberModeratorZ = NULL, name = "Model 1", pathCoefficients = TRUE, processRelationships = list(list(processDependent = NULL, processIndependent = NULL, processType = "", processVariable = NULL, value = "#")), qqPlotCi = FALSE, qqPlotCiLevel = 0.95, residualCovariances = FALSE, residualQqPlot = FALSE, residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE, totalEffects = TRUE)),
+          processModels = list(list(conceptualPathPlot = TRUE, dependentCovariances = FALSE, independentCovariances = TRUE, inputType = "inputVariables", intercepts = FALSE, mediationEffects = TRUE, mediatorCovariances = FALSE, modelNumber = 1, modelNumberCovariates = NULL, modelNumberIndependent = NULL, modelNumberMediators = NULL, modelNumberModeratorW = NULL, modelNumberModeratorZ = NULL, name = "Model 1", pathCoefficients = TRUE, processRelationships = list(list(processDependent = NULL, processIndependent = NULL, processType = "", processVariable = NULL, value = "#")), qqPlotCi = FALSE, qqPlotCiLevel = 0.95, residualCovariances = FALSE, residualQqPlot = FALSE, residualVsFittedPlot = FALSE, statisticalPathPlot = FALSE, totalEffects = TRUE)),
           psiPriorAlpha = 1,
           psiPriorBeta = 0.5,
           qqPlotCiForAllModels = FALSE,
