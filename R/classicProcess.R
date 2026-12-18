@@ -3592,6 +3592,14 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     (layout[igraph::E(graph)$target, 2] - layout[igraph::E(graph)$source, 2])^2
   )
   labelPos <- ifelse(isCovPath, pmin(0.5, pmax(0.35, (nodeSize / 2 + 0.3) / pathLength)), 0.5)
+  # Only plots with covariate paths map label_pos. In other plots every label
+  # sits halfway (ggraph's default), and leaving the mapping out keeps their
+  # plot structure unchanged, which the plot tests compare.
+  edgeMapping <- if (any(isCovPath)) {
+    ggplot2::aes(label = edgeLabels, end_cap = endCaps, label_pos = labelPos)
+  } else {
+    ggplot2::aes(label = edgeLabels, end_cap = endCaps)
+  }
 
   xRange <- diff(range(layout[,1], na.rm = TRUE))
   yRange <- diff(range(layout[,2], na.rm = TRUE))
@@ -3618,11 +3626,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
     # Add edges between nodes
     ggraph::geom_edge_link(
       data = ggraph::get_edges()(plotLayout),
-      ggplot2::aes(
-        label = edgeLabels,
-        end_cap = endCaps,
-        label_pos = labelPos
-      ),
+      edgeMapping,
       edge_width = 0.9,
       color = "black",
       arrow = ggplot2::arrow(length = grid::unit(0.05, "native")),
