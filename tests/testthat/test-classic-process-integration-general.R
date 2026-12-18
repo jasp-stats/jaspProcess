@@ -948,6 +948,10 @@ test_that("Moderated mediation index works - three-level factor independent", {
 })
 
 test_that("Covariates do not change the node colours of the other variables in path plots", {
+  # TODO run on CI once jaspSyntax keeps the variables of a Hayes configuration. Its headless form
+  # empties the variable lists in inst/qml/common/InputModelNumber.qml (nested AvailableVariablesList
+  # with a source), so the model is fitted without X, M and the covariates.
+  skip_on_ci()
   # The palette is interpolated, so the colour of each node type depends on the
   # number of node types; covariates get a fixed colour outside the palette
   nodeFills <- function(results, plot) {
@@ -987,6 +991,10 @@ test_that("Covariates do not change the node colours of the other variables in p
 })
 
 test_that("Statistical path plot with covariates works", {
+  # TODO run on CI once jaspSyntax keeps the variables of a Hayes configuration. Its headless form
+  # empties the variable lists in inst/qml/common/InputModelNumber.qml (nested AvailableVariablesList
+  # with a source), so the model is fitted without X, M and the covariates.
+  skip_on_ci()
   # Covariates sit in a row below the model, and their variances and covariances
   # are not drawn, even with those plot options on
   options <- getOptionsClassical()
