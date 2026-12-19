@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.97.1\n"
-"POT-Creation-Date: 2026-12-12 03:47\n"
+"POT-Creation-Date: 2026-12-19 03:45\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -125,6 +125,12 @@ msgid "Low estimation accuracy for %1$s quantities -- the smallest Effective Sam
 msgstr ""
 
 msgid "Inference possibly unreliable -- MCMC chains might not have converged; the largest R-hat is %1$.3f > %2$.2f."
+msgstr ""
+
+msgid "Covariates must not also be the independent variable, a mediator, a moderator, or the dependent variable. Remove %s from the covariates."
+msgstr ""
+
+msgid "Levels of the categorical variable %1$s must not contain two consecutive underscores (__) or end with an underscore (_), because __ separates the variables in interaction terms. Please rename these levels: %2$s."
 msgstr ""
 
 msgid "Dependent variables must be continuous."
@@ -254,6 +260,9 @@ msgid "At least one model is incomplete or no model is specified. Please add at 
 msgstr ""
 
 msgid "The AIC, BIC and additional information criteria are only available with ML-type estimators."
+msgstr ""
+
+msgid "The models differ in the variables they describe or in the cases used, so their information criteria and log-likelihoods cannot be compared. With 'Independent variables' selected under 'Residual Covariances', a model also describes its independent variables, moderators, and covariates; otherwise only its mediators and dependent variables."
 msgstr ""
 
 msgid "<b>Important</b>: Parameter estimates can only be interpreted as causal effects if all confounding effects are accounted for and if the causal effect directions are correctly specified."

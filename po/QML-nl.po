@@ -864,3 +864,7 @@ msgstr ""
 "Het effect van nieuwsplaatsing op (veronderstelde) intentievorming. <br><br> "
 "Het voorbeeld van een JASP-bestand demonstreert het gebruik van een "
 "eenvoudige mediatieanalyse. <br><br> <i>Data van Tal-Or et al. (2010).</i>"
+
+msgctxt "InputModelNumber|"
+msgid "Covariates"
+msgstr ""

@@ -860,3 +860,7 @@ msgid ""
 "example JASP file demonstrates the use of simple mediation analysis. "
 "<br><br> <i>Data from Tal-Or et al. (2010).</i>"
 msgstr ""
+
+msgctxt "InputModelNumber|"
+msgid "Covariates"
+msgstr ""

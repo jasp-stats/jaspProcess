@@ -866,3 +866,7 @@ msgstr ""
 "Intentionsbildung. <br><br> Die JASP-Beispieldatei veranschaulicht die "
 "Verwendung einer einfachen Mediationsanalyse. <br><br> <i>Daten aus Tal-Or "
 "et al. (2010).</i>"
+
+msgctxt "InputModelNumber|"
+msgid "Covariates"
+msgstr ""

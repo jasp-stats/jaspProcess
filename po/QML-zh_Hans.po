@@ -856,3 +856,7 @@ msgid ""
 msgstr ""
 "新闻投放对（假定的）意图形成的影响。 <br><br> 示例 JASP 文件演示了简单中介分"
 "析的使用。 <br><br> <i>数据来自 Tal-Or et al. (2010).</i>"
+
+msgctxt "InputModelNumber|"
+msgid "Covariates"
+msgstr ""
