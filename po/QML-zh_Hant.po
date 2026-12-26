@@ -6,6 +6,12 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Language: zh_Hant\n"
 "X-Qt-Contexts: true\n"
+"PO-Revision-Date: 2026-12-20 09:12+0000\n"
+"Last-Translator: 陳正昌 <chencc99@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Chinese (Traditional Han script) <https://hosted.weblate.org/"
+"projects/jasp/jaspprocess-qml/zh_Hant/>\n"
+"Language: zh_Hant\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
 msgid "Test and compare causal and conditional process models."
@@ -299,17 +305,14 @@ msgctxt "ClassicProcess|"
 msgid "Replications"
 msgstr "複製"
 
-#, fuzzy
 msgctxt "ClassicProcess|"
 msgid "Options"
 msgstr "選項設定"
 
-#, fuzzy
 msgctxt "ClassicProcess|"
 msgid "Parameter labels"
 msgstr "參數標籤"
 
-#, fuzzy
 msgctxt "ClassicProcess|"
 msgid "Lavaan syntax"
 msgstr "Lavaan 語法"
@@ -546,7 +549,6 @@ msgctxt "InputType|"
 msgid "Input type"
 msgstr "輸入的型態"
 
-#, fuzzy
 msgctxt "InputType|"
 msgid "Paths"
 msgstr "路徑"
@@ -595,22 +597,18 @@ msgctxt "ParameterEstimates|"
 msgid "Parameter Estimates"
 msgstr "參數估計值"
 
-#, fuzzy
 msgctxt "ParameterEstimates|"
 msgid "Paths"
 msgstr "路徑"
 
-#, fuzzy
 msgctxt "ParameterEstimates|"
 msgid "Intercepts"
 msgstr "截距"
 
-#, fuzzy
 msgctxt "ParameterEstimates|"
 msgid "Indirect"
 msgstr "間接"
 
-#, fuzzy
 msgctxt "ParameterEstimates|"
 msgid "Total"
 msgstr "總效果"
@@ -651,17 +649,14 @@ msgctxt "PathPlotOptions|"
 msgid "Label length"
 msgstr "標籤長度"
 
-#, fuzzy
 msgctxt "PathPlots|"
 msgid "Path Plots"
 msgstr "路徑圖"
 
-#, fuzzy
 msgctxt "PathPlots|"
 msgid "Conceptual"
 msgstr "概念模型圖"
 
-#, fuzzy
 msgctxt "PathPlots|"
 msgid "Statistical"
 msgstr "統計模型圖"
@@ -682,7 +677,6 @@ msgctxt "ResidualCovariances|"
 msgid "Dependent variables"
 msgstr "依變項(DV)"
 
-#, fuzzy
 msgctxt "StandardizedEstimates|"
 msgid "Standardized estimates"
 msgstr "標準化估計"
@@ -741,43 +735,43 @@ msgstr " 距離平均數的標準差"
 
 msgctxt "BayesianProcess|"
 msgid "Residual Plots"
-msgstr ""
+msgstr "殘差圖"
 
 msgctxt "BayesianProcess|"
 msgid "Residuals vs. predicted"
-msgstr ""
+msgstr "殘差對預測值"
 
 msgctxt "BayesianProcess|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "標準化殘差的 Q-Q 圖"
 
 msgctxt "BayesianProcess|"
 msgid "Credible interval"
-msgstr ""
+msgstr "可信區間"
 
 msgctxt "ClassicProcess|"
 msgid "Residual Plots"
-msgstr ""
+msgstr "殘差圖"
 
 msgctxt "ClassicProcess|"
 msgid "Residuals vs. predicted"
-msgstr ""
+msgstr "殘差對預測值"
 
 msgctxt "ClassicProcess|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "標準化殘差的 Q-Q 圖"
 
 msgctxt "ClassicProcess|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "信賴區間"
 
 msgctxt "ResidualPlots|"
 msgid "Residual Plots"
-msgstr ""
+msgstr "殘差圖"
 
 msgctxt "ResidualPlots|"
 msgid "Residuals vs. predicted"
-msgstr ""
+msgstr "殘差對預測值"
 
 msgctxt "ResidualPlots|"
 msgid ""
@@ -785,10 +779,12 @@ msgid ""
 "of the residuals against the predicted values. Under constant residual "
 "variance (homoscedasticity), the residuals scatter evenly around zero."
 msgstr ""
+"針對每個依變項（結果變項與每個中介變項），繪製殘差對預測值的散佈圖。在殘差變"
+"異數恆定（同質變異性）下，殘差會均勻地散布於零周圍。"
 
 msgctxt "ResidualPlots|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "標準化殘差的 Q-Q 圖"
 
 msgctxt "ResidualPlots|"
 msgid ""
@@ -796,20 +792,22 @@ msgid ""
 "the standardized residuals. If the residuals are normally distributed, the "
 "points lie close to the diagonal."
 msgstr ""
+"針對每個依變項（結果變項與每個中介變項），繪製標準化殘差的 Q-Q 圖。若殘差呈常"
+"態分配，各點會貼近對角線。"
 
 msgctxt "ResidualPlots|"
 msgid "Credible interval"
-msgstr ""
+msgstr "可信區間"
 
 msgctxt "ResidualPlots|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "信賴區間"
 
 msgctxt "ResidualPlots|"
 msgid ""
 "Adds the central credible interval of each standardized residual as an error "
 "bar."
-msgstr ""
+msgstr "加入每個標準化殘差的中央可信區間作為誤差線。"
 
 msgctxt "ResidualPlots|"
 msgid ""
@@ -817,10 +815,12 @@ msgid ""
 "range of the standardized residuals under normality; points outside the band "
 "suggest deviations from normality."
 msgstr ""
+"加入對角線周圍的信賴帶。此信賴帶顯示常態性下標準化殘差的預期範圍；落在信賴帶"
+"外的點表示偏離常態性。"
 
 msgctxt "DataLibrary|"
 msgid "Age and Fatigue"
-msgstr ""
+msgstr "年齡與疲勞"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -828,10 +828,13 @@ msgid ""
 "file demonstrates the use of classical conditional process models with "
 "causal implication tests. <br><br> <i>Data from McGarrigle et al. (2022).</i>"
 msgstr ""
+"年齡對聽覺相關疲勞的影響。<br><br>此 JASP 範例檔示範古典條件過程模型（"
+"classical conditional process models）搭配因果隱含檢定（causal implication "
+"tests）的用法。<br><br><i>資料來自 McGarrigle 等人（2022）。</i>"
 
 msgctxt "DataLibrary|"
 msgid "Climate Change Disasters"
-msgstr ""
+msgstr "氣候變遷災害"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -840,10 +843,13 @@ msgid ""
 "moderated mediation analyses. <br><br> <i>Data from Chapman & Lickel (2016)."
 "</i>"
 msgstr ""
+"將災害框架為氣候變遷所造成的影響。<br><br>此 JASP 範例檔示範調節效果與調節式"
+"中介分析（moderated mediation analyses）的用法。<br><br><i>資料來自 Chapman "
+"& Lickel（2016）。</i>"
 
 msgctxt "DataLibrary|"
 msgid "Imagery and Memory"
-msgstr ""
+msgstr "心像與記憶"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -851,10 +857,13 @@ msgid ""
 "demonstrates the use of simple Bayesian mediation analysis. <br><br> <i>Data "
 "from MacKinnon et al. (2014).</i>"
 msgstr ""
+"心像對記憶的影響。 <br><br>此 JASP 範例檔示範簡單貝氏中介分析（simple "
+"Bayesian mediation analysis）的用法。<br><br><i>資料來自 MacKinnon 等人（2014"
+"）。</i>"
 
 msgctxt "DataLibrary|"
 msgid "Presumed Media Influence"
-msgstr ""
+msgstr "假定媒體影響"
 
 msgctxt "DataLibrary|"
 msgid ""
@@ -862,7 +871,10 @@ msgid ""
 "example JASP file demonstrates the use of simple mediation analysis. "
 "<br><br> <i>Data from Tal-Or et al. (2010).</i>"
 msgstr ""
+"新聞置入對（假定）意圖形成的影響。<br><br>此 JASP 範例檔示範簡單中介分析（"
+"simple mediation analysis）的用法。<br><br><i>資料來自 Tal-Or 等人（2010）"
+"。</i>"
 
 msgctxt "InputModelNumber|"
 msgid "Covariates"
-msgstr ""
+msgstr "共變項"

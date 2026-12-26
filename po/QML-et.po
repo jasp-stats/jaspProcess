@@ -1,0 +1,883 @@
+msgid ""
+msgstr ""
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Language: zh_Hans\n"
+"X-Qt-Contexts: true\n"
+"Language: et\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspprocess-qml/et/>\n"
+"PO-Revision-Date: 2026-12-23 18:52+0000\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgctxt "Description|"
+msgid "Test and compare causal and conditional process models."
+msgstr "Testi ja võrdle põhjuslikke ja tinglikke protsessimudeleid."
+
+msgctxt "Description|"
+msgid "Classical"
+msgstr "Klassikaline"
+
+msgctxt "Description|"
+msgid "Classical Process Model"
+msgstr "Klassikaline protsessimudel"
+
+msgctxt "Description|"
+msgid "Bayesian"
+msgstr "Bayesi"
+
+msgctxt "Description|"
+msgid "Bayesian Process Model"
+msgstr "Bayesi protsessimudel"
+
+msgctxt "BayesianProcess|"
+msgid "Models"
+msgstr "Mudelid"
+
+msgctxt "BayesianProcess|"
+msgid "Model 1"
+msgstr "Mudel 1"
+
+msgctxt "BayesianProcess|"
+msgid "Options"
+msgstr "Valikud"
+
+msgctxt "BayesianProcess|"
+msgid "Prior distributions"
+msgstr "Eeljaotused"
+
+msgctxt "BayesianProcess|"
+msgid "Parameter labels"
+msgstr "Parameetrite sildid"
+
+msgctxt "BayesianProcess|"
+msgid "Lavaan syntax"
+msgstr "Lavaani süntaks"
+
+msgctxt "BayesianProcess|"
+msgid "BIC weights"
+msgstr "BIC kaalud"
+
+msgctxt "BayesianProcess|"
+msgid "Hayes configuration number"
+msgstr "Hayesi konfiguratsiooni number"
+
+msgctxt "BayesianProcess|"
+msgid "Burnin"
+msgstr "Sissetöötamine"
+
+msgctxt "BayesianProcess|"
+msgid "Samples"
+msgstr "Valimid"
+
+msgctxt "BayesianProcess|"
+msgid "Chains"
+msgstr "Ahelad"
+
+msgctxt "BayesianProcess|"
+msgid "Credible intervals"
+msgstr "Usutavusvahemikud"
+
+msgctxt "BayesianProcess|"
+msgid "Mean-centered moderation"
+msgstr "Keskmise järgi tsentreeritud moderatsioon"
+
+msgctxt "BayesianProcess|"
+msgid "Plots"
+msgstr "Graafikud"
+
+msgctxt "BayesianProcess|"
+msgid "Color palette"
+msgstr "Värvipalett"
+
+msgctxt "BayesianProcess|"
+msgid "MCMC Plots"
+msgstr "MCMC graafikud"
+
+msgctxt "BayesianProcess|"
+msgid "Aggregate chains for densities and histograms"
+msgstr "Ühenda ahelad tiheduste ja histogrammide jaoks"
+
+msgctxt "BayesianProcess|"
+msgid "Show legends"
+msgstr "Näita legende"
+
+msgctxt "BayesianProcess|"
+msgid "Density"
+msgstr "Tihedus"
+
+msgctxt "BayesianProcess|"
+msgid "Histogram"
+msgstr "Histogramm"
+
+msgctxt "BayesianProcess|"
+msgid "Trace"
+msgstr "Jälg"
+
+msgctxt "BayesianProcess|"
+msgid "Autocorrelation"
+msgstr "Autokorrelatsioon"
+
+msgctxt "BayesianProcess|"
+msgid "No. lags"
+msgstr "Viidete arv"
+
+msgctxt "BayesianProcess|"
+msgid "Type"
+msgstr "Tüüp"
+
+msgctxt "BayesianProcess|"
+msgid "line"
+msgstr "joon"
+
+msgctxt "BayesianProcess|"
+msgid "bar"
+msgstr "tulp"
+
+msgctxt "BayesianProcess|"
+msgid "Bivariate scatter"
+msgstr "Kahemõõtmeline hajuvus"
+
+msgctxt "BayesianProcess|"
+msgid "Diagonal plot type"
+msgstr "Diagonaalgraafiku tüüp"
+
+msgctxt "BayesianProcess|"
+msgid "Off-diagonal plot type"
+msgstr "Diagonaaliväliste graafikute tüüp"
+
+msgctxt "BayesianProcess|"
+msgid "Hexagonal"
+msgstr "Kuusnurkne"
+
+msgctxt "BayesianProcess|"
+msgid "Contour"
+msgstr "Kontuur"
+
+msgctxt "BayesianProcess|"
+msgid "Advanced"
+msgstr "Täpsemalt"
+
+msgctxt "BayesianProcess|"
+msgid "Set for All Models"
+msgstr "Määra kõigile mudelitele"
+
+msgctxt "BayesianProcess|"
+msgid "Residual Covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "BayesianProcess|"
+msgid "Independent variables"
+msgstr "Sõltumatud tunnused"
+
+msgctxt "BayesianProcess|"
+msgid "Mediators"
+msgstr "Mediaatorid"
+
+msgctxt "BayesianProcess|"
+msgid "Dependent variables"
+msgstr "Sõltuvad tunnused"
+
+msgctxt "BayesianProcess|"
+msgid "Parameter Estimates"
+msgstr "Parameetrite hinnangud"
+
+msgctxt "BayesianProcess|"
+msgid "Paths"
+msgstr "Rajad"
+
+msgctxt "BayesianProcess|"
+msgid "Intercepts"
+msgstr "Vabaliikmed"
+
+msgctxt "BayesianProcess|"
+msgid "Mediation"
+msgstr "Mediatsioon"
+
+msgctxt "BayesianProcess|"
+msgid "Total"
+msgstr "Kokku"
+
+msgctxt "BayesianProcess|"
+msgid "Residual covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "BayesianProcess|"
+msgid "Path Plots"
+msgstr "Radade graafikud"
+
+msgctxt "BayesianProcess|"
+msgid "Conceptual"
+msgstr "Kontseptuaalne"
+
+msgctxt "BayesianProcess|"
+msgid "Statistical"
+msgstr "Statistiline"
+
+msgctxt "BayesianProcess|"
+msgid "Intercepts:"
+msgstr "Vabaliikmed:"
+
+msgctxt "BayesianProcess|"
+msgid "v ~ Normal(μ,σ)"
+msgstr "v ~ Normal(μ,σ)"
+
+msgctxt "BayesianProcess|"
+msgid "Path coefficients:"
+msgstr "Rajakordajad:"
+
+msgctxt "BayesianProcess|"
+msgid "β ~ Normal(μ,σ)"
+msgstr "β ~ Normal(μ,σ)"
+
+msgctxt "BayesianProcess|"
+msgid "Standard deviations:"
+msgstr "Standardhälbed:"
+
+msgctxt "BayesianProcess|"
+msgid "ψ ~ Gamma(α,β)"
+msgstr "ψ ~ Gamma(α,β)"
+
+msgctxt "BayesianProcess|"
+msgid "Correlations:"
+msgstr "Korrelatsioonid:"
+
+msgctxt "BayesianProcess|"
+msgid "ρ ~ Beta(α,β)"
+msgstr "ρ ~ Beta(α,β)"
+
+msgctxt "ClassicProcess|"
+msgid "Models"
+msgstr "Mudelid"
+
+msgctxt "ClassicProcess|"
+msgid "Model 1"
+msgstr "Mudel 1"
+
+msgctxt "ClassicProcess|"
+msgid "Tests"
+msgstr "Testid"
+
+msgctxt "ClassicProcess|"
+msgid "Local tests"
+msgstr "Lokaalsed testid"
+
+msgctxt "ClassicProcess|"
+msgid "Test type"
+msgstr "Testi tüüp"
+
+msgctxt "ClassicProcess|"
+msgid "Linear"
+msgstr "Lineaarne"
+
+msgctxt "ClassicProcess|"
+msgid "Loess"
+msgstr "Loess"
+
+msgctxt "ClassicProcess|"
+msgid "Chi-square"
+msgstr "Hii-ruut"
+
+msgctxt "ClassicProcess|"
+msgid "Tetrad"
+msgstr "Tetraad"
+
+msgctxt "ClassicProcess|"
+msgid "Tetrad within"
+msgstr "Tetraad, sisene"
+
+msgctxt "ClassicProcess|"
+msgid "Tetrad between"
+msgstr "Tetraad, vaheline"
+
+msgctxt "ClassicProcess|"
+msgid "Tetrad epistemic"
+msgstr "Tetraad, episteemiline"
+
+msgctxt "ClassicProcess|"
+msgid "Bootstrap"
+msgstr "Bootstrap"
+
+msgctxt "ClassicProcess|"
+msgid "Replications"
+msgstr "Kordused"
+
+msgctxt "ClassicProcess|"
+msgid "Options"
+msgstr "Valikud"
+
+msgctxt "ClassicProcess|"
+msgid "Parameter labels"
+msgstr "Parameetrite sildid"
+
+msgctxt "ClassicProcess|"
+msgid "Lavaan syntax"
+msgstr "Lavaani süntaks"
+
+msgctxt "ClassicProcess|"
+msgid "R-squared"
+msgstr "R-ruut"
+
+msgctxt "ClassicProcess|"
+msgid "AIC weights"
+msgstr "AIC kaalud"
+
+msgctxt "ClassicProcess|"
+msgid "BIC weights"
+msgstr "BIC kaalud"
+
+msgctxt "ClassicProcess|"
+msgid "Hayes configuration number"
+msgstr "Hayesi konfiguratsiooni number"
+
+msgctxt "ClassicProcess|"
+msgid "Mean-centered moderation"
+msgstr "Keskmise järgi tsentreeritud moderatsioon"
+
+msgctxt "ClassicProcess|"
+msgid "Standardized estimates"
+msgstr "Standarditud hinnangud"
+
+msgctxt "ClassicProcess|"
+msgid "Confidence intervals"
+msgstr "Usaldusvahemikud"
+
+msgctxt "ClassicProcess|"
+msgid "Method"
+msgstr "Meetod"
+
+msgctxt "ClassicProcess|"
+msgid "Standard"
+msgstr "Standardne"
+
+msgctxt "ClassicProcess|"
+msgid "Robust"
+msgstr "Robustne"
+
+msgctxt "ClassicProcess|"
+msgid "Type"
+msgstr "Tüüp"
+
+msgctxt "ClassicProcess|"
+msgid "Percentile"
+msgstr "Protsentiil"
+
+msgctxt "ClassicProcess|"
+msgid "Bias-corrected percentile"
+msgstr "Nihke suhtes korrigeeritud protsentiil"
+
+msgctxt "ClassicProcess|"
+msgid "Normal theory"
+msgstr "Normaaljaotuse teooria"
+
+msgctxt "ClassicProcess|"
+msgid "Plots"
+msgstr "Graafikud"
+
+msgctxt "ClassicProcess|"
+msgid "Color palette"
+msgstr "Värvipalett"
+
+msgctxt "ClassicProcess|"
+msgid "Advanced"
+msgstr "Täpsemalt"
+
+msgctxt "ClassicProcess|"
+msgid "Set for All Models"
+msgstr "Määra kõigile mudelitele"
+
+msgctxt "ClassicProcess|"
+msgid "Residual Covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "ClassicProcess|"
+msgid "Independent variables"
+msgstr "Sõltumatud tunnused"
+
+msgctxt "ClassicProcess|"
+msgid "Mediators"
+msgstr "Mediaatorid"
+
+msgctxt "ClassicProcess|"
+msgid "Dependent variables"
+msgstr "Sõltuvad tunnused"
+
+msgctxt "ClassicProcess|"
+msgid "Parameter Estimates"
+msgstr "Parameetrite hinnangud"
+
+msgctxt "ClassicProcess|"
+msgid "Paths"
+msgstr "Rajad"
+
+msgctxt "ClassicProcess|"
+msgid "Intercepts"
+msgstr "Vabaliikmed"
+
+msgctxt "ClassicProcess|"
+msgid "Indirect"
+msgstr "Kaudne"
+
+msgctxt "ClassicProcess|"
+msgid "Total"
+msgstr "Kokku"
+
+msgctxt "ClassicProcess|"
+msgid "Residual covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "ClassicProcess|"
+msgid "Path Plots"
+msgstr "Radade graafikud"
+
+msgctxt "ClassicProcess|"
+msgid "Conceptual"
+msgstr "Kontseptuaalne"
+
+msgctxt "ClassicProcess|"
+msgid "Statistical"
+msgstr "Statistiline"
+
+msgctxt "ClassicProcess|"
+msgid "Adjustment method"
+msgstr "Korrigeerimismeetod"
+
+msgctxt "ClassicProcess|"
+msgid "None"
+msgstr "Puudub"
+
+msgctxt "ClassicProcess|"
+msgid "Holm"
+msgstr "Holm"
+
+msgctxt "ClassicProcess|"
+msgid "Hochberg"
+msgstr "Hochberg"
+
+msgctxt "ClassicProcess|"
+msgid "Hommel"
+msgstr "Hommel"
+
+msgctxt "ClassicProcess|"
+msgid "Bonferroni"
+msgstr "Bonferroni"
+
+msgctxt "ClassicProcess|"
+msgid "Benjamini-Hochberg"
+msgstr "Benjamini-Hochberg"
+
+msgctxt "ClassicProcess|"
+msgid "Benjamini-Yekuteli"
+msgstr "Benjamini-Yekutieli"
+
+msgctxt "ClassicProcess|"
+msgid "Missing Value Handling"
+msgstr "Puuduvate väärtuste käsitlemine"
+
+msgctxt "ClassicProcess|"
+msgid "Exclude cases listwise"
+msgstr "Jäta vaatlused välja täielikult"
+
+msgctxt "ClassicProcess|"
+msgid "Full Information Maximum Likelihood"
+msgstr "Täieliku informatsiooni suurima tõepära meetod"
+
+msgctxt "ClassicProcess|"
+msgid "Emulation"
+msgstr "Emuleerimine"
+
+msgctxt "ClassicProcess|"
+msgid "Mplus"
+msgstr "Mplus"
+
+msgctxt "ClassicProcess|"
+msgid "EQS"
+msgstr "EQS"
+
+msgctxt "ClassicProcess|"
+msgid "Estimator"
+msgstr "Hindaja"
+
+msgctxt "ClassicProcess|"
+msgid "Auto"
+msgstr "Automaatne"
+
+msgctxt "ClassicProcess|"
+msgid "ML"
+msgstr "ML"
+
+msgctxt "ClassicProcess|"
+msgid "GLS"
+msgstr "GLS"
+
+msgctxt "ClassicProcess|"
+msgid "WLS"
+msgstr "WLS"
+
+msgctxt "ClassicProcess|"
+msgid "ULS"
+msgstr "ULS"
+
+msgctxt "ClassicProcess|"
+msgid "DWLS"
+msgstr "DWLS"
+
+msgctxt "InputModelNumber|"
+msgid "Hayes configuration number"
+msgstr "Hayesi konfiguratsiooni number"
+
+msgctxt "InputModelNumber|"
+msgid "Independent X"
+msgstr "Sõltumatu X"
+
+msgctxt "InputModelNumber|"
+msgid "Mediators M"
+msgstr "Mediaatorid M"
+
+msgctxt "InputModelNumber|"
+msgid "Moderator W"
+msgstr "Moderaator W"
+
+msgctxt "InputModelNumber|"
+msgid "Moderator Z"
+msgstr "Moderaator Z"
+
+msgctxt "InputType|"
+msgid "Input type"
+msgstr "Sisestusviis"
+
+msgctxt "InputType|"
+msgid "Paths"
+msgstr "Rajad"
+
+msgctxt "InputType|"
+msgid "Hayes configuration"
+msgstr "Hayesi konfiguratsioon"
+
+msgctxt "InputVariables|"
+msgid "To"
+msgstr "Kuni"
+
+msgctxt "InputVariables|"
+msgid "Process Type"
+msgstr "Protsessi tüüp"
+
+msgctxt "InputVariables|"
+msgid "Process Variable"
+msgstr "Protsessi tunnus"
+
+msgctxt "InputVariables|"
+msgid "Mediator"
+msgstr "Mediaator"
+
+msgctxt "InputVariables|"
+msgid "Moderator"
+msgstr "Moderaator"
+
+msgctxt "InputVariables|"
+msgid "Confounder"
+msgstr "Segav tegur"
+
+msgctxt "InputVariables|"
+msgid "Direct"
+msgstr "Otsene"
+
+msgctxt "ModerationProbes|"
+msgid "Probe Conditional Continuous Effects"
+msgstr "Uuri tinglikke pidevaid efekte"
+
+msgctxt "ModerationProbes|"
+msgid "th percentile"
+msgstr ". protsentiil"
+
+msgctxt "ParameterEstimates|"
+msgid "Parameter Estimates"
+msgstr "Parameetrite hinnangud"
+
+msgctxt "ParameterEstimates|"
+msgid "Paths"
+msgstr "Rajad"
+
+msgctxt "ParameterEstimates|"
+msgid "Intercepts"
+msgstr "Vabaliikmed"
+
+msgctxt "ParameterEstimates|"
+msgid "Indirect"
+msgstr "Kaudne"
+
+msgctxt "ParameterEstimates|"
+msgid "Total"
+msgstr "Kokku"
+
+msgctxt "ParameterEstimates|"
+msgid "Residual covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "PathPlotOptions|"
+msgid "Statistical Path Plots"
+msgstr "Statistilised radade graafikud"
+
+msgctxt "PathPlotOptions|"
+msgid "Covariances"
+msgstr "Kovariatsioonid"
+
+msgctxt "PathPlotOptions|"
+msgid "Residual variances"
+msgstr "Jääkide dispersioonid"
+
+msgctxt "PathPlotOptions|"
+msgid "Parameter estimates"
+msgstr "Parameetrite hinnangud"
+
+msgctxt "PathPlotOptions|"
+msgid "Legend"
+msgstr "Legend"
+
+msgctxt "PathPlotOptions|"
+msgid "Labels"
+msgstr "Sildid"
+
+msgctxt "PathPlotOptions|"
+msgid "Color"
+msgstr "Värv"
+
+msgctxt "PathPlotOptions|"
+msgid "Label length"
+msgstr "Sildi pikkus"
+
+msgctxt "PathPlots|"
+msgid "Path Plots"
+msgstr "Radade graafikud"
+
+msgctxt "PathPlots|"
+msgid "Conceptual"
+msgstr "Kontseptuaalne"
+
+msgctxt "PathPlots|"
+msgid "Statistical"
+msgstr "Statistiline"
+
+msgctxt "ResidualCovariances|"
+msgid "Residual Covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgctxt "ResidualCovariances|"
+msgid "Independent variables"
+msgstr "Sõltumatud tunnused"
+
+msgctxt "ResidualCovariances|"
+msgid "Mediators"
+msgstr "Mediaatorid"
+
+msgctxt "ResidualCovariances|"
+msgid "Dependent variables"
+msgstr "Sõltuvad tunnused"
+
+msgctxt "StandardizedEstimates|"
+msgid "Standardized estimates"
+msgstr "Standarditud hinnangud"
+
+msgctxt "StandardizedEstimates|"
+msgid "Unstandardized"
+msgstr "Standardimata"
+
+msgctxt "StandardizedEstimates|"
+msgid "Mean-centered"
+msgstr "Keskmise järgi tsentreeritud"
+
+msgctxt "StandardizedEstimates|"
+msgid "Standardized"
+msgstr "Standarditud"
+
+msgctxt "VariablesForm|"
+msgid "Dependent Variable"
+msgstr "Sõltuv tunnus"
+
+msgctxt "VariablesForm|"
+msgid "Continuous Predictors"
+msgstr "Pidevad prediktorid"
+
+msgctxt "VariablesForm|"
+msgid "Categorical Predictors"
+msgstr "Kategoriaalsed prediktorid"
+
+msgctxt "Description|"
+msgid "Process"
+msgstr "Protsess"
+
+msgctxt "InputVariables|"
+msgid "From "
+msgstr "Lähtetunnus "
+
+msgctxt "ClassicProcess|"
+msgid "Moderated mediation index"
+msgstr "Modereeritud mediatsiooni indeks"
+
+msgctxt "ModerationProbes|"
+msgid "Probe method"
+msgstr "Uurimismeetod"
+
+msgctxt "ModerationProbes|"
+msgid "Percentiles"
+msgstr "Protsentiilid"
+
+msgctxt "ModerationProbes|"
+msgid "Mean ± SD"
+msgstr "Keskmine ± SD"
+
+msgctxt "ModerationProbes|"
+msgid " SD from the mean"
+msgstr " SD keskmisest"
+
+msgctxt "BayesianProcess|"
+msgid "Residual Plots"
+msgstr "Jääkide graafikud"
+
+msgctxt "BayesianProcess|"
+msgid "Residuals vs. predicted"
+msgstr "Jäägid vs prognoositud väärtused"
+
+msgctxt "BayesianProcess|"
+msgid "Q-Q plot standardized residuals"
+msgstr "Standarditud jääkide Q-Q graafik"
+
+msgctxt "BayesianProcess|"
+msgid "Credible interval"
+msgstr "Usutavusvahemik"
+
+msgctxt "ClassicProcess|"
+msgid "Residual Plots"
+msgstr "Jääkide graafikud"
+
+msgctxt "ClassicProcess|"
+msgid "Residuals vs. predicted"
+msgstr "Jäägid vs prognoositud väärtused"
+
+msgctxt "ClassicProcess|"
+msgid "Q-Q plot standardized residuals"
+msgstr "Standarditud jääkide Q-Q graafik"
+
+msgctxt "ClassicProcess|"
+msgid "Confidence interval"
+msgstr "Usaldusvahemik"
+
+msgctxt "ResidualPlots|"
+msgid "Residual Plots"
+msgstr "Jääkide graafikud"
+
+msgctxt "ResidualPlots|"
+msgid "Residuals vs. predicted"
+msgstr "Jäägid vs prognoositud väärtused"
+
+msgctxt "ResidualPlots|"
+msgid ""
+"For each dependent variable (the outcome and each mediator), a scatterplot "
+"of the residuals against the predicted values. Under constant residual "
+"variance (homoscedasticity), the residuals scatter evenly around zero."
+msgstr ""
+"Iga sõltuva tunnuse (väljund ja iga mediaator) kohta jääkide ja prognoositud "
+"väärtuste hajuvusdiagramm. Kui jääkdispersioon on konstantne "
+"(homoskedastiivsus), hajuvad jäägid ühtlaselt nulli ümber."
+
+msgctxt "ResidualPlots|"
+msgid "Q-Q plot standardized residuals"
+msgstr "Standarditud jääkide Q-Q graafik"
+
+msgctxt "ResidualPlots|"
+msgid ""
+"For each dependent variable (the outcome and each mediator), a Q-Q plot of "
+"the standardized residuals. If the residuals are normally distributed, the "
+"points lie close to the diagonal."
+msgstr ""
+"Iga sõltuva tunnuse (väljund ja iga mediaator) kohta standarditud jääkide Q-"
+"Q graafik. Kui jäägid on normaaljaotusega, asuvad punktid diagonaali lähedal."
+
+msgctxt "ResidualPlots|"
+msgid "Credible interval"
+msgstr "Usutavusvahemik"
+
+msgctxt "ResidualPlots|"
+msgid "Confidence interval"
+msgstr "Usaldusvahemik"
+
+msgctxt "ResidualPlots|"
+msgid ""
+"Adds the central credible interval of each standardized residual as an error "
+"bar."
+msgstr "Lisab iga standarditud jäägi tsentraalse usutavusvahemiku veapiirina."
+
+msgctxt "ResidualPlots|"
+msgid ""
+"Adds a confidence band around the diagonal. The band shows the expected "
+"range of the standardized residuals under normality; points outside the band "
+"suggest deviations from normality."
+msgstr ""
+"Lisab diagonaali ümber usalduspiirkonna. See näitab standarditud jääkide "
+"oodatavat vahemikku normaalsuse korral; piirkonnast välja jäävad punktid "
+"viitavad kõrvalekaldele normaalsusest."
+
+msgctxt "DataLibrary|"
+msgid "Age and Fatigue"
+msgstr "Vanus ja väsimus"
+
+msgctxt "DataLibrary|"
+msgid ""
+"The effect of age on listening-related fatigue. <br><br> The example JASP "
+"file demonstrates the use of classical conditional process models with "
+"causal implication tests. <br><br> <i>Data from McGarrigle et al. (2022).</i>"
+msgstr ""
+"Vanuse mõju kuulamisega seotud väsimusele. <br><br> JASP-i näidisfail "
+"demonstreerib klassikaliste tinglike protsessimudelite ja põhjuslike "
+"järelmite testide kasutamist. <br><br> <i>Andmed: McGarrigle jt (2022).</i>"
+
+msgctxt "DataLibrary|"
+msgid "Climate Change Disasters"
+msgstr "Kliimamuutuste põhjustatud katastroofid"
+
+msgctxt "DataLibrary|"
+msgid ""
+"The effects of framing a disasters as being caused by climate change. "
+"<br><br> The example JASP file demonstrates the use of moderation and "
+"moderated mediation analyses. <br><br> <i>Data from Chapman & Lickel (2016)."
+"</i>"
+msgstr ""
+"Mõju, mida avaldab katastroofi esitamine kliimamuutuste tagajärjena. <br>"
+"<br> JASP-i näidisfail demonstreerib moderatsiooni ja modereeritud "
+"mediatsiooni analüüside kasutamist. <br><br> <i>Andmed: Chapman ja Lickel "
+"(2016).</i>"
+
+msgctxt "DataLibrary|"
+msgid "Imagery and Memory"
+msgstr "Kujutluspildid ja mälu"
+
+msgctxt "DataLibrary|"
+msgid ""
+"The effect of mental imagery on memory. <br><br> The example JASP file "
+"demonstrates the use of simple Bayesian mediation analysis. <br><br> <i>Data "
+"from MacKinnon et al. (2014).</i>"
+msgstr ""
+"Kujutluspiltide mõju mälule. <br><br> JASP-i näidisfail demonstreerib lihtsa "
+"Bayesi mediatsioonianalüüsi kasutamist. <br><br> <i>Andmed: MacKinnon jt "
+"(2014).</i>"
+
+msgctxt "DataLibrary|"
+msgid "Presumed Media Influence"
+msgstr "Meedia eeldatav mõju"
+
+msgctxt "DataLibrary|"
+msgid ""
+"The effect of news placement on (presumed) intention formation. <br><br> The "
+"example JASP file demonstrates the use of simple mediation analysis. "
+"<br><br> <i>Data from Tal-Or et al. (2010).</i>"
+msgstr ""
+"Uudise paigutuse mõju (eeldatavale) kavatsuse kujunemisele. <br><br> JASP-i "
+"näidisfail demonstreerib lihtsa mediatsioonianalüüsi kasutamist. <br><br> <i>"
+"Andmed: Tal-Or jt (2010).</i>"
+
+msgctxt "InputModelNumber|"
+msgid "Covariates"
+msgstr "Kovariaadid"
