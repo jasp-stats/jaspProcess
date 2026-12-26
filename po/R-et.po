@@ -1,0 +1,353 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: jaspProcess 0.97.1\n"
+"POT-Creation-Date: 2026-12-19 03:45\n"
+"PO-Revision-Date: 2026-12-23 19:51+0000\n"
+"Last-Translator: Rauno Salupere <rauno.salupere@gmail.com>\n"
+"Language-Team: Estonian <https://hosted.weblate.org/projects/jasp/"
+"jaspprocess-r/et/>\n"
+"Language: et\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
+
+msgid "Process Analysis"
+msgstr "Protsessianalüüs"
+
+msgid "Model summary"
+msgstr "Mudeli kokkuvõte"
+
+msgid "WAIC"
+msgstr "WAIC"
+
+msgid "LOOIC"
+msgstr "LOOIC"
+
+msgid "PPP"
+msgstr "PPP"
+
+msgid "BIC"
+msgstr "BIC"
+
+msgid "BIC weight"
+msgstr "BIC kaal"
+
+msgid "Estimate"
+msgstr "Hinnang"
+
+msgid "SE"
+msgstr "SE"
+
+msgid "LOO Difference"
+msgstr "LOO erinevus"
+
+msgid "ELPD"
+msgstr "ELPD"
+
+msgid "Ratio"
+msgstr "Suhe"
+
+msgid "n"
+msgstr "n"
+
+msgid "Posterior"
+msgstr "Järeljaotus"
+
+msgid "%s%% Credible Interval"
+msgstr "%s%% usutavusvahemik"
+
+msgid "Mean"
+msgstr "Keskmine"
+
+msgid "Median"
+msgstr "Mediaan"
+
+msgid "SD"
+msgstr "SD"
+
+msgid "Lower"
+msgstr "Alumine"
+
+msgid "Upper"
+msgstr "Ülemine"
+
+msgid "R-hat"
+msgstr "R-hat"
+
+msgid "ESS (bulk)"
+msgstr "ESS (keskosa)"
+
+msgid "ESS (tail)"
+msgstr "ESS (saba)"
+
+msgid "Warning:"
+msgstr "Hoiatus:"
+
+msgid "Path coefficients"
+msgstr "Rajakordajad"
+
+msgid "Label"
+msgstr "Silt"
+
+msgid "Prior"
+msgstr "Eeljaotus"
+
+msgid "Direct and indirect effects"
+msgstr "Otsesed ja kaudsed efektid"
+
+msgid "Total effects"
+msgstr "Koguefektid"
+
+msgid "Residual covariances"
+msgstr "Jääkide kovariatsioonid"
+
+msgid "MCMC Plots"
+msgstr "MCMC graafikud"
+
+msgid "Warning: WAIC estimate unreliable -- at least one effective parameter estimate (p_waic) larger than 0.4. We recommend using LOO instead."
+msgstr ""
+"Hoiatus: WAIC-i hinnang on ebausaldusväärne – vähemalt üks efektiivse "
+"parameetri hinnang (p_waic) on suurem kui 0,4. Soovitame selle asemel "
+"kasutada LOO-d."
+
+msgid "Warning: LOO estimate unreliable -- at least one observation with shape parameter (k) of the generalized Pareto distribution higher than 0.5."
+msgstr ""
+"Hoiatus: LOO hinnang on ebausaldusväärne – vähemalt ühe vaatluse puhul on "
+"üldistatud Pareto jaotuse kujuparameeter (k) suurem kui 0,5."
+
+msgid "WAIC and LOO cannot be calculated if no covariances are estimated for independent variables with missing data."
+msgstr ""
+"WAIC-i ja LOO-d ei saa arvutada, kui puuduvate andmetega sõltumatute "
+"tunnuste kovariatsioone ei hinnata."
+
+msgid "Estimates might be biased -- %i divergent transitions after warmup."
+msgstr ""
+"Hinnangud võivad olla nihkega – pärast soojendusfaasi esines %i divergentset "
+"üleminekut."
+
+msgid "Bayesian Fraction of Missing Information (BFMI) was too low in %i chains -- the posterior distribution was not explored efficiently."
+msgstr ""
+"Puuduva informatsiooni Bayesi osa (BFMI) oli %i ahelas liiga väike – "
+"järeljaotust ei uuritud tõhusalt."
+
+msgid "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transition exceeded the maximum tree depth."
+msgstr ""
+"Hamiltoni Monte Carlo protseduur võib olla ebatõhus – %i üleminek ületas "
+"maksimaalse puu sügavuse."
+
+msgid "Low estimation accuracy for %1$s quantities -- the smallest Effective Sample Size (ESS) is %2$.2f < %3$1.0f."
+msgstr ""
+"Hinnangute täpsus on väike (%1$s) – väikseim efektiivne valimi maht (ESS) on "
+"%2$.2f < %3$1.0f."
+
+msgid "Inference possibly unreliable -- MCMC chains might not have converged; the largest R-hat is %1$.3f > %2$.2f."
+msgstr ""
+"Järeldused võivad olla ebausaldusväärsed – MCMC-ahelad ei pruugi olla "
+"koondunud; suurim R-hat on %1$.3f > %2$.2f."
+
+msgid "Covariates must not also be the independent variable, a mediator, a moderator, or the dependent variable. Remove %s from the covariates."
+msgstr ""
+"Kovariaat ei tohi olla ühtlasi sõltumatu tunnus, mediaator, moderaator ega "
+"sõltuv tunnus. Eemaldage kovariaatide hulgast %s."
+
+msgid "Levels of the categorical variable %1$s must not contain two consecutive underscores (__) or end with an underscore (_), because __ separates the variables in interaction terms. Please rename these levels: %2$s."
+msgstr ""
+"Kategoriaalse tunnuse %1$s tasemete nimed ei tohi sisaldada kahte "
+"järjestikust allkriipsu (__) ega lõppeda allkriipsuga (_), sest __ eraldab "
+"interaktsiooniliikmetes tunnuseid. Palun nimetage need tasemed ümber: %2$s."
+
+msgid "Dependent variables must be continuous."
+msgstr "Sõltuvad tunnused peavad olema pidevad."
+
+msgid "Hayes number"
+msgstr "Hayesi number"
+
+msgid "Model configuration number defined by Hayes (2022)."
+msgstr "Hayesi (2022) määratletud mudeli konfiguratsiooni number."
+
+msgid "AIC"
+msgstr "AIC"
+
+msgid "AIC weight"
+msgstr "AIC kaal"
+
+msgid "Log-likelihood"
+msgstr "Logaritmiline tõepära"
+
+msgid "df"
+msgstr "df"
+
+msgid "Std. Error"
+msgstr "Standardviga"
+
+msgid "z-value"
+msgstr "z-väärtus"
+
+msgid "p"
+msgstr "p"
+
+msgid "%s%% Confidence Interval"
+msgstr "%s%% usaldusvahemik"
+
+msgid "Std. Estimate"
+msgstr "Standarditud hinnang"
+
+msgid "bias-corrected percentile"
+msgstr "nihke suhtes korrigeeritud protsentiil"
+
+msgid "percentile"
+msgstr "protsentiil"
+
+msgid "normal theory"
+msgstr "normaaljaotuse teooria"
+
+msgid "Moderated mediation index"
+msgstr "Modereeritud mediatsiooni indeks"
+
+msgid "Total"
+msgstr "Kokku"
+
+msgid "Total indirect"
+msgstr "Kaudne kokku"
+
+msgid "Local tests"
+msgstr "Lokaalsed testid"
+
+msgid "Conditional independence tests"
+msgstr "Tingliku sõltumatuse testid"
+
+msgid "Model did not converge."
+msgstr "Mudel ei koondunud."
+
+msgid "RMSEA"
+msgstr "RMSEA"
+
+msgid "&#967;&sup2;"
+msgstr "&#967;&sup2;"
+
+msgid "Std. error"
+msgstr "Standardviga"
+
+msgid "R-squared"
+msgstr "R-ruut"
+
+msgid "Conceptual path plot"
+msgstr "Kontseptuaalne radade graafik"
+
+msgid "Statistical path plot"
+msgstr "Statistiline radade graafik"
+
+msgid "Residual plots"
+msgstr "Jääkide graafikud"
+
+msgid "Residuals vs. Predicted"
+msgstr "Jäägid vs prognoositud väärtused"
+
+msgid "Q-Q Plot Standardized Residuals"
+msgstr "Standarditud jääkide Q-Q graafik"
+
+msgid "Standardized residuals"
+msgstr "Standarditud jäägid"
+
+msgid "Predicted Values"
+msgstr "Prognoositud väärtused"
+
+msgid "Residuals"
+msgstr "Jäägid"
+
+msgid "Model syntax"
+msgstr "Mudeli süntaks"
+
+msgid "Model must be a directed acyclic graph -- it must not contain loops."
+msgstr ""
+"Mudel peab olema suunatud atsükliline graaf – see ei tohi sisaldada tsükleid."
+
+msgid "%1$s: Hayes configuration %2$s not implemented"
+msgstr "%1$s: Hayesi konfiguratsioon %2$s ei ole rakendatud"
+
+msgid "Estimation failed because of an internal error."
+msgstr "Hindamine ebaõnnestus sisemise vea tõttu."
+
+msgid "Full Information Maximum Likelihood estimation only available with 'ML' or 'Auto' estimators. Please choose a different estimator or option for missing value handling."
+msgstr ""
+"Täieliku informatsiooni suurima tõepära meetodiga hindamine on saadaval "
+"ainult hindajatega 'ML' või 'Auto'. Palun valige teine hindaja või puuduvate "
+"väärtuste käsitlemise viis."
+
+msgid "<li>Some implied model variances are > 1,000,000</li>"
+msgstr "<li>Mõni mudelist tulenev dispersioon on > 1 000 000</li>"
+
+msgid "<li>Some implied model variances are at least a factor 1000 times larger than others</li>"
+msgstr ""
+"<li>Mõni mudelist tulenev dispersioon on teistest vähemalt 1000 korda "
+"suurem</li>"
+
+msgid "The information matrix could not be inverted. This may be a symptom that the model is not identified. Possible reasons: <ul>%s</ul>"
+msgstr ""
+"Informatsioonimaatriksit ei õnnestunud pöörata. See võib viidata sellele, et "
+"mudel ei ole identifitseeritav. Võimalikud põhjused: <ul>%s</ul>"
+
+msgid "At least one model is incomplete or no model is specified. Please add at least one model and complete specified models."
+msgstr ""
+"Vähemalt üks mudel on puudulik või ühtegi mudelit pole määratud. Palun "
+"lisage vähemalt üks mudel ja täiendage määratud mudeleid."
+
+msgid "The AIC, BIC and additional information criteria are only available with ML-type estimators."
+msgstr ""
+"AIC, BIC ja täiendavad informatsioonikriteeriumid on saadaval ainult ML-"
+"tüüpi hindajatega."
+
+msgid "The models differ in the variables they describe or in the cases used, so their information criteria and log-likelihoods cannot be compared. With 'Independent variables' selected under 'Residual Covariances', a model also describes its independent variables, moderators, and covariates; otherwise only its mediators and dependent variables."
+msgstr ""
+"Mudelid erinevad kirjeldatavate tunnuste või kasutatud vaatluste poolest, "
+"seega ei saa nende informatsioonikriteeriume ega logaritmilisi tõepärasid "
+"võrrelda. Kui jaotises 'Jääkide kovariatsioonid' on valitud 'Sõltumatud "
+"tunnused', kirjeldab mudel ka oma sõltumatuid tunnuseid, moderaatoreid ja "
+"kovariaate; muidu ainult mediaatoreid ja sõltuvaid tunnuseid."
+
+msgid "<b>Important</b>: Parameter estimates can only be interpreted as causal effects if all confounding effects are accounted for and if the causal effect directions are correctly specified."
+msgstr ""
+"<b>Oluline</b>: parameetrite hinnanguid saab tõlgendada põhjuslike "
+"efektidena ainult siis, kui on arvestatud kõiki segavaid efekte ja "
+"põhjuslike efektide suunad on õigesti määratud."
+
+msgid "Please check the model specification and lavaan syntax."
+msgstr "Palun kontrollige mudeli määratlust ja lavaani süntaksit."
+
+msgid "Linear test type cannot be applied to factor variables. Choose a different test type or remove all factor variables from the model."
+msgstr ""
+"Lineaarset testitüüpi ei saa faktortunnustele rakendada. Valige teine testi "
+"tüüp või eemaldage mudelist kõik faktortunnused."
+
+msgid "The specified model does not imply any (conditional) independencies that can be tested."
+msgstr ""
+"Määratud mudelist ei tulene ühtegi (tinglikku) sõltumatust, mida saaks "
+"testida."
+
+msgid "Partially standardized estimate because effect involves categorical predictor."
+msgstr ""
+"Osaliselt standarditud hinnang, sest efekt hõlmab kategoriaalset prediktorit."
+
+msgid "Moderation effect estimates are based on mean-centered variables."
+msgstr ""
+"Moderatsiooniefektide hinnangud põhinevad keskmise järgi tsentreeritud "
+"tunnustel."
+
+msgid "Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are not bootstrapped."
+msgstr ""
+"Usaldusvahemikud on arvutatud bootstrapiga (%s). Standardvead, <em>z</em>-"
+"väärtused ja <em>p</em>-väärtused ei ole bootstrapiga arvutatud."
+
+msgid "Not all bootstrap samples were successful: CI based on %.0f samples."
+msgstr "Mõni bootstrap-valim ebaõnnestus: CI põhineb %.0f valimil."
+
+msgid "Model does not contain moderated indirect effects for<br>which the moderated medation index can be calculated."
+msgstr ""
+"Mudel ei sisalda modereeritud kaudseid efekte,<br>mille kohta saaks arvutada "
+"modereeritud mediatsiooni indeksi."
+
+msgid "<em>p</em>-values adjusted for multiple comparisons with the %s method."
+msgstr ""
+"<em>p</em>-väärtused on mitmeste võrdluste jaoks korrigeeritud meetodiga %s."
