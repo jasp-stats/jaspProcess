@@ -2,14 +2,17 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.97.1.1\n"
 "POT-Creation-Date: 2026-12-26 03:45\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Automatically generated\n"
-"Language-Team: none\n"
+"PO-Revision-Date: 2026-12-31 02:35+0000\n"
+"Last-Translator: Daniel Nylander "
+"<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
+"Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
+"r/sv/>\n"
 "Language: sv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
+"X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Process Analysis"
 msgstr ""
@@ -27,16 +30,16 @@ msgid "PPP"
 msgstr ""
 
 msgid "BIC"
-msgstr ""
+msgstr "BIC"
 
 msgid "BIC weight"
 msgstr ""
 
 msgid "Estimate"
-msgstr ""
+msgstr "Skattning"
 
 msgid "SE"
-msgstr ""
+msgstr "SE"
 
 msgid "LOO Difference"
 msgstr ""
@@ -48,31 +51,31 @@ msgid "Ratio"
 msgstr ""
 
 msgid "n"
-msgstr ""
+msgstr "n"
 
 msgid "Posterior"
-msgstr ""
+msgstr "Posterior"
 
 msgid "%s%% Credible Interval"
-msgstr ""
+msgstr "%s %% trovärdighetsintervall"
 
 msgid "Mean"
-msgstr ""
+msgstr "Medelvärde"
 
 msgid "Median"
-msgstr ""
+msgstr "Median"
 
 msgid "SD"
-msgstr ""
+msgstr "SD"
 
 msgid "Lower"
-msgstr ""
+msgstr "Nedre"
 
 msgid "Upper"
-msgstr ""
+msgstr "Övre"
 
 msgid "R-hat"
-msgstr ""
+msgstr "R-hatt"
 
 msgid "ESS (bulk)"
 msgstr ""
@@ -81,16 +84,16 @@ msgid "ESS (tail)"
 msgstr ""
 
 msgid "Warning:"
-msgstr ""
+msgstr "Varning:"
 
 msgid "Path coefficients"
-msgstr ""
+msgstr "Stigkoefficienter"
 
 msgid "Label"
 msgstr ""
 
 msgid "Prior"
-msgstr ""
+msgstr "Prior"
 
 msgid "Direct and indirect effects"
 msgstr ""
@@ -144,28 +147,28 @@ msgid "Model configuration number defined by Hayes (2022)."
 msgstr ""
 
 msgid "AIC"
-msgstr ""
+msgstr "AIC"
 
 msgid "AIC weight"
 msgstr ""
 
 msgid "Log-likelihood"
-msgstr ""
+msgstr "Logaritmerad likelihood"
 
 msgid "df"
-msgstr ""
+msgstr "fg"
 
 msgid "Std. Error"
-msgstr ""
+msgstr "Std.fel"
 
 msgid "z-value"
 msgstr ""
 
 msgid "p"
-msgstr ""
+msgstr "p"
 
 msgid "%s%% Confidence Interval"
-msgstr ""
+msgstr "%s %% konfidensintervall"
 
 msgid "Std. Estimate"
 msgstr ""
@@ -183,7 +186,7 @@ msgid "Moderated mediation index"
 msgstr ""
 
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgid "Total indirect"
 msgstr ""
@@ -198,7 +201,7 @@ msgid "Model did not converge."
 msgstr ""
 
 msgid "RMSEA"
-msgstr ""
+msgstr "RMSEA"
 
 msgid "&#967;&sup2;"
 msgstr ""
@@ -225,13 +228,13 @@ msgid "Q-Q Plot Standardized Residuals"
 msgstr ""
 
 msgid "Standardized residuals"
-msgstr ""
+msgstr "Standardiserade residualer"
 
 msgid "Predicted Values"
 msgstr ""
 
 msgid "Residuals"
-msgstr ""
+msgstr "Residualer"
 
 msgid "Model syntax"
 msgstr ""
