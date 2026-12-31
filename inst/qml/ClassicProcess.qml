@@ -427,7 +427,7 @@ Form
 						{ label: qsTr("Hommel"), 				value: "hommel" 	},
 						{ label: qsTr("Bonferroni"), 			value: "bonferroni" },
 						{ label: qsTr("Benjamini-Hochberg"), 	value: "BH" 		},
-						{ label: qsTr("Benjamini-Yekuteli"), 	value: "BY" 		}
+						{ label: qsTr("Benjamini-Yekutieli"), 	value: "BY" 		}
 					]
 					startValue: "bonferroni"
 				}
