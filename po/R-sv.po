@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.97.1.1\n"
 "POT-Creation-Date: 2026-12-26 03:45\n"
-"PO-Revision-Date: 2026-12-31 02:35+0000\n"
+"PO-Revision-Date: 2026-12-31 02:41+0000\n"
 "Last-Translator: Daniel Nylander "
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
@@ -15,25 +15,25 @@ msgstr ""
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgid "Process Analysis"
-msgstr ""
+msgstr "Processanalys"
 
 msgid "Model summary"
-msgstr ""
+msgstr "Modellsammanfattning"
 
 msgid "WAIC"
-msgstr ""
+msgstr "WAIC"
 
 msgid "LOOIC"
-msgstr ""
+msgstr "LOOIC"
 
 msgid "PPP"
-msgstr ""
+msgstr "PPP"
 
 msgid "BIC"
 msgstr "BIC"
 
 msgid "BIC weight"
-msgstr ""
+msgstr "BIC-vikt"
 
 msgid "Estimate"
 msgstr "Skattning"
@@ -42,13 +42,13 @@ msgid "SE"
 msgstr "SE"
 
 msgid "LOO Difference"
-msgstr ""
+msgstr "LOO-skillnad"
 
 msgid "ELPD"
-msgstr ""
+msgstr "ELPD"
 
 msgid "Ratio"
-msgstr ""
+msgstr "Kvot"
 
 msgid "n"
 msgstr "n"
@@ -78,10 +78,10 @@ msgid "R-hat"
 msgstr "R-hatt"
 
 msgid "ESS (bulk)"
-msgstr ""
+msgstr "ESS (fördelningens centrala del)"
 
 msgid "ESS (tail)"
-msgstr ""
+msgstr "ESS (fördelningens svansar)"
 
 msgid "Warning:"
 msgstr "Varning:"
@@ -90,67 +90,91 @@ msgid "Path coefficients"
 msgstr "Stigkoefficienter"
 
 msgid "Label"
-msgstr ""
+msgstr "Etikett"
 
 msgid "Prior"
 msgstr "Prior"
 
 msgid "Direct and indirect effects"
-msgstr ""
+msgstr "Direkta och indirekta effekter"
 
 msgid "Total effects"
-msgstr ""
+msgstr "Totala effekter"
 
 msgid "Residual covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgid "MCMC Plots"
-msgstr ""
+msgstr "MCMC-diagram"
 
 msgid "Warning: WAIC estimate unreliable -- at least one effective parameter estimate (p_waic) larger than 0.4. We recommend using LOO instead."
 msgstr ""
+"Varning: WAIC-skattningen är otillförlitlig – minst en skattning av det "
+"effektiva parameterantalet (p_waic) är större än 0.4. Vi rekommenderar att "
+"du använder LOO i stället."
 
 msgid "Warning: LOO estimate unreliable -- at least one observation with shape parameter (k) of the generalized Pareto distribution higher than 0.5."
 msgstr ""
+"Varning: LOO-skattningen är otillförlitlig – minst en observation har en "
+"formparameter (k) i den generaliserade Paretofördelningen som är större än "
+"0.5."
 
 msgid "WAIC and LOO cannot be calculated if no covariances are estimated for independent variables with missing data."
 msgstr ""
+"WAIC och LOO kan inte beräknas om inga kovarianser skattas för oberoende "
+"variabler med saknade data."
 
 msgid "Estimates might be biased -- %i divergent transitions after warmup."
 msgstr ""
+"Skattningarna kan vara snedvridna – antal divergerande övergångar efter "
+"uppvärmning: %i."
 
 msgid "Bayesian Fraction of Missing Information (BFMI) was too low in %i chains -- the posterior distribution was not explored efficiently."
 msgstr ""
+"BFMI (Bayesian Fraction of Missing Information) var för lågt (antal berörda "
+"kedjor: %i) – posteriorfördelningen utforskades inte effektivt."
 
 msgid "The Hamiltonian Monte Carlo procedure might be inefficient -- %i transition exceeded the maximum tree depth."
 msgstr ""
+"Proceduren med Hamiltonsk Monte Carlo kan vara ineffektiv – antal övergångar "
+"som överskred det maximala träddjupet: %i."
 
 msgid "Low estimation accuracy for %1$s quantities -- the smallest Effective Sample Size (ESS) is %2$.2f < %3$1.0f."
 msgstr ""
+"Låg skattningsnoggrannhet för %1$s – den minsta effektiva "
+"stickprovsstorleken (ESS) är %2$.2f < %3$1.0f."
 
 msgid "Inference possibly unreliable -- MCMC chains might not have converged; the largest R-hat is %1$.3f > %2$.2f."
 msgstr ""
+"Inferensen kan vara otillförlitlig – MCMC-kedjorna kanske inte har "
+"konvergerat; det största R-hatt-värdet är %1$.3f > %2$.2f."
 
 msgid "Covariates must not also be the independent variable, a mediator, a moderator, or the dependent variable. Remove %s from the covariates."
 msgstr ""
+"Kovariater får inte samtidigt vara den oberoende variabeln, en medierande "
+"variabel, en moderator eller den beroende variabeln. Ta bort %s från "
+"kovariaterna."
 
 msgid "Levels of the categorical variable %1$s must not contain two consecutive underscores (__) or end with an underscore (_), because __ separates the variables in interaction terms. Please rename these levels: %2$s."
 msgstr ""
+"Nivåer i den kategoriska variabeln %1$s får inte innehålla två understreck i "
+"följd (__) eller sluta med ett understreck (_), eftersom __ skiljer "
+"variablerna i interaktionstermer åt. Byt namn på dessa nivåer: %2$s."
 
 msgid "Dependent variables must be continuous."
-msgstr ""
+msgstr "Beroende variabler måste vara kontinuerliga."
 
 msgid "Hayes number"
-msgstr ""
+msgstr "Hayes nummer"
 
 msgid "Model configuration number defined by Hayes (2022)."
-msgstr ""
+msgstr "Modellens konfigurationsnummer enligt Hayes (2022)."
 
 msgid "AIC"
 msgstr "AIC"
 
 msgid "AIC weight"
-msgstr ""
+msgstr "AIC-vikt"
 
 msgid "Log-likelihood"
 msgstr "Logaritmerad likelihood"
@@ -162,7 +186,7 @@ msgid "Std. Error"
 msgstr "Std.fel"
 
 msgid "z-value"
-msgstr ""
+msgstr "z-värde"
 
 msgid "p"
 msgstr "p"
@@ -171,130 +195,164 @@ msgid "%s%% Confidence Interval"
 msgstr "%s %% konfidensintervall"
 
 msgid "Std. Estimate"
-msgstr ""
+msgstr "Standardiserad skattning"
 
 msgid "bias-corrected percentile"
-msgstr ""
+msgstr "med biasjusterad percentilmetod"
 
 msgid "percentile"
-msgstr ""
+msgstr "med percentilmetod"
 
 msgid "normal theory"
-msgstr ""
+msgstr "enligt normalfördelningsteori"
 
 msgid "Moderated mediation index"
-msgstr ""
+msgstr "Index för modererad mediering"
 
 msgid "Total"
 msgstr "Totalt"
 
 msgid "Total indirect"
-msgstr ""
+msgstr "Total indirekt effekt"
 
 msgid "Local tests"
-msgstr ""
+msgstr "Lokala tester"
 
 msgid "Conditional independence tests"
-msgstr ""
+msgstr "Tester av betingat oberoende"
 
 msgid "Model did not converge."
-msgstr ""
+msgstr "Modellen konvergerade inte."
 
 msgid "RMSEA"
 msgstr "RMSEA"
 
 msgid "&#967;&sup2;"
-msgstr ""
+msgstr "&#967;&sup2;"
 
 msgid "Std. error"
-msgstr ""
+msgstr "Medelfel"
 
 msgid "R-squared"
-msgstr ""
+msgstr "R-kvadrat"
 
 msgid "Conceptual path plot"
-msgstr ""
+msgstr "Begreppsmässigt stigdiagram"
 
 msgid "Statistical path plot"
-msgstr ""
+msgstr "Statistiskt stigdiagram"
 
 msgid "Residual plots"
-msgstr ""
+msgstr "Residualdiagram"
 
 msgid "Residuals vs. Predicted"
-msgstr ""
+msgstr "Residualer mot predicerade värden"
 
 msgid "Q-Q Plot Standardized Residuals"
-msgstr ""
+msgstr "Q–Q-diagram för standardiserade residualer"
 
 msgid "Standardized residuals"
 msgstr "Standardiserade residualer"
 
 msgid "Predicted Values"
-msgstr ""
+msgstr "Predicerade värden"
 
 msgid "Residuals"
 msgstr "Residualer"
 
 msgid "Model syntax"
-msgstr ""
+msgstr "Modellsyntax"
 
 msgid "Model must be a directed acyclic graph -- it must not contain loops."
 msgstr ""
+"Modellen måste vara en riktad acyklisk graf – den får inte innehålla cykler."
 
 msgid "%1$s: Hayes configuration %2$s not implemented"
-msgstr ""
+msgstr "%1$s: Hayes konfiguration %2$s är inte implementerad"
 
 msgid "Estimation failed because of an internal error."
-msgstr ""
+msgstr "Skattningen misslyckades på grund av ett internt fel."
 
 msgid "Full Information Maximum Likelihood estimation only available with 'ML' or 'Auto' estimators. Please choose a different estimator or option for missing value handling."
 msgstr ""
+"Maximum likelihood-skattning med fullständig information är endast "
+"tillgänglig med skattningsmetoderna ML eller Automatisk. Välj en annan "
+"skattningsmetod eller ett annat alternativ för hantering av saknade värden."
 
 msgid "<li>Some implied model variances are > 1,000,000</li>"
-msgstr ""
+msgstr "<li>Vissa varianser som modellen implicerar är större än 1 000 000</li>"
 
 msgid "<li>Some implied model variances are at least a factor 1000 times larger than others</li>"
 msgstr ""
+"<li>Vissa varianser som modellen implicerar är minst 1 000 gånger större än "
+"andra</li>"
 
 msgid "The information matrix could not be inverted. This may be a symptom that the model is not identified. Possible reasons: <ul>%s</ul>"
 msgstr ""
+"Informationsmatrisen kunde inte inverteras. Det kan vara ett tecken på att "
+"modellen inte är identifierad. Möjliga orsaker: <ul>%s</ul>"
 
 msgid "At least one model is incomplete or no model is specified. Please add at least one model and complete specified models."
 msgstr ""
+"Minst en modell är ofullständig eller ingen modell är angiven. Lägg till "
+"minst en modell och komplettera de angivna modellerna."
 
 msgid "The AIC, BIC and additional information criteria are only available with ML-type estimators."
 msgstr ""
+"AIC, BIC och ytterligare informationskriterier är endast tillgängliga med "
+"skattningsmetoder av ML-typ."
 
 msgid "The models differ in the variables they describe or in the cases used, so their information criteria and log-likelihoods cannot be compared. With 'Independent variables' selected under 'Residual Covariances', a model also describes its independent variables, moderators, and covariates; otherwise only its mediators and dependent variables."
 msgstr ""
+"Modellerna skiljer sig åt vad gäller vilka variabler de beskriver eller "
+"vilka observationer som används. Därför kan deras informationskriterier och "
+"logaritmerade likelihood inte jämföras. När Oberoende variabler är valt "
+"under Residualkovarianser beskriver en modell även sina oberoende variabler, "
+"moderatorer och kovariater; annars endast sina medierande och beroende "
+"variabler."
 
 msgid "<b>Important</b>: Parameter estimates can only be interpreted as causal effects if all confounding effects are accounted for and if the causal effect directions are correctly specified."
 msgstr ""
+"<b>Viktigt</b>: Parameterskattningar kan endast tolkas som kausala effekter "
+"om alla förväxlingsfaktorer har beaktats och de kausala effekternas "
+"riktningar är korrekt angivna."
 
 msgid "Please check the model specification and lavaan syntax."
-msgstr ""
+msgstr "Kontrollera modellspecifikationen och lavaan-syntaxen."
 
 msgid "Linear test type cannot be applied to factor variables. Choose a different test type or remove all factor variables from the model."
 msgstr ""
+"Den linjära testtypen kan inte användas med faktorvariabler. Välj en annan "
+"testtyp eller ta bort alla faktorvariabler från modellen."
 
 msgid "The specified model does not imply any (conditional) independencies that can be tested."
 msgstr ""
+"Den angivna modellen implicerar inga (betingade) oberoenden som kan testas."
 
 msgid "Partially standardized estimate because effect involves categorical predictor."
 msgstr ""
+"Delvis standardiserad skattning eftersom effekten omfattar en kategorisk "
+"prediktor."
 
 msgid "Moderation effect estimates are based on mean-centered variables."
 msgstr ""
+"Skattningar av moderationseffekter baseras på medelvärdescentrerade "
+"variabler."
 
 msgid "Confidence intervals are %s bootstrapped. Standard errors, <em>z</em>-values and <em>p</em>-values are not bootstrapped."
 msgstr ""
+"Konfidensintervallen beräknas med bootstrap %s. Medelfel, <em>z</em>-värden "
+"och <em>p</em>-värden beräknas inte med bootstrap."
 
 msgid "Not all bootstrap samples were successful: CI based on %.0f samples."
 msgstr ""
+"Alla bootstrap-stickprov lyckades inte: konfidensintervallet baseras på %.0f "
+"stickprov."
 
 msgid "Model does not contain moderated indirect effects for<br>which the moderated medation index can be calculated."
 msgstr ""
+"Modellen innehåller inga modererade indirekta effekter för<br>vilka indexet "
+"för modererad mediering kan beräknas."
 
 msgid "<em>p</em>-values adjusted for multiple comparisons with the %s method."
-msgstr ""
+msgstr "<em>p</em>-värden justerade för multipla jämförelser med %s-metoden."
