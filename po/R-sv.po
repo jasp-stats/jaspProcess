@@ -39,7 +39,7 @@ msgid "Estimate"
 msgstr "Skattning"
 
 msgid "SE"
-msgstr "SE"
+msgstr "Medelfel"
 
 msgid "LOO Difference"
 msgstr "LOO-skillnad"
@@ -183,7 +183,7 @@ msgid "df"
 msgstr "fg"
 
 msgid "Std. Error"
-msgstr "Std.fel"
+msgstr "Medelfel"
 
 msgid "z-value"
 msgstr "z-värde"
