@@ -11,7 +11,7 @@ msgstr ""
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
 "qml/sv/>\n"
-"PO-Revision-Date: 2027-01-02 09:10+0000\n"
+"PO-Revision-Date: 2027-01-02 09:16+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -52,7 +52,7 @@ msgstr "Priorfördelningar"
 
 msgctxt "BayesianProcess|"
 msgid "Parameter labels"
-msgstr ""
+msgstr "Parameteretiketter"
 
 msgctxt "BayesianProcess|"
 msgid "Lavaan syntax"
@@ -60,11 +60,11 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "BIC weights"
-msgstr ""
+msgstr "BIC-vikter"
 
 msgctxt "BayesianProcess|"
 msgid "Hayes configuration number"
-msgstr ""
+msgstr "Hayes konfigurationsnummer"
 
 msgctxt "BayesianProcess|"
 msgid "Burnin"
@@ -84,7 +84,7 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Mean-centered moderation"
-msgstr ""
+msgstr "Medelvärdescentrerad moderation"
 
 msgctxt "BayesianProcess|"
 msgid "Plots"
@@ -104,7 +104,7 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Show legends"
-msgstr ""
+msgstr "Visa teckenförklaringar"
 
 msgctxt "BayesianProcess|"
 msgid "Density"
@@ -132,11 +132,11 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "line"
-msgstr ""
+msgstr "linje"
 
 msgctxt "BayesianProcess|"
 msgid "bar"
-msgstr ""
+msgstr "stapel"
 
 msgctxt "BayesianProcess|"
 msgid "Bivariate scatter"
@@ -144,11 +144,11 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Diagonal plot type"
-msgstr ""
+msgstr "Diagramtyp på diagonalen"
 
 msgctxt "BayesianProcess|"
 msgid "Off-diagonal plot type"
-msgstr ""
+msgstr "Diagramtyp utanför diagonalen"
 
 msgctxt "BayesianProcess|"
 msgid "Hexagonal"
@@ -156,7 +156,7 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Contour"
-msgstr ""
+msgstr "Kontur"
 
 msgctxt "BayesianProcess|"
 msgid "Advanced"
@@ -164,7 +164,7 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Set for All Models"
-msgstr ""
+msgstr "Ange för alla modeller"
 
 msgctxt "BayesianProcess|"
 msgid "Residual Covariances"
@@ -172,7 +172,7 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Independent variables"
-msgstr ""
+msgstr "Oberoende variabler"
 
 msgctxt "BayesianProcess|"
 msgid "Mediators"
@@ -180,19 +180,19 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Dependent variables"
-msgstr ""
+msgstr "Beroende variabler"
 
 msgctxt "BayesianProcess|"
 msgid "Parameter Estimates"
-msgstr ""
+msgstr "Parameterskattningar"
 
 msgctxt "BayesianProcess|"
 msgid "Paths"
-msgstr ""
+msgstr "Stigar"
 
 msgctxt "BayesianProcess|"
 msgid "Intercepts"
-msgstr ""
+msgstr "Intercept"
 
 msgctxt "BayesianProcess|"
 msgid "Mediation"
@@ -208,15 +208,15 @@ msgstr ""
 
 msgctxt "BayesianProcess|"
 msgid "Path Plots"
-msgstr ""
+msgstr "Stigdiagram"
 
 msgctxt "BayesianProcess|"
 msgid "Conceptual"
-msgstr ""
+msgstr "Begreppsmässigt"
 
 msgctxt "BayesianProcess|"
 msgid "Statistical"
-msgstr ""
+msgstr "Statistiskt"
 
 msgctxt "BayesianProcess|"
 msgid "Intercepts:"
@@ -276,11 +276,11 @@ msgstr ""
 
 msgctxt "ClassicProcess|"
 msgid "Loess"
-msgstr ""
+msgstr "Loess"
 
 msgctxt "ClassicProcess|"
 msgid "Chi-square"
-msgstr ""
+msgstr "Chi-två"
 
 msgctxt "ClassicProcess|"
 msgid "Tetrad"
@@ -324,7 +324,7 @@ msgstr ""
 
 msgctxt "ClassicProcess|"
 msgid "AIC weights"
-msgstr ""
+msgstr "AIC-vikter"
 
 msgctxt "ClassicProcess|"
 msgid "BIC weights"
@@ -340,7 +340,7 @@ msgstr ""
 
 msgctxt "ClassicProcess|"
 msgid "Standardized estimates"
-msgstr ""
+msgstr "Standardiserade skattningar"
 
 msgctxt "ClassicProcess|"
 msgid "Confidence intervals"
@@ -368,7 +368,7 @@ msgstr ""
 
 msgctxt "ClassicProcess|"
 msgid "Bias-corrected percentile"
-msgstr ""
+msgstr "Biasjusterad percentil"
 
 msgctxt "ClassicProcess|"
 msgid "Normal theory"
@@ -548,7 +548,7 @@ msgstr "Moderator Z"
 
 msgctxt "InputType|"
 msgid "Input type"
-msgstr ""
+msgstr "Indatatyp"
 
 msgctxt "InputType|"
 msgid "Paths"
@@ -576,7 +576,7 @@ msgstr "Medierande variabel"
 
 msgctxt "InputVariables|"
 msgid "Moderator"
-msgstr ""
+msgstr "Moderator"
 
 msgctxt "InputVariables|"
 msgid "Confounder"
@@ -632,11 +632,11 @@ msgstr ""
 
 msgctxt "PathPlotOptions|"
 msgid "Parameter estimates"
-msgstr ""
+msgstr "Parameterskattningar"
 
 msgctxt "PathPlotOptions|"
 msgid "Legend"
-msgstr ""
+msgstr "Teckenförklaring"
 
 msgctxt "PathPlotOptions|"
 msgid "Labels"
@@ -724,7 +724,7 @@ msgstr "Metod för undersökning"
 
 msgctxt "ModerationProbes|"
 msgid "Percentiles"
-msgstr ""
+msgstr "Percentiler"
 
 msgctxt "ModerationProbes|"
 msgid "Mean ± SD"
@@ -736,11 +736,11 @@ msgstr " standardavvikelser från medelvärdet"
 
 msgctxt "BayesianProcess|"
 msgid "Residual Plots"
-msgstr ""
+msgstr "Residualdiagram"
 
 msgctxt "BayesianProcess|"
 msgid "Residuals vs. predicted"
-msgstr ""
+msgstr "Residualer mot predicerade värden"
 
 msgctxt "BayesianProcess|"
 msgid "Q-Q plot standardized residuals"
