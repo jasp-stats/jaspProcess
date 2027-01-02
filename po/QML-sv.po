@@ -11,7 +11,7 @@ msgstr ""
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
 "qml/sv/>\n"
-"PO-Revision-Date: 2027-01-02 09:21+0000\n"
+"PO-Revision-Date: 2027-01-02 09:53+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -20,7 +20,7 @@ msgstr "Testa och jämför kausala och betingade processmodeller."
 
 msgctxt "Description|"
 msgid "Classical"
-msgstr ""
+msgstr "Klassisk"
 
 msgctxt "Description|"
 msgid "Classical Process Model"
@@ -28,7 +28,7 @@ msgstr "Klassisk processmodell"
 
 msgctxt "Description|"
 msgid "Bayesian"
-msgstr ""
+msgstr "Bayesiansk"
 
 msgctxt "Description|"
 msgid "Bayesian Process Model"
