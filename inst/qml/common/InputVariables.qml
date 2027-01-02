@@ -53,7 +53,7 @@ Group
 				onCurrentValueChanged:
 				{
 					if (currentIndex > 0 && (procVar.currentValue == currentValue || procDep.currentValue == currentValue))
-						addControlError("Same value!")
+						addControlError(qsTr("Same value!"))
 					else
 					{
 						clearControlError()
@@ -72,7 +72,7 @@ Group
 				onCurrentValueChanged:
 				{
 					if (currentIndex > 0 && (procVar.currentValue == currentValue || procIndep.currentValue == currentValue))
-						addControlError("Same value!")
+						addControlError(qsTr("Same value!"))
 					else
 					{
 						clearControlError()
@@ -113,7 +113,7 @@ Group
 				onCurrentValueChanged:
 				{
 					if (currentIndex > 0 && (procIndep.currentValue == currentValue || procDep.currentValue == currentValue))
-						addControlError("Same value!")
+						addControlError(qsTr("Same value!"))
 					else
 					{
 						clearControlError()

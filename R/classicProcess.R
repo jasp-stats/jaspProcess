@@ -2703,7 +2703,7 @@ ClassicProcessInternal <- function(jaspResults, dataset = NULL, options) {
       "hommel" = "Hommel",
       "bonferroni" = "Bonferroni",
       "BH" = "Benjamini-Hochberg",
-      "BY" = "Benjamini-Yekuteli"
+      "BY" = "Benjamini-Yekutieli"
     )
     localTestTable$addFootnote(.procMultiComparisonFootnote(adjustMethodRef[[adjustMethod]]))
   }

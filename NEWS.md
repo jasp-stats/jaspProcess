@@ -23,6 +23,8 @@
 * `Set seed` option (Options > Repeatability) in the classical analysis, so bootstrapped confidence intervals and bootstrapped local tests can be reproduced.
 
 ## Fixed
+- Localize duplicate-variable validation messages and correct the displayed Benjamini–Yekutieli name.
+
 * With bootstrapped confidence intervals, the table footnote of the classical analysis now says that standard errors, *z*-values and *p*-values are not bootstrapped. It used to say that they are based on the delta method, which holds for indirect, total and conditional effects but not for path coefficients.
 * Changing the number of bootstrap replications in the classical analysis now refits the models; before, the results of the previous number of replications were kept.
 * Requesting output for a single model (e.g., a plot or a parameter estimates table) no longer recomputes the model summary and R² tables. In the Bayesian analysis, this avoids recomputing WAIC and LOO for every model.
