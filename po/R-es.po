@@ -2,9 +2,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: jaspProcess 0.95.5\n"
 "POT-Creation-Date: 2026-12-19 03:45\n"
-"PO-Revision-Date: 2026-12-25 17:51+0000\n"
-"Last-Translator: Jose Ramon Rueda <joserra@users.noreply.hosted.weblate.org>"
-"\n"
+"PO-Revision-Date: 2026-12-28 18:45+0000\n"
+"Last-Translator: ecadrian <ecadrian@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Spanish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
 "r/es/>\n"
 "Language: es\n"
@@ -36,7 +35,7 @@ msgid "BIC weight"
 msgstr "Ponderación del BIC"
 
 msgid "Estimate"
-msgstr "Estimar"
+msgstr "Estimación"
 
 msgid "SE"
 msgstr "ET"
@@ -204,7 +203,7 @@ msgid "df"
 msgstr "gl"
 
 msgid "Std. Error"
-msgstr "Error típico"
+msgstr "Error estandar"
 
 msgid "z-value"
 msgstr "Valor Z"
@@ -252,7 +251,7 @@ msgid "&#967;&sup2;"
 msgstr "&#967;&sup2;"
 
 msgid "Std. error"
-msgstr "Error típico"
+msgstr "Error estandar"
 
 msgid "R-squared"
 msgstr "R-cuadrado"
@@ -264,22 +263,22 @@ msgid "Statistical path plot"
 msgstr "Gráfico de ruta estadística"
 
 msgid "Residual plots"
-msgstr "Gráficos de residuos"
+msgstr "Gráficos de errores"
 
 msgid "Residuals vs. Predicted"
-msgstr "Residuos frente a valores predichos"
+msgstr "Errores vs. Predichos"
 
 msgid "Q-Q Plot Standardized Residuals"
-msgstr "Gráfico Q-Q de Residuos Estandarizados"
+msgstr "Gráfico Q-Q de errores tipificados"
 
 msgid "Standardized residuals"
-msgstr "Residuos estandarizados"
+msgstr "Errores tipificados"
 
 msgid "Predicted Values"
 msgstr "Valores Predichos"
 
 msgid "Residuals"
-msgstr "Residuos"
+msgstr "Errores"
 
 msgid "Model syntax"
 msgstr "Sintaxis del modelo"
