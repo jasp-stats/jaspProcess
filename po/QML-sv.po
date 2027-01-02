@@ -11,7 +11,7 @@ msgstr ""
 "<yeagersthlm2@users.noreply.hosted.weblate.org>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/jasp/jaspprocess-"
 "qml/sv/>\n"
-"PO-Revision-Date: 2027-01-02 09:53+0000\n"
+"PO-Revision-Date: 2027-01-02 09:56+0000\n"
 "X-Generator: Weblate 2027.1.0.dev0\n"
 
 msgctxt "Description|"
@@ -56,7 +56,7 @@ msgstr "Parameteretiketter"
 
 msgctxt "BayesianProcess|"
 msgid "Lavaan syntax"
-msgstr ""
+msgstr "Lavaan-syntax"
 
 msgctxt "BayesianProcess|"
 msgid "BIC weights"
@@ -68,11 +68,11 @@ msgstr "Hayes konfigurationsnummer"
 
 msgctxt "BayesianProcess|"
 msgid "Burnin"
-msgstr ""
+msgstr "Inkörningsperiod"
 
 msgctxt "BayesianProcess|"
 msgid "Samples"
-msgstr ""
+msgstr "Stickprov"
 
 msgctxt "BayesianProcess|"
 msgid "Chains"
@@ -80,7 +80,7 @@ msgstr "Kedjor"
 
 msgctxt "BayesianProcess|"
 msgid "Credible intervals"
-msgstr ""
+msgstr "Trovärdighetsintervall"
 
 msgctxt "BayesianProcess|"
 msgid "Mean-centered moderation"
@@ -88,7 +88,7 @@ msgstr "Medelvärdescentrerad moderation"
 
 msgctxt "BayesianProcess|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "BayesianProcess|"
 msgid "Color palette"
@@ -96,11 +96,11 @@ msgstr "Färgpalett"
 
 msgctxt "BayesianProcess|"
 msgid "MCMC Plots"
-msgstr ""
+msgstr "MCMC-diagram"
 
 msgctxt "BayesianProcess|"
 msgid "Aggregate chains for densities and histograms"
-msgstr ""
+msgstr "Slå samman kedjor för täthetsdiagram och histogram"
 
 msgctxt "BayesianProcess|"
 msgid "Show legends"
@@ -112,23 +112,23 @@ msgstr "Täthet"
 
 msgctxt "BayesianProcess|"
 msgid "Histogram"
-msgstr ""
+msgstr "Histogram"
 
 msgctxt "BayesianProcess|"
 msgid "Trace"
-msgstr ""
+msgstr "Spår"
 
 msgctxt "BayesianProcess|"
 msgid "Autocorrelation"
-msgstr ""
+msgstr "Autokorrelation"
 
 msgctxt "BayesianProcess|"
 msgid "No. lags"
-msgstr ""
+msgstr "Antal fördröjningar"
 
 msgctxt "BayesianProcess|"
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 msgctxt "BayesianProcess|"
 msgid "line"
@@ -140,7 +140,7 @@ msgstr "stapel"
 
 msgctxt "BayesianProcess|"
 msgid "Bivariate scatter"
-msgstr ""
+msgstr "Bivariat spridningsdiagram"
 
 msgctxt "BayesianProcess|"
 msgid "Diagonal plot type"
@@ -152,7 +152,7 @@ msgstr "Diagramtyp utanför diagonalen"
 
 msgctxt "BayesianProcess|"
 msgid "Hexagonal"
-msgstr ""
+msgstr "Hexagonalt"
 
 msgctxt "BayesianProcess|"
 msgid "Contour"
@@ -176,7 +176,7 @@ msgstr "Oberoende variabler"
 
 msgctxt "BayesianProcess|"
 msgid "Mediators"
-msgstr ""
+msgstr "Mediatorer"
 
 msgctxt "BayesianProcess|"
 msgid "Dependent variables"
@@ -200,11 +200,11 @@ msgstr "Mediering"
 
 msgctxt "BayesianProcess|"
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgctxt "BayesianProcess|"
 msgid "Residual covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgctxt "BayesianProcess|"
 msgid "Path Plots"
@@ -260,11 +260,11 @@ msgstr "Modell 1"
 
 msgctxt "ClassicProcess|"
 msgid "Tests"
-msgstr ""
+msgstr "Test"
 
 msgctxt "ClassicProcess|"
 msgid "Local tests"
-msgstr ""
+msgstr "Lokala test"
 
 msgctxt "ClassicProcess|"
 msgid "Test type"
@@ -272,7 +272,7 @@ msgstr "Testtyp"
 
 msgctxt "ClassicProcess|"
 msgid "Linear"
-msgstr ""
+msgstr "Linjär"
 
 msgctxt "ClassicProcess|"
 msgid "Loess"
@@ -304,7 +304,7 @@ msgstr "Bootstrap"
 
 msgctxt "ClassicProcess|"
 msgid "Replications"
-msgstr ""
+msgstr "Replikationer"
 
 msgctxt "ClassicProcess|"
 msgid "Options"
@@ -316,11 +316,11 @@ msgstr "Parameteretiketter"
 
 msgctxt "ClassicProcess|"
 msgid "Lavaan syntax"
-msgstr ""
+msgstr "Lavaan-syntax"
 
 msgctxt "ClassicProcess|"
 msgid "R-squared"
-msgstr ""
+msgstr "R-kvadrat"
 
 msgctxt "ClassicProcess|"
 msgid "AIC weights"
@@ -344,15 +344,15 @@ msgstr "Standardiserade skattningar"
 
 msgctxt "ClassicProcess|"
 msgid "Confidence intervals"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "ClassicProcess|"
 msgid "Method"
-msgstr ""
+msgstr "Metod"
 
 msgctxt "ClassicProcess|"
 msgid "Standard"
-msgstr ""
+msgstr "Standard"
 
 msgctxt "ClassicProcess|"
 msgid "Robust"
@@ -360,11 +360,11 @@ msgstr "Robust"
 
 msgctxt "ClassicProcess|"
 msgid "Type"
-msgstr ""
+msgstr "Typ"
 
 msgctxt "ClassicProcess|"
 msgid "Percentile"
-msgstr ""
+msgstr "Percentil"
 
 msgctxt "ClassicProcess|"
 msgid "Bias-corrected percentile"
@@ -372,11 +372,11 @@ msgstr "Biasjusterad percentil"
 
 msgctxt "ClassicProcess|"
 msgid "Normal theory"
-msgstr ""
+msgstr "Normalteori"
 
 msgctxt "ClassicProcess|"
 msgid "Plots"
-msgstr ""
+msgstr "Diagram"
 
 msgctxt "ClassicProcess|"
 msgid "Color palette"
@@ -400,7 +400,7 @@ msgstr "Oberoende variabler"
 
 msgctxt "ClassicProcess|"
 msgid "Mediators"
-msgstr ""
+msgstr "Mediatorer"
 
 msgctxt "ClassicProcess|"
 msgid "Dependent variables"
@@ -424,11 +424,11 @@ msgstr "Indirekt"
 
 msgctxt "ClassicProcess|"
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgctxt "ClassicProcess|"
 msgid "Residual covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgctxt "ClassicProcess|"
 msgid "Path Plots"
@@ -448,7 +448,7 @@ msgstr "Justeringsmetod"
 
 msgctxt "ClassicProcess|"
 msgid "None"
-msgstr ""
+msgstr "Ingen"
 
 msgctxt "ClassicProcess|"
 msgid "Holm"
@@ -480,7 +480,7 @@ msgstr "Hantering av saknade värden"
 
 msgctxt "ClassicProcess|"
 msgid "Exclude cases listwise"
-msgstr ""
+msgstr "Uteslut fall med saknade värden listvis"
 
 msgctxt "ClassicProcess|"
 msgid "Full Information Maximum Likelihood"
@@ -500,11 +500,11 @@ msgstr "EQS"
 
 msgctxt "ClassicProcess|"
 msgid "Estimator"
-msgstr ""
+msgstr "Skattare"
 
 msgctxt "ClassicProcess|"
 msgid "Auto"
-msgstr ""
+msgstr "Automatisk"
 
 msgctxt "ClassicProcess|"
 msgid "ML"
@@ -612,11 +612,11 @@ msgstr "Indirekt"
 
 msgctxt "ParameterEstimates|"
 msgid "Total"
-msgstr ""
+msgstr "Totalt"
 
 msgctxt "ParameterEstimates|"
 msgid "Residual covariances"
-msgstr ""
+msgstr "Residualkovarianser"
 
 msgctxt "PathPlotOptions|"
 msgid "Statistical Path Plots"
@@ -672,7 +672,7 @@ msgstr "Oberoende variabler"
 
 msgctxt "ResidualCovariances|"
 msgid "Mediators"
-msgstr ""
+msgstr "Mediatorer"
 
 msgctxt "ResidualCovariances|"
 msgid "Dependent variables"
@@ -684,7 +684,7 @@ msgstr "Standardiserade skattningar"
 
 msgctxt "StandardizedEstimates|"
 msgid "Unstandardized"
-msgstr ""
+msgstr "Icke-standardiserad"
 
 msgctxt "StandardizedEstimates|"
 msgid "Mean-centered"
@@ -692,11 +692,11 @@ msgstr "Medelvärdescentrerade"
 
 msgctxt "StandardizedEstimates|"
 msgid "Standardized"
-msgstr ""
+msgstr "Standardiserad"
 
 msgctxt "VariablesForm|"
 msgid "Dependent Variable"
-msgstr ""
+msgstr "Beroende variabel"
 
 msgctxt "VariablesForm|"
 msgid "Continuous Predictors"
@@ -708,7 +708,7 @@ msgstr "Kategoriska prediktorer"
 
 msgctxt "Description|"
 msgid "Process"
-msgstr ""
+msgstr "Process"
 
 msgctxt "InputVariables|"
 msgid "From "
@@ -716,7 +716,7 @@ msgstr "Från "
 
 msgctxt "ClassicProcess|"
 msgid "Moderated mediation index"
-msgstr ""
+msgstr "Index för modererad mediering"
 
 msgctxt "ModerationProbes|"
 msgid "Probe method"
@@ -744,11 +744,11 @@ msgstr "Residualer mot predicerade värden"
 
 msgctxt "BayesianProcess|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "Q-Q-diagram för standardiserade residualer"
 
 msgctxt "BayesianProcess|"
 msgid "Credible interval"
-msgstr ""
+msgstr "Trovärdighetsintervall"
 
 msgctxt "ClassicProcess|"
 msgid "Residual Plots"
@@ -760,11 +760,11 @@ msgstr "Residualer mot predicerade värden"
 
 msgctxt "ClassicProcess|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "Q-Q-diagram för standardiserade residualer"
 
 msgctxt "ClassicProcess|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "ResidualPlots|"
 msgid "Residual Plots"
@@ -787,7 +787,7 @@ msgstr ""
 
 msgctxt "ResidualPlots|"
 msgid "Q-Q plot standardized residuals"
-msgstr ""
+msgstr "Q-Q-diagram för standardiserade residualer"
 
 msgctxt "ResidualPlots|"
 msgid ""
@@ -801,11 +801,11 @@ msgstr ""
 
 msgctxt "ResidualPlots|"
 msgid "Credible interval"
-msgstr ""
+msgstr "Trovärdighetsintervall"
 
 msgctxt "ResidualPlots|"
 msgid "Confidence interval"
-msgstr ""
+msgstr "Konfidensintervall"
 
 msgctxt "ResidualPlots|"
 msgid ""
@@ -884,4 +884,4 @@ msgstr ""
 
 msgctxt "InputModelNumber|"
 msgid "Covariates"
-msgstr ""
+msgstr "Kovariater"
